@@ -254,9 +254,14 @@ Keep this section up to date. Change it in the same commit as the work it descri
   user); `--seed` in `src/train_linear.py` (plus `--variants`) and `src/train_transformer.py`. Seed 13
   keeps the plain model names; other seeds add `_seed<n>` (`config.seed_suffix`). Unlisted seeds are
   refused. Default runs reproduce the committed E1/E2 results.
-- **Next:** E5 step 2 — `src/evaluate.py`: read the seed suffix (checked against the stored seed),
-  McNemar within one seed only, `results/metrics_summary.csv` (mean and sample std over SEEDS, E2 and
-  E3 only). Then step 3 (Colab notebook for E3 seeds 21 and 42) and step 4 (runs)
+- **E5 step 2 done:** 2026-12-14 — `src/evaluate.py` reads the seed suffix (`split_name`, checked
+  against the seed stored in the model), writes base model names with a seed column, runs McNemar
+  within one seed only, and writes `results/metrics_summary.csv` (mean and sample std, ddof=1, over
+  SEEDS; models trained at every seed only). With seed-13 models only, train/dev rows and figures are
+  reproduced exactly.
+- **Next:** E5 step 3 — `notebooks/03_colab_train.ipynb` trains E3 at seeds 21 and 42 (push first:
+  Colab clones from GitHub); then step 4 — E2 at seeds 21 and 42 locally, the Colab run, and
+  `python -m src.evaluate --all` (first test-set use for the four new seed models)
 - **Before E5:** E2 does not depend on the seed (no random step with `lbfgs`). Proposed, not yet
   confirmed: run all three seeds anyway and report the zero spread with the reason. E5 also needs
   the seed list in `src/config.py` (ask first) and a per-seed model naming scheme that

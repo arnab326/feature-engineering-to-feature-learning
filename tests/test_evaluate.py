@@ -1,11 +1,12 @@
 """Tests for src/evaluate.py on small inline data; nothing is downloaded."""
 
+import shutil
 from pathlib import Path
 
 import pandas as pd
 import pytest
 
-from src import evaluate, train_linear
+from src import config, data, evaluate, train_linear
 
 TRUE = [0, 0, 0, 1, 1, 1]
 PRED = [0, 1, 0, 1, 1, 0]
@@ -91,3 +92,55 @@ def test_model_directory_is_loaded(tmp_path: Path) -> None:
     predict, _ = evaluate.load_predictor(directory)
     labels = predict(["good film", "bad " * 40, ""])
     assert len(labels) == 3 and set(labels) <= {0, 1}
+
+
+@pytest.fixture
+def seeded_models(repo: Path, tmp_path: Path) -> Path:
+    """Return a directory holding both linear pipelines at every seed in SEEDS."""
+    for seed in config.SEEDS:
+        for variant in train_linear.VARIANTS:
+            train_linear.train_variant(variant, repo, tmp_path / "models", tmp_path / "train_results", seed)
+    return tmp_path / "models"
+
+
+def test_split_name_follows_the_naming_rule() -> None:
+    """Return nothing; suffixes give the seed, the main seed has none, anything else is refused."""
+    assert evaluate.split_name("distilbert_seed21") == ("distilbert", 21)
+    assert evaluate.split_name("linear_bigram") == ("linear_bigram", config.SEED)
+    for bad in (f"distilbert_seed{config.SEED}", "distilbert_seed7"):
+        with pytest.raises(ValueError):
+            evaluate.split_name(bad)
+
+
+def test_name_and_stored_seed_must_agree(models: Path, repo: Path, tmp_path: Path) -> None:
+    """Return nothing; a seed-13 pipeline saved under a _seed21 name is refused."""
+    shutil.copy(models / "linear_bigram.joblib", models / "linear_bigram_seed21.joblib")
+    with pytest.raises(ValueError, match="seed"):
+        evaluate.evaluate_all(models, tmp_path / "out", ("dev",), repo)
+
+
+def test_pairs_stay_within_one_seed(seeded_models: Path, repo: Path, tmp_path: Path) -> None:
+    """Return nothing; one E2|E1 comparison per seed, base names in the model column."""
+    frame = pd.read_csv(evaluate.evaluate_all(seeded_models, tmp_path / "out", ("dev",), repo))
+    assert set(frame["model"]) == {"linear_unigram", "linear_bigram", "linear_bigram|linear_unigram"}
+    pairs = frame[frame["metric"] == "mcnemar_n"]
+    assert sorted(pairs["seed"].astype(int)) == sorted(list(config.SEEDS) * len(data.VERSIONS))
+    assert not frame.duplicated(["model", "seed", "split", "version", "metric"]).any()
+    summary = pd.read_csv(tmp_path / "out" / "metrics_summary.csv")
+    assert list(summary.columns) == evaluate.SUMMARY_COLUMNS
+    assert (summary["n_seeds"] == len(config.SEEDS)).all()
+
+
+def test_summary_values_and_exclusions() -> None:
+    """Return nothing; mean and ddof=1 std are right; pairs, counts and incomplete models are left out."""
+    rows = []
+    for seed, value in zip(config.SEEDS, (0.7, 0.8, 0.9)):
+        rows.append(("E3", "distilbert", "test", "original", seed, "accuracy", value))
+        rows.append(("E3", "distilbert", "test", "original", seed, "n", 488))
+        rows.append(("E3|E2", "distilbert|linear_bigram", "test", "original", seed, "mcnemar_p_value", 0.5))
+    rows.append(("E1", "linear_unigram", "test", "original", config.SEED, "accuracy", 0.8))
+    summary = evaluate.summarise(pd.DataFrame(rows, columns=evaluate.COLUMNS))
+    assert len(summary) == 1
+    row = summary.iloc[0]
+    assert (row["model"], row["metric"], row["n_seeds"]) == ("distilbert", "accuracy", 3)
+    assert row["mean"] == pytest.approx(0.8) and row["std_sample"] == pytest.approx(0.1)

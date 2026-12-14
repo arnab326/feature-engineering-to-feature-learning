@@ -3,6 +3,7 @@
 import argparse
 import itertools
 import math
+import re
 from collections.abc import Callable, Sequence
 from pathlib import Path
 
@@ -18,6 +19,9 @@ EXPERIMENTS = {"linear_unigram": "E1", "linear_bigram": "E2", "distilbert": "E3"
 Z_95 = 1.959963984540054
 EXACT_BELOW = 25  # discordant pairs below which McNemar uses the exact binomial test
 BATCH_SIZE = 32
+SEED_NAME = re.compile(r"^(?P<base>.+)_seed(?P<seed>\d+)$")
+SUMMARY_COLUMNS = ["experiment", "model", "split", "version", "metric", "n_seeds", "seeds", "mean", "std_sample"]
+NOT_SUMMARISED = re.compile(r"^(n|accuracy_ci95_.*|support_.*|confusion_.*)$")  # counts and bounds, not scores
 COLUMNS = ["experiment", "model", "split", "version", "seed", "metric", "value"]
 Predictor = Callable[[Sequence[str]], list[int]]
 
@@ -25,6 +29,15 @@ Predictor = Callable[[Sequence[str]], list[int]]
 def model_name(model_path: Path) -> str:
     """Return the model's name: the file stem, or the directory name."""
     return Path(model_path).stem if Path(model_path).suffix == ".joblib" else Path(model_path).name
+
+
+def split_name(name: str) -> tuple[str, int]:
+    """Return (base model name, seed) for a saved model's name; no suffix means config.SEED."""
+    match = SEED_NAME.match(name)
+    base, seed = (match["base"], int(match["seed"])) if match else (name, config.SEED)
+    if name != base + config.seed_suffix(seed):  # also refuses seeds outside SEEDS
+        raise ValueError(f"model name {name!r} does not follow the seed naming rule")
+    return base, seed
 
 
 def find_models(models_dir: Path = config.MODELS_DIR) -> list[Path]:
@@ -192,19 +205,36 @@ def _evaluate_part(
     predictions = {name: predict(texts) for name, (predict, _) in predictors.items()}
     rows: list[dict] = []
     for name, (_, seed) in predictors.items():
+        base = split_name(name)[0]
         result = {"model": name, "split": split, "version": version, **compute_metrics(labels, predictions[name])}
-        rows += _rows(EXPERIMENTS[name], name, split, version, seed, metric_values(result))
+        rows += _rows(EXPERIMENTS[base], base, split, version, seed, metric_values(result))
         confusion_matrix_figure(result, results_dir / "figures" / f"confusion_{name}_{split}_{version}.png")
     for a, b in itertools.combinations(predictors, 2):
+        if predictors[a][1] != predictors[b][1]:
+            continue  # models are compared only within one seed
         outcome = compare_predictions(labels, predictions[a], predictions[b])
         del outcome["test"]
-        seeds = {predictors[a][1], predictors[b][1]}
+        base_a, base_b = split_name(a)[0], split_name(b)[0]
         rows += _rows(
-            f"{EXPERIMENTS[a]}|{EXPERIMENTS[b]}", f"{a}|{b}", split, version,
-            seeds.pop() if len(seeds) == 1 else "mixed",
-            {f"mcnemar_{key}": value for key, value in outcome.items()},
+            f"{EXPERIMENTS[base_a]}|{EXPERIMENTS[base_b]}", f"{base_a}|{base_b}", split, version,
+            predictors[a][1], {f"mcnemar_{key}": value for key, value in outcome.items()},
         )
     return rows
+
+
+def summarise(metrics: pd.DataFrame) -> pd.DataFrame:
+    """Return mean and sample standard deviation over SEEDS for every model trained at all of them."""
+    scores = metrics[~metrics["model"].str.contains("|", regex=False)]
+    scores = scores[~scores["metric"].str.match(NOT_SUMMARISED)]
+    seeds = scores.groupby("model")["seed"].agg(lambda s: set(s.astype(int)))
+    complete = [model for model, found in seeds.items() if found == set(config.SEEDS)]
+    scores = scores[scores["model"].isin(complete)]
+    keys = ["experiment", "model", "split", "version", "metric"]
+    summary = scores.groupby(keys, sort=False)["value"].agg(
+        n_seeds="count", mean="mean", std_sample=lambda v: v.std(ddof=1)
+    ).reset_index()
+    summary["seeds"] = " ".join(str(seed) for seed in config.SEEDS)
+    return summary[SUMMARY_COLUMNS]
 
 
 def evaluate_all(
@@ -213,29 +243,36 @@ def evaluate_all(
     splits: Sequence[str] = data.SPLITS,
     repo_dir: Path = data.REPO_DIR,
 ) -> Path:
-    """Return the path of metrics.csv covering every saved model on the chosen splits."""
+    """Return the path of metrics.csv covering every saved model on the chosen splits; also writes metrics_summary.csv."""
     paths = find_models(models_dir)
     if not paths:
         raise FileNotFoundError(f"no saved models in {models_dir}")
-    unknown = [model_name(p) for p in paths if model_name(p) not in EXPERIMENTS]
+    unknown = [model_name(p) for p in paths if split_name(model_name(p))[0] not in EXPERIMENTS]
     if unknown:
         raise ValueError(f"no experiment id for saved models: {unknown}")
+    predictors = {model_name(p): load_predictor(p) for p in paths}
+    for name, (_, seed) in predictors.items():
+        if split_name(name)[1] != seed:
+            raise ValueError(f"{name} was saved with seed {seed}, which its name does not say")
     run = {
-        "seed": config.SEED,
-        "models": [model_name(p) for p in paths],
+        "seeds": sorted({seed for _, seed in predictors.values()}),
+        "models": list(predictors),
         "splits": list(splits),
         "versions": list(data.VERSIONS),
         "confidence_interval": "95% normal approximation",
         "mcnemar_exact_below": EXACT_BELOW,
+        "mcnemar_pairs": "same seed only",
+        "summary": f"mean and sample std (ddof=1) over seeds {list(config.SEEDS)}, models trained at all of them",
     }
     print("config:", run)
-    predictors = {model_name(p): load_predictor(p) for p in paths}
     rows: list[dict] = []
     for split, version in itertools.product(splits, data.VERSIONS):
         rows += _evaluate_part(predictors, split, version, results_dir, repo_dir)
     results_dir.mkdir(parents=True, exist_ok=True)
     target = results_dir / "metrics.csv"
-    pd.DataFrame(rows, columns=COLUMNS).to_csv(target, index=False, lineterminator="\n")
+    metrics = pd.DataFrame(rows, columns=COLUMNS)
+    metrics.to_csv(target, index=False, lineterminator="\n")
+    summarise(metrics).to_csv(results_dir / "metrics_summary.csv", index=False, lineterminator="\n")
     data.write_json(run, results_dir / "evaluate_run_log.json")
     return target
 
