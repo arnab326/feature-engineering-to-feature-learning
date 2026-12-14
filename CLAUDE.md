@@ -217,60 +217,44 @@ A task is not finished until all of these are true:
 
 Keep this section up to date. Change it in the same commit as the work it describes.
 
-- **Milestone:** M2 — deep model, test-set evaluation and seeds (E3–E5 done)
-- **Done:** 2026-12-14 — repository skeleton, `.gitignore`, pinned `requirements.txt`, `src/config.py`;
-  `src/data.py` with tests, `notebooks/01_data.ipynb`, `results/dataset_summary.json`. Dataset column
-  names confirmed; pairing and leakage assertions pass; `pytest -q` passed. Committed as `e35afa9`
-  on `master`.
+- **Milestone:** M2 complete — the deep model (E3), test-set evaluation (E4) and seeds (E5). E1–E5
+  are done; E6–E9 remain.
+- **Done** (all 2026-12-14, all on `master`):
+  - Data: repository skeleton, `.gitignore`, pinned `requirements.txt`, `src/config.py`, `src/data.py`
+    with pairing and leakage assertions, `notebooks/01_data.ipynb`, `results/dataset_summary.json`
+    (`e35afa9`).
+  - E1, E2: `src/train_linear.py` (C selected on validation macro-F1) and `src/evaluate.py`
+    (`4cccd4f`).
+  - E3: `src/train_transformer.py` and `notebooks/03_colab_train.ipynb` (`196fe67`). Plain PyTorch
+    loop, lr 2e-5, batch 16, up to 3 epochs, best epoch kept on validation macro-F1 with patience 1.
+    `max_length` is the smallest length in `results/dataset_summary.json` that truncates under 5% of
+    train/original (gives 384), saved as the tokeniser's `model_max_length`; the seed is saved as
+    `model.config.seed`. Trained on Colab (Tesla T4) (`95e772e`), then evaluated on train and dev
+    (`86bf5bd`).
+  - E4: E1, E2 and E3 evaluated once on both test sets with `python -m src.evaluate --all` (`cab8d65`).
+    E1 is included because `src/evaluate.py` evaluates every saved model; agreed beforehand.
+  - E5: `SEEDS = (13, 21, 42)` in `src/config.py`; `--seed` in both training scripts, with seed 13
+    keeping the plain model names and other seeds adding `_seed<n>` (`c13e8cd`). Seed-aware
+    `src/evaluate.py`: McNemar within one seed only, plus `results/metrics_summary.csv` with the mean
+    and sample std (`8291a8d`). E2 trained at seeds 21 and 42 locally, E3 on Colab (`4d9c607`,
+    `f9b3f63`); all seven models evaluated (`e083da9`). E2 is identical at every seed (`lbfgs` has no
+    random step), so its spread is reported as zero with that reason.
+  - Every re-evaluation reproduced the existing rows and figures unchanged. Weights are local only
+    (`models/` is git-ignored); E3 was trained on GPU, so a rerun may not be bitwise identical.
+  - Environment: `torch` was found uninstalled from `.venv` mid-session (cause unknown) and was
+    reinstalled at the pinned 2.15.0; `pytest -q` passed afterwards.
+  - From here on, nothing may be chosen, tuned or selected using test or revised-test results.
 - **Data notes:** raw columns are `Sentiment`, `Text` (plus `batch_id` in the paired files), with
   CSV-style quoting. Five originals are not exact entries in the paired files; `train` batch 18146
   holds an unrelated text in place of its original. Some revisions are identical to their original
   and one original is shared between train and dev (ids and counts in `results/dataset_summary.json`);
   nothing has been dropped.
-- **Also done:** 2026-12-14 — `src/train_linear.py` (E1, E2; C selected on validation macro-F1) and
-  `src/evaluate.py` with tests. `results/metrics.csv` currently covers train and dev only; no model
-  has been evaluated on either test set. Committed as `4cccd4f`.
 - **Remote:** private GitHub repository `arnab326/feature-engineering-to-feature-learning`,
   `master` pushed, including the E5 evaluation results. Cloning it from Colab needs a read-only token.
-- **Also done:** 2026-12-14 — `src/train_transformer.py` (E3) with tests, and
-  `notebooks/03_colab_train.ipynb`. Plain PyTorch loop: lr 2e-5, batch 16, up to 3 epochs, best epoch
-  kept on validation macro-F1 with patience 1. `max_length` is the smallest length measured in
-  `results/dataset_summary.json` that truncates under 5% of train/original (gives 384); it is saved as
-  the tokeniser's `model_max_length`, and the seed as `model.config.seed`. Not trained yet: no E3
-  numbers exist.
-- **E3 trained:** 2026-12-14 on Colab (Tesla T4) with `notebooks/03_colab_train.ipynb`. Early stopping
-  ended it after epoch 2; epoch 1 was kept. Outputs in `results/metrics_distilbert.json` and
-  `results/train_transformer_run_log.json`; weights in `models/distilbert/` (git-ignored, local copy
-  only). Trained on GPU, so a rerun may not be bitwise identical.
-- **E3 evaluated:** 2026-12-14 — `python -m src.evaluate --all --splits train dev` added E3 to
-  `results/metrics.csv` (train and dev only; no test set). Linear rows unchanged. E3 has the same
-  dev accuracy on original and revised by coincidence: checked per pair, the errors fall on different
-  reviews. Linear train/revised scores reflect a perfect fit to the originals, not held-out robustness.
-- **E4 done:** 2026-12-14 — `python -m src.evaluate --all` on all splits: E1, E2 and E3 each
-  evaluated once on both test sets (E1 included with permission, since `src/evaluate.py` evaluates
-  every saved model). Results in `results/metrics.csv` and `results/figures/`. From here on nothing
-  may be chosen, tuned or selected using test or revised-test results.
-- **E5 step 1 done:** 2026-12-14 — `SEEDS = (13, 21, 42)` in `src/config.py` (seeds chosen by the
-  user); `--seed` in `src/train_linear.py` (plus `--variants`) and `src/train_transformer.py`. Seed 13
-  keeps the plain model names; other seeds add `_seed<n>` (`config.seed_suffix`). Unlisted seeds are
-  refused. Default runs reproduce the committed E1/E2 results.
-- **E5 step 2 done:** 2026-12-14 — `src/evaluate.py` reads the seed suffix (`split_name`, checked
-  against the seed stored in the model), writes base model names with a seed column, runs McNemar
-  within one seed only, and writes `results/metrics_summary.csv` (mean and sample std, ddof=1, over
-  SEEDS; models trained at every seed only). With seed-13 models only, train/dev rows and figures are
-  reproduced exactly.
-- **E5 step 3 done:** 2026-12-14 — `notebooks/03_colab_train.ipynb` trains E3 at seeds 21 and 42.
-- **E5 training done:** 2026-12-14 — E2 at seeds 21 and 42 trained locally (identical to seed 13:
-  same C, coefficients and metrics, as expected with `lbfgs`); E3 at seeds 21 and 42 trained on Colab
-  (Tesla T4). Weights local only (`models/` is git-ignored).
-- **E5 done:** 2026-12-14 — `python -m src.evaluate --all` with all seven models: E2 and E3 at seeds
-  13, 21, 42 on every split (first test-set use for the four new seed models), plus E1 at seed 13.
-  Per-seed rows in `results/metrics.csv`, mean and sample std in `results/metrics_summary.csv`.
-  E2 is identical at every seed (`lbfgs` has no random step), so its spread is reported as zero with
-  that reason. Existing rows and figures were reproduced unchanged.
-- **Next:** E6 — attributions for both models on 20 fixed documents (`src/explain_linear.py`,
-  `src/explain_transformer.py`), seed-13 models only; plan first, and the 20 documents must not be
-  picked using test or revised-test results
+- **Next:** E6 — attributions for both models on 20 fixed test documents (`src/explain_linear.py`,
+  `src/explain_transformer.py`), seed-13 models only. Plan first. The 20 documents must be chosen by
+  a rule that does not look at any model's predictions or scores (for example a seeded draw,
+  balanced by label).
 - **Blocked on:** nothing
 - **Open decision:** whether to keep the duplicated and unchanged reviews (kept for now)
 - **Deep model:** DistilBERT fine-tuning (step-down to frozen embeddings + logistic regression if no
