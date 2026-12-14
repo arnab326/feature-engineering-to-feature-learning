@@ -238,8 +238,12 @@ Keep this section up to date. Change it in the same commit as the work it descri
   `results/dataset_summary.json` that truncates under 5% of train/original (gives 384); it is saved as
   the tokeniser's `model_max_length`, and the seed as `model.config.seed`. Not trained yet: no E3
   numbers exist.
-- **Next:** run `notebooks/03_colab_train.ipynb` on a Colab GPU, unzip `models/` and `results/` locally,
-  commit the `results/` files; then `python -m src.evaluate --all` on train and dev only
+- **E3 trained:** 2026-12-14 on Colab (Tesla T4) with `notebooks/03_colab_train.ipynb`. Early stopping
+  ended it after epoch 2; epoch 1 was kept. Outputs in `results/metrics_distilbert.json` and
+  `results/train_transformer_run_log.json`; weights in `models/distilbert/` (git-ignored, local copy
+  only). Trained on GPU, so a rerun may not be bitwise identical.
+- **Next:** `python -m src.evaluate --all --splits train dev` to add E3 to `results/metrics.csv`
+  (no test set); then E4 needs permission to evaluate on the test sets
 - **Before E5:** E2 does not depend on the seed (no random step with `lbfgs`). Proposed, not yet
   confirmed: run all three seeds anyway and report the zero spread with the reason. E5 also needs
   the seed list in `src/config.py` (ask first) and a per-seed model naming scheme that
