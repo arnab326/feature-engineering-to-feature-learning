@@ -1,0 +1,22 @@
+{
+  "model": "distilbert",
+  "model_path": "models/distilbert",
+  "seed": 13,
+  "baseline": "pad",
+  "n_steps": 50,
+  "internal_batch_size": 10,
+  "max_length": 384,
+  "device": "cuda",
+  "documents": "200 test/original ids drawn with random.Random(SEED)",
+  "summary": {
+    "n_documents": 200,
+    "max_abs_convergence_delta": 0.0366365909576416,
+    "max_abs_delta_over_logit_gap": 0.34128967624761,
+    "n_truncated": 9,
+    "all_finite": true
+  },
+  "outputs": [
+    "results/explanations/sample200_ig_distilbert_pad_steps50.json"
+  ],
+  "runtime_seconds": 147.2
+}

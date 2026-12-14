@@ -1,0 +1,15 @@
+{
+  "models": [
+    "linear_bigram",
+    "distilbert"
+  ],
+  "seed": 13,
+  "batch_size": 32,
+  "device": "cuda",
+  "documents": "200 test/original ids drawn with random.Random(SEED)",
+  "outputs": [
+    "results/explanations/sample200_occlusion_linear_bigram.json",
+    "results/explanations/sample200_occlusion_distilbert.json"
+  ],
+  "runtime_seconds": 308.1
+}
