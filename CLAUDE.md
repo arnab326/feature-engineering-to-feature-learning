@@ -219,8 +219,8 @@ A task is not finished until all of these are true:
 
 Keep this section up to date. Change it in the same commit as the work it describes.
 
-- **Milestone:** E7 complete — Edit-Overlap@5 and @10 with a chance baseline. E1–E7 are done;
-  E8 and E9 remain.
+- **Milestone:** E8 complete — comprehensiveness and sufficiency at four values of k with a random
+  baseline. E1–E8 are done; E9 remains.
 - **Done** (all 2026-12-14, all on `master`):
   - Data: repository skeleton, `.gitignore`, pinned `requirements.txt`, `src/config.py`, `src/data.py`
     with pairing and leakage assertions, `notebooks/01_data.ipynb`, `results/dataset_summary.json`
@@ -281,6 +281,16 @@ Keep this section up to date. Change it in the same commit as the work it descri
     occlusion for each. Writes `results/overlap.csv` (`doc_id, model, method, k, overlap, chance,
     n_words, n_spans`) and `results/overlap_run_log.json`; two runs were byte-identical. Only id 9609
     has fewer scored words for DistilBERT than for E2 (272 vs 308), with the same 9 edited words.
+  - E8 (2026-12-15): `src/faithfulness.py`, after DeYoung et al. (2020), on the original version of
+    the 20 E6 documents. One `remove_words` helper for both models deletes the chosen `\w+` words'
+    characters (punctuation and spaces stay) and the full saved pipeline predicts again; features
+    are never zeroed. Sufficiency keeps only the top-k (`keep_words`, the same helper on the
+    complement). k = 1, 5, 10 and ceil(20% of the review's words), capped at the scored words; top-k
+    ranked as in E7. Same four sources as E7, plus a random baseline per model: 20 draws of k scored
+    words per document and k, one `random.Random(SEED)` stream per model, documents in id order.
+    Every recomputed prediction must match the E6 file within 1e-5 (largest gap was 0.0). Writes
+    `results/faithfulness.csv` (480 rows), `results/figures/faithfulness_{comprehensiveness,
+    sufficiency}.png` and the run log. Two runs were byte-identical, about 6 minutes each on CPU.
   - Every re-evaluation reproduced the existing rows and figures unchanged. Weights are local only
     (`models/` is git-ignored); E3 was trained on GPU, so a rerun may not be bitwise identical.
   - Environment: `torch` was found uninstalled from `.venv` mid-session (cause unknown) and was
@@ -292,12 +302,11 @@ Keep this section up to date. Change it in the same commit as the work it descri
   and one original is shared between train and dev (ids and counts in `results/dataset_summary.json`);
   nothing has been dropped.
 - **Remote:** private GitHub repository `arnab326/feature-engineering-to-feature-learning`,
-  `master` pushed, including the E6 results. Cloning it from Colab needs a read-only token.
-- **Next:** E8, `src/faithfulness.py`: one `remove_words` helper for both models, comprehensiveness
-  and sufficiency at k = 1, 5, 10 and 20% of words. Plan agreed 2026-12-15; still open: originals
-  only or both versions, occlusion as a second method, a random-removal baseline. Then E9 (a new
-  `src/stability.py`, needs approval), the error analysis (outside E1–E9 and against rule 5 as
-  written: needs explicit approval) and `src/export_demo.py`.
+  `master` pushed up to `662f9b8` (E6); the E7 and E8 commits are local until pushed. Cloning it from Colab needs a read-only token.
+- **Next:** E9, IG stability at n_steps 50 vs 200 (Spearman and Jaccard@10 per document to
+  `results/stability.csv`); proposed as a new `src/stability.py`, which needs approval. Plan first.
+  Then the error analysis (outside E1–E9 and against rule 5 as written: needs explicit approval) and
+  `src/export_demo.py`.
 - **Blocked on:** nothing
 - **Open decision:** whether to keep the duplicated and unchanged reviews (kept for now)
 - **Deep model:** DistilBERT fine-tuning (step-down to frozen embeddings + logistic regression if no

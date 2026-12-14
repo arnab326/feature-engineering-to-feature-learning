@@ -1,0 +1,43 @@
+{
+  "seed": 13,
+  "k_labels": [
+    "1",
+    "5",
+    "10",
+    "20%"
+  ],
+  "random_draws": 20,
+  "documents": "results/e6_documents.json: 20 ids, original version",
+  "sources": [
+    {
+      "model": "linear_bigram",
+      "method": "contribution",
+      "file": "results/explanations/e6_linear_bigram.json"
+    },
+    {
+      "model": "distilbert",
+      "method": "integrated_gradients",
+      "file": "results/explanations/e6_ig_distilbert_pad_steps50.json"
+    },
+    {
+      "model": "linear_bigram",
+      "method": "occlusion",
+      "file": "results/explanations/e6_occlusion_linear_bigram.json"
+    },
+    {
+      "model": "distilbert",
+      "method": "occlusion",
+      "file": "results/explanations/e6_occlusion_distilbert.json"
+    }
+  ],
+  "removal": "delete the \\w+ words' characters, keep punctuation and spaces, re-run the full saved pipeline",
+  "device": "cpu",
+  "rows": 480,
+  "max_gap_to_e6_proba": 0.0,
+  "outputs": [
+    "results/faithfulness.csv",
+    "results/figures/faithfulness_comprehensiveness.png",
+    "results/figures/faithfulness_sufficiency.png"
+  ],
+  "runtime_seconds": 357.0
+}
