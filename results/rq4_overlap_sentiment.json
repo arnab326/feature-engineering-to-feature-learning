@@ -1,0 +1,1493 @@
+{
+  "dataset": "sentiment",
+  "seed": 13,
+  "chi2_file": "results/chi2_selected_sentiment.json",
+  "sources": {
+    "integrated_gradients": "results/explanations/sample200_ig_distilbert_pad_steps50.json",
+    "occlusion": "results/explanations/sample200_occlusion_distilbert.json"
+  },
+  "headline": "integrated_gradients",
+  "entries_used": "original version only",
+  "min_documents": 3,
+  "ks": [
+    10,
+    20,
+    50
+  ],
+  "chance": "k / shared vocabulary size",
+  "min_validity_rho": 0.5,
+  "validity_check": {
+    "whole_vocabulary": {
+      "n_terms": 18795,
+      "spearman": 0.5456356362859651
+    },
+    "selected_terms": {
+      "n_terms": 96,
+      "n_not_in_e2_vocabulary": 4,
+      "spearman": 0.7336457789491787,
+      "sign_agreement": 1.0
+    },
+    "floor": 0.5,
+    "passed": true
+  },
+  "methods": {
+    "integrated_gradients": {
+      "n_documents": 200,
+      "n_selected_terms": 100,
+      "shared_vocabulary_size": 88,
+      "spearman": 0.21766772629252798,
+      "top_k": [
+        {
+          "k": 10,
+          "overlap": 0.2,
+          "chance": 0.11363636363636363
+        },
+        {
+          "k": 20,
+          "overlap": 0.5,
+          "chance": 0.22727272727272727
+        },
+        {
+          "k": 50,
+          "overlap": 0.64,
+          "chance": 0.5681818181818182
+        }
+      ],
+      "words": [
+        {
+          "term": "bad",
+          "chi2": 136.81969444570123,
+          "chi2_rank": 1,
+          "mean_abs_attribution": 0.045624633889118305,
+          "attribution_rank": 20,
+          "documents": 43
+        },
+        {
+          "term": "worst",
+          "chi2": 95.14855655312616,
+          "chi2_rank": 2,
+          "mean_abs_attribution": 0.045110341519690476,
+          "attribution_rank": 22,
+          "documents": 13
+        },
+        {
+          "term": "horror",
+          "chi2": 93.93833207282209,
+          "chi2_rank": 3,
+          "mean_abs_attribution": 0.010109944191450873,
+          "attribution_rank": 64,
+          "documents": 12
+        },
+        {
+          "term": "waste",
+          "chi2": 80.60210867474105,
+          "chi2_rank": 4,
+          "mean_abs_attribution": 0.06856691068969667,
+          "attribution_rank": 11,
+          "documents": 4
+        },
+        {
+          "term": "awful",
+          "chi2": 77.30577738167122,
+          "chi2_rank": 5,
+          "mean_abs_attribution": 0.0939713828265667,
+          "attribution_rank": 4,
+          "documents": 6
+        },
+        {
+          "term": "great",
+          "chi2": 71.36588695313753,
+          "chi2_rank": 6,
+          "mean_abs_attribution": 0.0550968048130702,
+          "attribution_rank": 16,
+          "documents": 46
+        },
+        {
+          "term": "romantic",
+          "chi2": 63.96097917791097,
+          "chi2_rank": 7,
+          "mean_abs_attribution": 0.034811957459896806,
+          "attribution_rank": 27,
+          "documents": 5
+        },
+        {
+          "term": "terrible",
+          "chi2": 63.922591382010104,
+          "chi2_rank": 8,
+          "mean_abs_attribution": 0.05433474915723006,
+          "attribution_rank": 17,
+          "documents": 6
+        },
+        {
+          "term": "wonderful",
+          "chi2": 52.29264847454592,
+          "chi2_rank": 9,
+          "mean_abs_attribution": 0.10306635964661837,
+          "attribution_rank": 3,
+          "documents": 12
+        },
+        {
+          "term": "worse",
+          "chi2": 52.02353038245109,
+          "chi2_rank": 10,
+          "mean_abs_attribution": 0.037737137249981366,
+          "attribution_rank": 24,
+          "documents": 6
+        },
+        {
+          "term": "boring",
+          "chi2": 48.48988280501545,
+          "chi2_rank": 11,
+          "mean_abs_attribution": 0.024901696868861716,
+          "attribution_rank": 35,
+          "documents": 6
+        },
+        {
+          "term": "poor",
+          "chi2": 48.48988280501545,
+          "chi2_rank": 12,
+          "mean_abs_attribution": 0.07382921646866533,
+          "attribution_rank": 10,
+          "documents": 9
+        },
+        {
+          "term": "perfect",
+          "chi2": 45.35257477162058,
+          "chi2_rank": 13,
+          "mean_abs_attribution": 0.06124031369108707,
+          "attribution_rank": 13,
+          "documents": 8
+        },
+        {
+          "term": "t",
+          "chi2": 44.731133653055956,
+          "chi2_rank": 14,
+          "mean_abs_attribution": 0.008604451492769245,
+          "attribution_rank": 67,
+          "documents": 113
+        },
+        {
+          "term": "excellent",
+          "chi2": 44.39342448714767,
+          "chi2_rank": 15,
+          "mean_abs_attribution": 0.08172368953625361,
+          "attribution_rank": 8,
+          "documents": 15
+        },
+        {
+          "term": "romance",
+          "chi2": 42.988393198601464,
+          "chi2_rank": 16,
+          "mean_abs_attribution": 0.026036298567695276,
+          "attribution_rank": 33,
+          "documents": 7
+        },
+        {
+          "term": "stupid",
+          "chi2": 41.60532638540974,
+          "chi2_rank": 17,
+          "mean_abs_attribution": 0.09011293497395753,
+          "attribution_rank": 7,
+          "documents": 9
+        },
+        {
+          "term": "no",
+          "chi2": 39.69911117787141,
+          "chi2_rank": 18,
+          "mean_abs_attribution": 0.0123714899840657,
+          "attribution_rank": 57,
+          "documents": 49
+        },
+        {
+          "term": "nothing",
+          "chi2": 38.784659072365926,
+          "chi2_rank": 19,
+          "mean_abs_attribution": 0.027535829936181578,
+          "attribution_rank": 31,
+          "documents": 17
+        },
+        {
+          "term": "love",
+          "chi2": 37.53545922719577,
+          "chi2_rank": 20,
+          "mean_abs_attribution": 0.019261268026573394,
+          "attribution_rank": 44,
+          "documents": 23
+        },
+        {
+          "term": "horrible",
+          "chi2": 35.61704762076008,
+          "chi2_rank": 21,
+          "mean_abs_attribution": 0.06568202818743885,
+          "attribution_rank": 12,
+          "documents": 8
+        },
+        {
+          "term": "1",
+          "chi2": 33.16500607964681,
+          "chi2_rank": 22,
+          "mean_abs_attribution": 0.00717472026978309,
+          "attribution_rank": 76,
+          "documents": 6
+        },
+        {
+          "term": "even",
+          "chi2": 32.359802943534035,
+          "chi2_rank": 23,
+          "mean_abs_attribution": 0.007776104053398055,
+          "attribution_rank": 71,
+          "documents": 46
+        },
+        {
+          "term": "pointless",
+          "chi2": 31.31799990031683,
+          "chi2_rank": 24,
+          "mean_abs_attribution": 0.02137297112494707,
+          "attribution_rank": 38,
+          "documents": 5
+        },
+        {
+          "term": "beautiful",
+          "chi2": 30.12106813014532,
+          "chi2_rank": 25,
+          "mean_abs_attribution": 0.05267272416788798,
+          "attribution_rank": 18,
+          "documents": 13
+        },
+        {
+          "term": "money",
+          "chi2": 29.83022660658836,
+          "chi2_rank": 26,
+          "mean_abs_attribution": 0.007177930946151416,
+          "attribution_rank": 75,
+          "documents": 7
+        },
+        {
+          "term": "acting",
+          "chi2": 29.309754053066587,
+          "chi2_rank": 27,
+          "mean_abs_attribution": 0.01637022365725392,
+          "attribution_rank": 50,
+          "documents": 36
+        },
+        {
+          "term": "plot",
+          "chi2": 29.019406918894727,
+          "chi2_rank": 28,
+          "mean_abs_attribution": 0.011039322428128105,
+          "attribution_rank": 61,
+          "documents": 35
+        },
+        {
+          "term": "poorly",
+          "chi2": 28.217858998578485,
+          "chi2_rank": 29,
+          "mean_abs_attribution": 0.042340596516927086,
+          "attribution_rank": 23,
+          "documents": 3
+        },
+        {
+          "term": "young",
+          "chi2": 26.919206954741625,
+          "chi2_rank": 30,
+          "mean_abs_attribution": 0.005159484011385882,
+          "attribution_rank": 85,
+          "documents": 17
+        },
+        {
+          "term": "best",
+          "chi2": 26.63079423194302,
+          "chi2_rank": 31,
+          "mean_abs_attribution": 0.016879831496798607,
+          "attribution_rank": 47,
+          "documents": 36
+        },
+        {
+          "term": "attempt",
+          "chi2": 26.031725976063836,
+          "chi2_rank": 32,
+          "mean_abs_attribution": 0.007279559863187994,
+          "attribution_rank": 73,
+          "documents": 6
+        },
+        {
+          "term": "life",
+          "chi2": 25.251765253251026,
+          "chi2_rank": 33,
+          "mean_abs_attribution": 0.006364426689521809,
+          "attribution_rank": 83,
+          "documents": 35
+        },
+        {
+          "term": "enjoyed",
+          "chi2": 25.139097741098738,
+          "chi2_rank": 34,
+          "mean_abs_attribution": 0.05534911023763319,
+          "attribution_rank": 15,
+          "documents": 12
+        },
+        {
+          "term": "especially",
+          "chi2": 25.018438472738843,
+          "chi2_rank": 35,
+          "mean_abs_attribution": 0.012177838463685475,
+          "attribution_rank": 59,
+          "documents": 16
+        },
+        {
+          "term": "minutes",
+          "chi2": 24.358849016373107,
+          "chi2_rank": 36,
+          "mean_abs_attribution": 0.006444717862905236,
+          "attribution_rank": 82,
+          "documents": 16
+        },
+        {
+          "term": "highly",
+          "chi2": 24.035449310492247,
+          "chi2_rank": 37,
+          "mean_abs_attribution": 0.02010280169391384,
+          "attribution_rank": 40,
+          "documents": 8
+        },
+        {
+          "term": "his",
+          "chi2": 23.22303492940374,
+          "chi2_rank": 38,
+          "mean_abs_attribution": 0.007233657592010719,
+          "attribution_rank": 74,
+          "documents": 75
+        },
+        {
+          "term": "fun",
+          "chi2": 23.18745665172174,
+          "chi2_rank": 39,
+          "mean_abs_attribution": 0.020058878307121202,
+          "attribution_rank": 41,
+          "documents": 17
+        },
+        {
+          "term": "performances",
+          "chi2": 22.92501992105509,
+          "chi2_rank": 40,
+          "mean_abs_attribution": 0.04822996284605728,
+          "attribution_rank": 19,
+          "documents": 9
+        },
+        {
+          "term": "loved",
+          "chi2": 22.340202755995918,
+          "chi2_rank": 41,
+          "mean_abs_attribution": 0.0928019150518454,
+          "attribution_rank": 5,
+          "documents": 13
+        },
+        {
+          "term": "instead",
+          "chi2": 22.06981914477805,
+          "chi2_rank": 42,
+          "mean_abs_attribution": 0.008425789186730981,
+          "attribution_rank": 68,
+          "documents": 14
+        },
+        {
+          "term": "something",
+          "chi2": 21.90868800588162,
+          "chi2_rank": 43,
+          "mean_abs_attribution": 0.006915062997938582,
+          "attribution_rank": 78,
+          "documents": 27
+        },
+        {
+          "term": "sweet",
+          "chi2": 21.37382138639398,
+          "chi2_rank": 44,
+          "mean_abs_attribution": 0.0360260933812242,
+          "attribution_rank": 26,
+          "documents": 4
+        },
+        {
+          "term": "effort",
+          "chi2": 21.1916089139446,
+          "chi2_rank": 45,
+          "mean_abs_attribution": 0.006643052154686302,
+          "attribution_rank": 81,
+          "documents": 4
+        },
+        {
+          "term": "drama",
+          "chi2": 21.04276102869819,
+          "chi2_rank": 46,
+          "mean_abs_attribution": 0.019806369828681152,
+          "attribution_rank": 42,
+          "documents": 9
+        },
+        {
+          "term": "movie",
+          "chi2": 20.55132763025049,
+          "chi2_rank": 47,
+          "mean_abs_attribution": 0.01891746083579126,
+          "attribution_rank": 45,
+          "documents": 127
+        },
+        {
+          "term": "could",
+          "chi2": 19.949416705608467,
+          "chi2_rank": 48,
+          "mean_abs_attribution": 0.006799652635000963,
+          "attribution_rank": 79,
+          "documents": 47
+        },
+        {
+          "term": "there",
+          "chi2": 19.921510320217184,
+          "chi2_rank": 49,
+          "mean_abs_attribution": 0.009104596750759001,
+          "attribution_rank": 66,
+          "documents": 75
+        },
+        {
+          "term": "script",
+          "chi2": 19.8643876055243,
+          "chi2_rank": 50,
+          "mean_abs_attribution": 0.016673381940927358,
+          "attribution_rank": 48,
+          "documents": 20
+        },
+        {
+          "term": "gives",
+          "chi2": 19.653211576600402,
+          "chi2_rank": 51,
+          "mean_abs_attribution": 0.005011681031815155,
+          "attribution_rank": 86,
+          "documents": 9
+        },
+        {
+          "term": "annoying",
+          "chi2": 19.47391812814459,
+          "chi2_rank": 52,
+          "mean_abs_attribution": 0.04554388068694001,
+          "attribution_rank": 21,
+          "documents": 3
+        },
+        {
+          "term": "avoid",
+          "chi2": 19.36995703369679,
+          "chi2_rank": 53,
+          "mean_abs_attribution": 0.012234295878442936,
+          "attribution_rank": 58,
+          "documents": 8
+        },
+        {
+          "term": "will",
+          "chi2": 19.31027281037357,
+          "chi2_rank": 54,
+          "mean_abs_attribution": 0.006926340477661309,
+          "attribution_rank": 77,
+          "documents": 51
+        },
+        {
+          "term": "cheap",
+          "chi2": 19.30624078576858,
+          "chi2_rank": 55,
+          "mean_abs_attribution": 0.030587523244321346,
+          "attribution_rank": 29,
+          "documents": 4
+        },
+        {
+          "term": "unless",
+          "chi2": 19.29173650581461,
+          "chi2_rank": 56,
+          "mean_abs_attribution": 0.021683751605451107,
+          "attribution_rank": 37,
+          "documents": 5
+        },
+        {
+          "term": "don",
+          "chi2": 19.24483800261747,
+          "chi2_rank": 57,
+          "mean_abs_attribution": 0.003946703592243385,
+          "attribution_rank": 88,
+          "documents": 41
+        },
+        {
+          "term": "make",
+          "chi2": 19.186343485545606,
+          "chi2_rank": 58,
+          "mean_abs_attribution": 0.004854015043206714,
+          "attribution_rank": 87,
+          "documents": 37
+        },
+        {
+          "term": "heart",
+          "chi2": 19.141926146205225,
+          "chi2_rank": 59,
+          "mean_abs_attribution": 0.024488773941993714,
+          "attribution_rank": 36,
+          "documents": 5
+        },
+        {
+          "term": "crap",
+          "chi2": 18.724802946119638,
+          "chi2_rank": 60,
+          "mean_abs_attribution": 0.026891419530979226,
+          "attribution_rank": 32,
+          "documents": 7
+        },
+        {
+          "term": "wasted",
+          "chi2": 18.69411700793004,
+          "chi2_rank": 61,
+          "mean_abs_attribution": 0.019421932597955067,
+          "attribution_rank": 43,
+          "documents": 3
+        },
+        {
+          "term": "unfortunately",
+          "chi2": 18.42753789858124,
+          "chi2_rank": 62,
+          "mean_abs_attribution": 0.025632608371476334,
+          "attribution_rank": 34,
+          "documents": 6
+        },
+        {
+          "term": "just",
+          "chi2": 18.037649030359148,
+          "chi2_rank": 63,
+          "mean_abs_attribution": 0.009163893516806913,
+          "attribution_rank": 65,
+          "documents": 77
+        },
+        {
+          "term": "why",
+          "chi2": 17.951553701065187,
+          "chi2_rank": 64,
+          "mean_abs_attribution": 0.010582512168912216,
+          "attribution_rank": 62,
+          "documents": 20
+        },
+        {
+          "term": "supporting",
+          "chi2": 17.670841846011694,
+          "chi2_rank": 65,
+          "mean_abs_attribution": 0.007687699748203158,
+          "attribution_rank": 72,
+          "documents": 5
+        },
+        {
+          "term": "like",
+          "chi2": 17.59112666259614,
+          "chi2_rank": 66,
+          "mean_abs_attribution": 0.010531365768987222,
+          "attribution_rank": 63,
+          "documents": 85
+        },
+        {
+          "term": "favorite",
+          "chi2": 17.4947941408345,
+          "chi2_rank": 67,
+          "mean_abs_attribution": 0.0325007404666394,
+          "attribution_rank": 28,
+          "documents": 10
+        },
+        {
+          "term": "classic",
+          "chi2": 17.415136088843795,
+          "chi2_rank": 68,
+          "mean_abs_attribution": 0.013434356982963016,
+          "attribution_rank": 54,
+          "documents": 13
+        },
+        {
+          "term": "effects",
+          "chi2": 17.24561439541289,
+          "chi2_rank": 69,
+          "mean_abs_attribution": 0.005569854751229286,
+          "attribution_rank": 84,
+          "documents": 10
+        },
+        {
+          "term": "your",
+          "chi2": 16.821790515703903,
+          "chi2_rank": 70,
+          "mean_abs_attribution": 0.007826472578895407,
+          "attribution_rank": 70,
+          "documents": 29
+        },
+        {
+          "term": "family",
+          "chi2": 16.69711379643349,
+          "chi2_rank": 71,
+          "mean_abs_attribution": 0.016456994181797385,
+          "attribution_rank": 49,
+          "documents": 13
+        },
+        {
+          "term": "works",
+          "chi2": 16.683827333460023,
+          "chi2_rank": 72,
+          "mean_abs_attribution": 0.01575316654270864,
+          "attribution_rank": 51,
+          "documents": 8
+        },
+        {
+          "term": "wonderfully",
+          "chi2": 16.471210027000357,
+          "chi2_rank": 73,
+          "mean_abs_attribution": 0.1413399182880918,
+          "attribution_rank": 2,
+          "documents": 3
+        },
+        {
+          "term": "fantastic",
+          "chi2": 15.614308156434502,
+          "chi2_rank": 74,
+          "mean_abs_attribution": 0.05786883613715569,
+          "attribution_rank": 14,
+          "documents": 6
+        },
+        {
+          "term": "superb",
+          "chi2": 15.34494520447013,
+          "chi2_rank": 75,
+          "mean_abs_attribution": 0.2175362209479014,
+          "attribution_rank": 1,
+          "documents": 3
+        },
+        {
+          "term": "recommended",
+          "chi2": 15.293551255898945,
+          "chi2_rank": 76,
+          "mean_abs_attribution": 0.028667787710825603,
+          "attribution_rank": 30,
+          "documents": 3
+        },
+        {
+          "term": "amazing",
+          "chi2": 14.881550344440267,
+          "chi2_rank": 77,
+          "mean_abs_attribution": 0.09098849049769342,
+          "attribution_rank": 6,
+          "documents": 8
+        },
+        {
+          "term": "its",
+          "chi2": 14.489767581787005,
+          "chi2_rank": 78,
+          "mean_abs_attribution": 0.011162072419609646,
+          "attribution_rank": 60,
+          "documents": 38
+        },
+        {
+          "term": "both",
+          "chi2": 14.252692889084756,
+          "chi2_rank": 79,
+          "mean_abs_attribution": 0.008220205949548857,
+          "attribution_rank": 69,
+          "documents": 22
+        },
+        {
+          "term": "lives",
+          "chi2": 13.60209532205738,
+          "chi2_rank": 80,
+          "mean_abs_attribution": 0.006732550973538309,
+          "attribution_rank": 80,
+          "documents": 4
+        },
+        {
+          "term": "well",
+          "chi2": 13.546263524846616,
+          "chi2_rank": 81,
+          "mean_abs_attribution": 0.015219656546452551,
+          "attribution_rank": 52,
+          "documents": 51
+        },
+        {
+          "term": "7",
+          "chi2": 13.524306653536117,
+          "chi2_rank": 82,
+          "mean_abs_attribution": 0.02024050390658279,
+          "attribution_rank": 39,
+          "documents": 6
+        },
+        {
+          "term": "beauty",
+          "chi2": 13.502033750899114,
+          "chi2_rank": 83,
+          "mean_abs_attribution": 0.012488858929524818,
+          "attribution_rank": 56,
+          "documents": 3
+        },
+        {
+          "term": "also",
+          "chi2": 13.28385354771821,
+          "chi2_rank": 84,
+          "mean_abs_attribution": 0.014890224434344507,
+          "attribution_rank": 53,
+          "documents": 41
+        },
+        {
+          "term": "always",
+          "chi2": 13.069950243162195,
+          "chi2_rank": 85,
+          "mean_abs_attribution": 0.01828957200897011,
+          "attribution_rank": 46,
+          "documents": 11
+        },
+        {
+          "term": "8",
+          "chi2": 12.770770169879764,
+          "chi2_rank": 86,
+          "mean_abs_attribution": 0.013381149619817734,
+          "attribution_rank": 55,
+          "documents": 4
+        },
+        {
+          "term": "brilliant",
+          "chi2": 12.770770169879764,
+          "chi2_rank": 87,
+          "mean_abs_attribution": 0.07563623801494639,
+          "attribution_rank": 9,
+          "documents": 8
+        },
+        {
+          "term": "charming",
+          "chi2": 12.547535934408808,
+          "chi2_rank": 88,
+          "mean_abs_attribution": 0.037362576151887573,
+          "attribution_rank": 25,
+          "documents": 3
+        }
+      ]
+    },
+    "occlusion": {
+      "n_documents": 200,
+      "n_selected_terms": 100,
+      "shared_vocabulary_size": 88,
+      "spearman": 0.27446439422354485,
+      "top_k": [
+        {
+          "k": 10,
+          "overlap": 0.4,
+          "chance": 0.11363636363636363
+        },
+        {
+          "k": 20,
+          "overlap": 0.5,
+          "chance": 0.22727272727272727
+        },
+        {
+          "k": 50,
+          "overlap": 0.6,
+          "chance": 0.5681818181818182
+        }
+      ],
+      "words": [
+        {
+          "term": "bad",
+          "chi2": 136.81969444570123,
+          "chi2_rank": 1,
+          "mean_abs_attribution": 0.04472673320493033,
+          "attribution_rank": 11,
+          "documents": 43
+        },
+        {
+          "term": "worst",
+          "chi2": 95.14855655312616,
+          "chi2_rank": 2,
+          "mean_abs_attribution": 0.04592747413195097,
+          "attribution_rank": 9,
+          "documents": 13
+        },
+        {
+          "term": "horror",
+          "chi2": 93.93833207282209,
+          "chi2_rank": 3,
+          "mean_abs_attribution": 0.0040898530019654175,
+          "attribution_rank": 61,
+          "documents": 12
+        },
+        {
+          "term": "waste",
+          "chi2": 80.60210867474105,
+          "chi2_rank": 4,
+          "mean_abs_attribution": 0.030958443880081177,
+          "attribution_rank": 15,
+          "documents": 4
+        },
+        {
+          "term": "awful",
+          "chi2": 77.30577738167122,
+          "chi2_rank": 5,
+          "mean_abs_attribution": 0.1239233911037445,
+          "attribution_rank": 1,
+          "documents": 6
+        },
+        {
+          "term": "great",
+          "chi2": 71.36588695313753,
+          "chi2_rank": 6,
+          "mean_abs_attribution": 0.046083977904872626,
+          "attribution_rank": 8,
+          "documents": 46
+        },
+        {
+          "term": "romantic",
+          "chi2": 63.96097917791097,
+          "chi2_rank": 7,
+          "mean_abs_attribution": 0.002861720323562622,
+          "attribution_rank": 77,
+          "documents": 5
+        },
+        {
+          "term": "terrible",
+          "chi2": 63.922591382010104,
+          "chi2_rank": 8,
+          "mean_abs_attribution": 0.018854886293411255,
+          "attribution_rank": 26,
+          "documents": 6
+        },
+        {
+          "term": "wonderful",
+          "chi2": 52.29264847454592,
+          "chi2_rank": 9,
+          "mean_abs_attribution": 0.008613293369611105,
+          "attribution_rank": 38,
+          "documents": 12
+        },
+        {
+          "term": "worse",
+          "chi2": 52.02353038245109,
+          "chi2_rank": 10,
+          "mean_abs_attribution": 0.07511261105537415,
+          "attribution_rank": 3,
+          "documents": 6
+        },
+        {
+          "term": "boring",
+          "chi2": 48.48988280501545,
+          "chi2_rank": 11,
+          "mean_abs_attribution": 0.02130103773540921,
+          "attribution_rank": 24,
+          "documents": 6
+        },
+        {
+          "term": "poor",
+          "chi2": 48.48988280501545,
+          "chi2_rank": 12,
+          "mean_abs_attribution": 0.07790735032823351,
+          "attribution_rank": 2,
+          "documents": 9
+        },
+        {
+          "term": "perfect",
+          "chi2": 45.35257477162058,
+          "chi2_rank": 13,
+          "mean_abs_attribution": 0.02906251698732376,
+          "attribution_rank": 17,
+          "documents": 8
+        },
+        {
+          "term": "t",
+          "chi2": 44.731133653055956,
+          "chi2_rank": 14,
+          "mean_abs_attribution": 0.007236880212205903,
+          "attribution_rank": 44,
+          "documents": 113
+        },
+        {
+          "term": "excellent",
+          "chi2": 44.39342448714767,
+          "chi2_rank": 15,
+          "mean_abs_attribution": 0.023137062788009644,
+          "attribution_rank": 22,
+          "documents": 15
+        },
+        {
+          "term": "romance",
+          "chi2": 42.988393198601464,
+          "chi2_rank": 16,
+          "mean_abs_attribution": 0.00336939947945731,
+          "attribution_rank": 72,
+          "documents": 7
+        },
+        {
+          "term": "stupid",
+          "chi2": 41.60532638540974,
+          "chi2_rank": 17,
+          "mean_abs_attribution": 0.027857424484358892,
+          "attribution_rank": 18,
+          "documents": 9
+        },
+        {
+          "term": "no",
+          "chi2": 39.69911117787141,
+          "chi2_rank": 18,
+          "mean_abs_attribution": 0.008812903344225721,
+          "attribution_rank": 36,
+          "documents": 49
+        },
+        {
+          "term": "nothing",
+          "chi2": 38.784659072365926,
+          "chi2_rank": 19,
+          "mean_abs_attribution": 0.04477031441295848,
+          "attribution_rank": 10,
+          "documents": 17
+        },
+        {
+          "term": "love",
+          "chi2": 37.53545922719577,
+          "chi2_rank": 20,
+          "mean_abs_attribution": 0.022792983098306515,
+          "attribution_rank": 23,
+          "documents": 23
+        },
+        {
+          "term": "horrible",
+          "chi2": 35.61704762076008,
+          "chi2_rank": 21,
+          "mean_abs_attribution": 0.06646735221147537,
+          "attribution_rank": 4,
+          "documents": 8
+        },
+        {
+          "term": "1",
+          "chi2": 33.16500607964681,
+          "chi2_rank": 22,
+          "mean_abs_attribution": 0.0030676225821177163,
+          "attribution_rank": 75,
+          "documents": 6
+        },
+        {
+          "term": "even",
+          "chi2": 32.359802943534035,
+          "chi2_rank": 23,
+          "mean_abs_attribution": 0.007699261324993079,
+          "attribution_rank": 41,
+          "documents": 46
+        },
+        {
+          "term": "pointless",
+          "chi2": 31.31799990031683,
+          "chi2_rank": 24,
+          "mean_abs_attribution": 0.00508275032043457,
+          "attribution_rank": 58,
+          "documents": 5
+        },
+        {
+          "term": "beautiful",
+          "chi2": 30.12106813014532,
+          "chi2_rank": 25,
+          "mean_abs_attribution": 0.03998646369347206,
+          "attribution_rank": 12,
+          "documents": 13
+        },
+        {
+          "term": "money",
+          "chi2": 29.83022660658836,
+          "chi2_rank": 26,
+          "mean_abs_attribution": 0.00121697499638512,
+          "attribution_rank": 85,
+          "documents": 7
+        },
+        {
+          "term": "acting",
+          "chi2": 29.309754053066587,
+          "chi2_rank": 27,
+          "mean_abs_attribution": 0.004585388357992525,
+          "attribution_rank": 60,
+          "documents": 36
+        },
+        {
+          "term": "plot",
+          "chi2": 29.019406918894727,
+          "chi2_rank": 28,
+          "mean_abs_attribution": 0.006620565482548305,
+          "attribution_rank": 50,
+          "documents": 35
+        },
+        {
+          "term": "poorly",
+          "chi2": 28.217858998578485,
+          "chi2_rank": 29,
+          "mean_abs_attribution": 0.008996923764546713,
+          "attribution_rank": 34,
+          "documents": 3
+        },
+        {
+          "term": "young",
+          "chi2": 26.919206954741625,
+          "chi2_rank": 30,
+          "mean_abs_attribution": 0.003963655700870588,
+          "attribution_rank": 63,
+          "documents": 17
+        },
+        {
+          "term": "best",
+          "chi2": 26.63079423194302,
+          "chi2_rank": 31,
+          "mean_abs_attribution": 0.006848518081285335,
+          "attribution_rank": 46,
+          "documents": 36
+        },
+        {
+          "term": "attempt",
+          "chi2": 26.031725976063836,
+          "chi2_rank": 32,
+          "mean_abs_attribution": 0.0037119189898173013,
+          "attribution_rank": 67,
+          "documents": 6
+        },
+        {
+          "term": "life",
+          "chi2": 25.251765253251026,
+          "chi2_rank": 33,
+          "mean_abs_attribution": 0.0034173763933635893,
+          "attribution_rank": 71,
+          "documents": 35
+        },
+        {
+          "term": "enjoyed",
+          "chi2": 25.139097741098738,
+          "chi2_rank": 34,
+          "mean_abs_attribution": 0.011303827166557312,
+          "attribution_rank": 31,
+          "documents": 12
+        },
+        {
+          "term": "especially",
+          "chi2": 25.018438472738843,
+          "chi2_rank": 35,
+          "mean_abs_attribution": 0.00505635142326355,
+          "attribution_rank": 59,
+          "documents": 16
+        },
+        {
+          "term": "minutes",
+          "chi2": 24.358849016373107,
+          "chi2_rank": 36,
+          "mean_abs_attribution": 0.006417173892259598,
+          "attribution_rank": 52,
+          "documents": 16
+        },
+        {
+          "term": "highly",
+          "chi2": 24.035449310492247,
+          "chi2_rank": 37,
+          "mean_abs_attribution": 0.002183328072230021,
+          "attribution_rank": 81,
+          "documents": 8
+        },
+        {
+          "term": "his",
+          "chi2": 23.22303492940374,
+          "chi2_rank": 38,
+          "mean_abs_attribution": 0.0064890650731545905,
+          "attribution_rank": 51,
+          "documents": 75
+        },
+        {
+          "term": "fun",
+          "chi2": 23.18745665172174,
+          "chi2_rank": 39,
+          "mean_abs_attribution": 0.01802810500649845,
+          "attribution_rank": 27,
+          "documents": 17
+        },
+        {
+          "term": "performances",
+          "chi2": 22.92501992105509,
+          "chi2_rank": 40,
+          "mean_abs_attribution": 0.023140201965967815,
+          "attribution_rank": 21,
+          "documents": 9
+        },
+        {
+          "term": "loved",
+          "chi2": 22.340202755995918,
+          "chi2_rank": 41,
+          "mean_abs_attribution": 0.02778292313600198,
+          "attribution_rank": 19,
+          "documents": 13
+        },
+        {
+          "term": "instead",
+          "chi2": 22.06981914477805,
+          "chi2_rank": 42,
+          "mean_abs_attribution": 0.0029630661010742188,
+          "attribution_rank": 76,
+          "documents": 14
+        },
+        {
+          "term": "something",
+          "chi2": 21.90868800588162,
+          "chi2_rank": 43,
+          "mean_abs_attribution": 0.003068686635405929,
+          "attribution_rank": 74,
+          "documents": 27
+        },
+        {
+          "term": "sweet",
+          "chi2": 21.37382138639398,
+          "chi2_rank": 44,
+          "mean_abs_attribution": 0.0034715011715888977,
+          "attribution_rank": 70,
+          "documents": 4
+        },
+        {
+          "term": "effort",
+          "chi2": 21.1916089139446,
+          "chi2_rank": 45,
+          "mean_abs_attribution": 0.00281524658203125,
+          "attribution_rank": 78,
+          "documents": 4
+        },
+        {
+          "term": "drama",
+          "chi2": 21.04276102869819,
+          "chi2_rank": 46,
+          "mean_abs_attribution": 0.016243656476338703,
+          "attribution_rank": 28,
+          "documents": 9
+        },
+        {
+          "term": "movie",
+          "chi2": 20.55132763025049,
+          "chi2_rank": 47,
+          "mean_abs_attribution": 0.007894746085551813,
+          "attribution_rank": 40,
+          "documents": 127
+        },
+        {
+          "term": "could",
+          "chi2": 19.949416705608467,
+          "chi2_rank": 48,
+          "mean_abs_attribution": 0.0038583358974321517,
+          "attribution_rank": 66,
+          "documents": 47
+        },
+        {
+          "term": "there",
+          "chi2": 19.921510320217184,
+          "chi2_rank": 49,
+          "mean_abs_attribution": 0.003916395571496751,
+          "attribution_rank": 65,
+          "documents": 75
+        },
+        {
+          "term": "script",
+          "chi2": 19.8643876055243,
+          "chi2_rank": 50,
+          "mean_abs_attribution": 0.008873794972896577,
+          "attribution_rank": 35,
+          "documents": 20
+        },
+        {
+          "term": "gives",
+          "chi2": 19.653211576600402,
+          "chi2_rank": 51,
+          "mean_abs_attribution": 0.0018582233676203977,
+          "attribution_rank": 82,
+          "documents": 9
+        },
+        {
+          "term": "annoying",
+          "chi2": 19.47391812814459,
+          "chi2_rank": 52,
+          "mean_abs_attribution": 0.03652465343475342,
+          "attribution_rank": 13,
+          "documents": 3
+        },
+        {
+          "term": "avoid",
+          "chi2": 19.36995703369679,
+          "chi2_rank": 53,
+          "mean_abs_attribution": 0.013624541461467743,
+          "attribution_rank": 29,
+          "documents": 8
+        },
+        {
+          "term": "will",
+          "chi2": 19.31027281037357,
+          "chi2_rank": 54,
+          "mean_abs_attribution": 0.0035262207190195714,
+          "attribution_rank": 69,
+          "documents": 51
+        },
+        {
+          "term": "cheap",
+          "chi2": 19.30624078576858,
+          "chi2_rank": 55,
+          "mean_abs_attribution": 0.007628336548805237,
+          "attribution_rank": 42,
+          "documents": 4
+        },
+        {
+          "term": "unless",
+          "chi2": 19.29173650581461,
+          "chi2_rank": 56,
+          "mean_abs_attribution": 0.025709259510040283,
+          "attribution_rank": 20,
+          "documents": 5
+        },
+        {
+          "term": "don",
+          "chi2": 19.24483800261747,
+          "chi2_rank": 57,
+          "mean_abs_attribution": 0.004035898825017418,
+          "attribution_rank": 62,
+          "documents": 41
+        },
+        {
+          "term": "make",
+          "chi2": 19.186343485545606,
+          "chi2_rank": 58,
+          "mean_abs_attribution": 0.0036772860063088906,
+          "attribution_rank": 68,
+          "documents": 37
+        },
+        {
+          "term": "heart",
+          "chi2": 19.141926146205225,
+          "chi2_rank": 59,
+          "mean_abs_attribution": 0.002317929267883301,
+          "attribution_rank": 80,
+          "documents": 5
+        },
+        {
+          "term": "crap",
+          "chi2": 18.724802946119638,
+          "chi2_rank": 60,
+          "mean_abs_attribution": 0.02102233256612505,
+          "attribution_rank": 25,
+          "documents": 7
+        },
+        {
+          "term": "wasted",
+          "chi2": 18.69411700793004,
+          "chi2_rank": 61,
+          "mean_abs_attribution": 0.0008213122685750326,
+          "attribution_rank": 87,
+          "documents": 3
+        },
+        {
+          "term": "unfortunately",
+          "chi2": 18.42753789858124,
+          "chi2_rank": 62,
+          "mean_abs_attribution": 0.046399583419164024,
+          "attribution_rank": 7,
+          "documents": 6
+        },
+        {
+          "term": "just",
+          "chi2": 18.037649030359148,
+          "chi2_rank": 63,
+          "mean_abs_attribution": 0.00678754100551853,
+          "attribution_rank": 48,
+          "documents": 77
+        },
+        {
+          "term": "why",
+          "chi2": 17.951553701065187,
+          "chi2_rank": 64,
+          "mean_abs_attribution": 0.007285663485527038,
+          "attribution_rank": 43,
+          "documents": 20
+        },
+        {
+          "term": "supporting",
+          "chi2": 17.670841846011694,
+          "chi2_rank": 65,
+          "mean_abs_attribution": 0.0016480684280395508,
+          "attribution_rank": 83,
+          "documents": 5
+        },
+        {
+          "term": "like",
+          "chi2": 17.59112666259614,
+          "chi2_rank": 66,
+          "mean_abs_attribution": 0.00666333770050722,
+          "attribution_rank": 49,
+          "documents": 85
+        },
+        {
+          "term": "favorite",
+          "chi2": 17.4947941408345,
+          "chi2_rank": 67,
+          "mean_abs_attribution": 0.006252646446228027,
+          "attribution_rank": 53,
+          "documents": 10
+        },
+        {
+          "term": "classic",
+          "chi2": 17.415136088843795,
+          "chi2_rank": 68,
+          "mean_abs_attribution": 0.013153275618186364,
+          "attribution_rank": 30,
+          "documents": 13
+        },
+        {
+          "term": "effects",
+          "chi2": 17.24561439541289,
+          "chi2_rank": 69,
+          "mean_abs_attribution": 0.0009470343589782715,
+          "attribution_rank": 86,
+          "documents": 10
+        },
+        {
+          "term": "your",
+          "chi2": 16.821790515703903,
+          "chi2_rank": 70,
+          "mean_abs_attribution": 0.003961230146473852,
+          "attribution_rank": 64,
+          "documents": 29
+        },
+        {
+          "term": "family",
+          "chi2": 16.69711379643349,
+          "chi2_rank": 71,
+          "mean_abs_attribution": 0.005502396669143285,
+          "attribution_rank": 57,
+          "documents": 13
+        },
+        {
+          "term": "works",
+          "chi2": 16.683827333460023,
+          "chi2_rank": 72,
+          "mean_abs_attribution": 0.0033189579844474792,
+          "attribution_rank": 73,
+          "documents": 8
+        },
+        {
+          "term": "wonderfully",
+          "chi2": 16.471210027000357,
+          "chi2_rank": 73,
+          "mean_abs_attribution": 0.04793280363082886,
+          "attribution_rank": 6,
+          "documents": 3
+        },
+        {
+          "term": "fantastic",
+          "chi2": 15.614308156434502,
+          "chi2_rank": 74,
+          "mean_abs_attribution": 0.005788897474606832,
+          "attribution_rank": 55,
+          "documents": 6
+        },
+        {
+          "term": "superb",
+          "chi2": 15.34494520447013,
+          "chi2_rank": 75,
+          "mean_abs_attribution": 0.03558518489201864,
+          "attribution_rank": 14,
+          "documents": 3
+        },
+        {
+          "term": "recommended",
+          "chi2": 15.293551255898945,
+          "chi2_rank": 76,
+          "mean_abs_attribution": 0.008695602416992188,
+          "attribution_rank": 37,
+          "documents": 3
+        },
+        {
+          "term": "amazing",
+          "chi2": 14.881550344440267,
+          "chi2_rank": 77,
+          "mean_abs_attribution": 0.030835874378681183,
+          "attribution_rank": 16,
+          "documents": 8
+        },
+        {
+          "term": "its",
+          "chi2": 14.489767581787005,
+          "chi2_rank": 78,
+          "mean_abs_attribution": 0.0026597595005704647,
+          "attribution_rank": 79,
+          "documents": 38
+        },
+        {
+          "term": "both",
+          "chi2": 14.252692889084756,
+          "chi2_rank": 79,
+          "mean_abs_attribution": 0.006057471036911011,
+          "attribution_rank": 54,
+          "documents": 22
+        },
+        {
+          "term": "lives",
+          "chi2": 13.60209532205738,
+          "chi2_rank": 80,
+          "mean_abs_attribution": 0.005780763924121857,
+          "attribution_rank": 56,
+          "documents": 4
+        },
+        {
+          "term": "well",
+          "chi2": 13.546263524846616,
+          "chi2_rank": 81,
+          "mean_abs_attribution": 0.010169340309753916,
+          "attribution_rank": 32,
+          "documents": 51
+        },
+        {
+          "term": "7",
+          "chi2": 13.524306653536117,
+          "chi2_rank": 82,
+          "mean_abs_attribution": 0.009154260158538818,
+          "attribution_rank": 33,
+          "documents": 6
+        },
+        {
+          "term": "beauty",
+          "chi2": 13.502033750899114,
+          "chi2_rank": 83,
+          "mean_abs_attribution": 0.008609890937805176,
+          "attribution_rank": 39,
+          "documents": 3
+        },
+        {
+          "term": "also",
+          "chi2": 13.28385354771821,
+          "chi2_rank": 84,
+          "mean_abs_attribution": 0.006923104689373234,
+          "attribution_rank": 45,
+          "documents": 41
+        },
+        {
+          "term": "always",
+          "chi2": 13.069950243162195,
+          "chi2_rank": 85,
+          "mean_abs_attribution": 0.006818495013497092,
+          "attribution_rank": 47,
+          "documents": 11
+        },
+        {
+          "term": "8",
+          "chi2": 12.770770169879764,
+          "chi2_rank": 86,
+          "mean_abs_attribution": 0.0004734992980957031,
+          "attribution_rank": 88,
+          "documents": 4
+        },
+        {
+          "term": "brilliant",
+          "chi2": 12.770770169879764,
+          "chi2_rank": 87,
+          "mean_abs_attribution": 0.06313397983709972,
+          "attribution_rank": 5,
+          "documents": 8
+        },
+        {
+          "term": "charming",
+          "chi2": 12.547535934408808,
+          "chi2_rank": 88,
+          "mean_abs_attribution": 0.0012468496958414714,
+          "attribution_rank": 84,
+          "documents": 3
+        }
+      ]
+    }
+  }
+}

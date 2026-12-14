@@ -1,0 +1,29 @@
+{
+  "dataset": "sentiment",
+  "seed": 13,
+  "chi2_file": "results/chi2_selected_sentiment.json",
+  "sources": {
+    "integrated_gradients": "results/explanations/sample200_ig_distilbert_pad_steps50.json",
+    "occlusion": "results/explanations/sample200_occlusion_distilbert.json"
+  },
+  "headline": "integrated_gradients",
+  "entries_used": "original version only",
+  "min_documents": 3,
+  "ks": [
+    10,
+    20,
+    50
+  ],
+  "chance": "k / shared vocabulary size",
+  "min_validity_rho": 0.5,
+  "shared_vocabulary_size": {
+    "integrated_gradients": 88,
+    "occlusion": 88
+  },
+  "validity_passed": true,
+  "outputs": [
+    "results/rq4_overlap_sentiment.json",
+    "results/figures/rq4_overlap_sentiment.png"
+  ],
+  "runtime_seconds": 3.9
+}

@@ -1,0 +1,17 @@
+{
+  "dataset": "sentiment",
+  "seed": 13,
+  "data_used": "train/original",
+  "split_sizes": {
+    "train": 1707
+  },
+  "top_per_class": 50,
+  "figure_top": 20,
+  "vocabulary_size": 18833,
+  "outputs": [
+    "results/chi2_selected_sentiment.json",
+    "results/figures/chi2_sentiment_negative.png",
+    "results/figures/chi2_sentiment_positive.png"
+  ],
+  "runtime_seconds": 3.3
+}

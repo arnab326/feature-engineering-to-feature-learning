@@ -1,0 +1,922 @@
+{
+  "dataset": "sentiment",
+  "seed": 13,
+  "split": "train",
+  "statistic": "Pearson chi-square, 2x2 document table, each class against the rest, no continuity correction",
+  "vectoriser": {
+    "class": "CountVectorizer",
+    "binary": true,
+    "token_pattern": "\\w+",
+    "lowercase": true
+  },
+  "ranking": "positively associated terms only, by chi-square, ties by term",
+  "n_documents": 1707,
+  "class_counts": {
+    "negative": 851,
+    "positive": 856
+  },
+  "vocabulary_size": 18833,
+  "top_per_class": 50,
+  "terms": [
+    {
+      "term": "bad",
+      "class": "negative",
+      "label": 0,
+      "chi2": 136.81969444570123,
+      "rank": 1,
+      "documents_with_term": 317,
+      "documents_with_term_in_class": 252
+    },
+    {
+      "term": "worst",
+      "class": "negative",
+      "label": 0,
+      "chi2": 95.14855655312616,
+      "rank": 2,
+      "documents_with_term": 134,
+      "documents_with_term_in_class": 121
+    },
+    {
+      "term": "horror",
+      "class": "negative",
+      "label": 0,
+      "chi2": 93.93833207282209,
+      "rank": 3,
+      "documents_with_term": 110,
+      "documents_with_term_in_class": 104
+    },
+    {
+      "term": "waste",
+      "class": "negative",
+      "label": 0,
+      "chi2": 80.60210867474105,
+      "rank": 4,
+      "documents_with_term": 98,
+      "documents_with_term_in_class": 92
+    },
+    {
+      "term": "awful",
+      "class": "negative",
+      "label": 0,
+      "chi2": 77.30577738167122,
+      "rank": 5,
+      "documents_with_term": 95,
+      "documents_with_term_in_class": 89
+    },
+    {
+      "term": "terrible",
+      "class": "negative",
+      "label": 0,
+      "chi2": 63.922591382010104,
+      "rank": 6,
+      "documents_with_term": 86,
+      "documents_with_term_in_class": 79
+    },
+    {
+      "term": "worse",
+      "class": "negative",
+      "label": 0,
+      "chi2": 52.02353038245109,
+      "rank": 7,
+      "documents_with_term": 78,
+      "documents_with_term_in_class": 70
+    },
+    {
+      "term": "boring",
+      "class": "negative",
+      "label": 0,
+      "chi2": 48.48988280501545,
+      "rank": 8,
+      "documents_with_term": 96,
+      "documents_with_term_in_class": 81
+    },
+    {
+      "term": "poor",
+      "class": "negative",
+      "label": 0,
+      "chi2": 48.48988280501545,
+      "rank": 9,
+      "documents_with_term": 96,
+      "documents_with_term_in_class": 81
+    },
+    {
+      "term": "t",
+      "class": "negative",
+      "label": 0,
+      "chi2": 44.731133653055956,
+      "rank": 10,
+      "documents_with_term": 923,
+      "documents_with_term_in_class": 529
+    },
+    {
+      "term": "stupid",
+      "class": "negative",
+      "label": 0,
+      "chi2": 41.60532638540974,
+      "rank": 11,
+      "documents_with_term": 71,
+      "documents_with_term_in_class": 62
+    },
+    {
+      "term": "no",
+      "class": "negative",
+      "label": 0,
+      "chi2": 39.69911117787141,
+      "rank": 12,
+      "documents_with_term": 458,
+      "documents_with_term_in_class": 286
+    },
+    {
+      "term": "nothing",
+      "class": "negative",
+      "label": 0,
+      "chi2": 38.784659072365926,
+      "rank": 13,
+      "documents_with_term": 188,
+      "documents_with_term_in_class": 134
+    },
+    {
+      "term": "horrible",
+      "class": "negative",
+      "label": 0,
+      "chi2": 35.61704762076008,
+      "rank": 14,
+      "documents_with_term": 65,
+      "documents_with_term_in_class": 56
+    },
+    {
+      "term": "1",
+      "class": "negative",
+      "label": 0,
+      "chi2": 33.16500607964681,
+      "rank": 15,
+      "documents_with_term": 94,
+      "documents_with_term_in_class": 74
+    },
+    {
+      "term": "even",
+      "class": "negative",
+      "label": 0,
+      "chi2": 32.359802943534035,
+      "rank": 16,
+      "documents_with_term": 461,
+      "documents_with_term_in_class": 282
+    },
+    {
+      "term": "pointless",
+      "class": "negative",
+      "label": 0,
+      "chi2": 31.31799990031683,
+      "rank": 17,
+      "documents_with_term": 38,
+      "documents_with_term_in_class": 36
+    },
+    {
+      "term": "money",
+      "class": "negative",
+      "label": 0,
+      "chi2": 29.83022660658836,
+      "rank": 18,
+      "documents_with_term": 114,
+      "documents_with_term_in_class": 85
+    },
+    {
+      "term": "acting",
+      "class": "negative",
+      "label": 0,
+      "chi2": 29.309754053066587,
+      "rank": 19,
+      "documents_with_term": 347,
+      "documents_with_term_in_class": 218
+    },
+    {
+      "term": "plot",
+      "class": "negative",
+      "label": 0,
+      "chi2": 29.019406918894727,
+      "rank": 20,
+      "documents_with_term": 311,
+      "documents_with_term_in_class": 198
+    },
+    {
+      "term": "poorly",
+      "class": "negative",
+      "label": 0,
+      "chi2": 28.217858998578485,
+      "rank": 21,
+      "documents_with_term": 35,
+      "documents_with_term_in_class": 33
+    },
+    {
+      "term": "attempt",
+      "class": "negative",
+      "label": 0,
+      "chi2": 26.031725976063836,
+      "rank": 22,
+      "documents_with_term": 46,
+      "documents_with_term_in_class": 40
+    },
+    {
+      "term": "minutes",
+      "class": "negative",
+      "label": 0,
+      "chi2": 24.358849016373107,
+      "rank": 23,
+      "documents_with_term": 137,
+      "documents_with_term_in_class": 96
+    },
+    {
+      "term": "dull",
+      "class": "negative",
+      "label": 0,
+      "chi2": 23.11323609113894,
+      "rank": 24,
+      "documents_with_term": 43,
+      "documents_with_term_in_class": 37
+    },
+    {
+      "term": "pathetic",
+      "class": "negative",
+      "label": 0,
+      "chi2": 22.0736207472695,
+      "rank": 25,
+      "documents_with_term": 29,
+      "documents_with_term_in_class": 27
+    },
+    {
+      "term": "instead",
+      "class": "negative",
+      "label": 0,
+      "chi2": 22.06981914477805,
+      "rank": 26,
+      "documents_with_term": 94,
+      "documents_with_term_in_class": 69
+    },
+    {
+      "term": "something",
+      "class": "negative",
+      "label": 0,
+      "chi2": 21.90868800588162,
+      "rank": 27,
+      "documents_with_term": 227,
+      "documents_with_term_in_class": 146
+    },
+    {
+      "term": "effort",
+      "class": "negative",
+      "label": 0,
+      "chi2": 21.1916089139446,
+      "rank": 28,
+      "documents_with_term": 41,
+      "documents_with_term_in_class": 35
+    },
+    {
+      "term": "movie",
+      "class": "negative",
+      "label": 0,
+      "chi2": 20.55132763025049,
+      "rank": 29,
+      "documents_with_term": 1052,
+      "documents_with_term_in_class": 570
+    },
+    {
+      "term": "could",
+      "class": "negative",
+      "label": 0,
+      "chi2": 19.949416705608467,
+      "rank": 30,
+      "documents_with_term": 319,
+      "documents_with_term_in_class": 195
+    },
+    {
+      "term": "there",
+      "class": "negative",
+      "label": 0,
+      "chi2": 19.921510320217184,
+      "rank": 31,
+      "documents_with_term": 666,
+      "documents_with_term_in_class": 377
+    },
+    {
+      "term": "script",
+      "class": "negative",
+      "label": 0,
+      "chi2": 19.8643876055243,
+      "rank": 32,
+      "documents_with_term": 152,
+      "documents_with_term_in_class": 102
+    },
+    {
+      "term": "lacks",
+      "class": "negative",
+      "label": 0,
+      "chi2": 19.56086047123825,
+      "rank": 33,
+      "documents_with_term": 23,
+      "documents_with_term_in_class": 22
+    },
+    {
+      "term": "annoying",
+      "class": "negative",
+      "label": 0,
+      "chi2": 19.47391812814459,
+      "rank": 34,
+      "documents_with_term": 48,
+      "documents_with_term_in_class": 39
+    },
+    {
+      "term": "avoid",
+      "class": "negative",
+      "label": 0,
+      "chi2": 19.36995703369679,
+      "rank": 35,
+      "documents_with_term": 45,
+      "documents_with_term_in_class": 37
+    },
+    {
+      "term": "cheap",
+      "class": "negative",
+      "label": 0,
+      "chi2": 19.30624078576858,
+      "rank": 36,
+      "documents_with_term": 42,
+      "documents_with_term_in_class": 35
+    },
+    {
+      "term": "unless",
+      "class": "negative",
+      "label": 0,
+      "chi2": 19.29173650581461,
+      "rank": 37,
+      "documents_with_term": 39,
+      "documents_with_term_in_class": 33
+    },
+    {
+      "term": "don",
+      "class": "negative",
+      "label": 0,
+      "chi2": 19.24483800261747,
+      "rank": 38,
+      "documents_with_term": 348,
+      "documents_with_term_in_class": 210
+    },
+    {
+      "term": "make",
+      "class": "negative",
+      "label": 0,
+      "chi2": 19.186343485545606,
+      "rank": 39,
+      "documents_with_term": 300,
+      "documents_with_term_in_class": 184
+    },
+    {
+      "term": "crap",
+      "class": "negative",
+      "label": 0,
+      "chi2": 18.724802946119638,
+      "rank": 40,
+      "documents_with_term": 50,
+      "documents_with_term_in_class": 40
+    },
+    {
+      "term": "wasted",
+      "class": "negative",
+      "label": 0,
+      "chi2": 18.69411700793004,
+      "rank": 41,
+      "documents_with_term": 29,
+      "documents_with_term_in_class": 26
+    },
+    {
+      "term": "fails",
+      "class": "negative",
+      "label": 0,
+      "chi2": 18.487602593602595,
+      "rank": 42,
+      "documents_with_term": 32,
+      "documents_with_term_in_class": 28
+    },
+    {
+      "term": "unfortunately",
+      "class": "negative",
+      "label": 0,
+      "chi2": 18.42753789858124,
+      "rank": 43,
+      "documents_with_term": 66,
+      "documents_with_term_in_class": 50
+    },
+    {
+      "term": "just",
+      "class": "negative",
+      "label": 0,
+      "chi2": 18.037649030359148,
+      "rank": 44,
+      "documents_with_term": 637,
+      "documents_with_term_in_class": 360
+    },
+    {
+      "term": "why",
+      "class": "negative",
+      "label": 0,
+      "chi2": 17.951553701065187,
+      "rank": 45,
+      "documents_with_term": 186,
+      "documents_with_term_in_class": 120
+    },
+    {
+      "term": "badly",
+      "class": "negative",
+      "label": 0,
+      "chi2": 17.705407632147615,
+      "rank": 46,
+      "documents_with_term": 28,
+      "documents_with_term_in_class": 25
+    },
+    {
+      "term": "like",
+      "class": "negative",
+      "label": 0,
+      "chi2": 17.59112666259614,
+      "rank": 47,
+      "documents_with_term": 689,
+      "documents_with_term_in_class": 386
+    },
+    {
+      "term": "ridiculous",
+      "class": "negative",
+      "label": 0,
+      "chi2": 17.416317897624715,
+      "rank": 48,
+      "documents_with_term": 37,
+      "documents_with_term_in_class": 31
+    },
+    {
+      "term": "effects",
+      "class": "negative",
+      "label": 0,
+      "chi2": 17.24561439541289,
+      "rank": 49,
+      "documents_with_term": 100,
+      "documents_with_term_in_class": 70
+    },
+    {
+      "term": "your",
+      "class": "negative",
+      "label": 0,
+      "chi2": 16.821790515703903,
+      "rank": 50,
+      "documents_with_term": 238,
+      "documents_with_term_in_class": 148
+    },
+    {
+      "term": "great",
+      "class": "positive",
+      "label": 1,
+      "chi2": 71.36588695313753,
+      "rank": 1,
+      "documents_with_term": 385,
+      "documents_with_term_in_class": 266
+    },
+    {
+      "term": "romantic",
+      "class": "positive",
+      "label": 1,
+      "chi2": 63.96097917791097,
+      "rank": 2,
+      "documents_with_term": 62,
+      "documents_with_term_in_class": 62
+    },
+    {
+      "term": "wonderful",
+      "class": "positive",
+      "label": 1,
+      "chi2": 52.29264847454592,
+      "rank": 3,
+      "documents_with_term": 79,
+      "documents_with_term_in_class": 71
+    },
+    {
+      "term": "perfect",
+      "class": "positive",
+      "label": 1,
+      "chi2": 45.35257477162058,
+      "rank": 4,
+      "documents_with_term": 69,
+      "documents_with_term_in_class": 62
+    },
+    {
+      "term": "excellent",
+      "class": "positive",
+      "label": 1,
+      "chi2": 44.39342448714767,
+      "rank": 5,
+      "documents_with_term": 121,
+      "documents_with_term_in_class": 96
+    },
+    {
+      "term": "romance",
+      "class": "positive",
+      "label": 1,
+      "chi2": 42.988393198601464,
+      "rank": 6,
+      "documents_with_term": 46,
+      "documents_with_term_in_class": 45
+    },
+    {
+      "term": "love",
+      "class": "positive",
+      "label": 1,
+      "chi2": 37.53545922719577,
+      "rank": 7,
+      "documents_with_term": 276,
+      "documents_with_term_in_class": 185
+    },
+    {
+      "term": "beautiful",
+      "class": "positive",
+      "label": 1,
+      "chi2": 30.12106813014532,
+      "rank": 8,
+      "documents_with_term": 94,
+      "documents_with_term_in_class": 73
+    },
+    {
+      "term": "young",
+      "class": "positive",
+      "label": 1,
+      "chi2": 26.919206954741625,
+      "rank": 9,
+      "documents_with_term": 166,
+      "documents_with_term_in_class": 115
+    },
+    {
+      "term": "best",
+      "class": "positive",
+      "label": 1,
+      "chi2": 26.63079423194302,
+      "rank": 10,
+      "documents_with_term": 257,
+      "documents_with_term_in_class": 167
+    },
+    {
+      "term": "life",
+      "class": "positive",
+      "label": 1,
+      "chi2": 25.251765253251026,
+      "rank": 11,
+      "documents_with_term": 241,
+      "documents_with_term_in_class": 157
+    },
+    {
+      "term": "enjoyed",
+      "class": "positive",
+      "label": 1,
+      "chi2": 25.139097741098738,
+      "rank": 12,
+      "documents_with_term": 69,
+      "documents_with_term_in_class": 55
+    },
+    {
+      "term": "especially",
+      "class": "positive",
+      "label": 1,
+      "chi2": 25.018438472738843,
+      "rank": 13,
+      "documents_with_term": 124,
+      "documents_with_term_in_class": 89
+    },
+    {
+      "term": "highly",
+      "class": "positive",
+      "label": 1,
+      "chi2": 24.035449310492247,
+      "rank": 14,
+      "documents_with_term": 76,
+      "documents_with_term_in_class": 59
+    },
+    {
+      "term": "his",
+      "class": "positive",
+      "label": 1,
+      "chi2": 23.22303492940374,
+      "rank": 15,
+      "documents_with_term": 580,
+      "documents_with_term_in_class": 338
+    },
+    {
+      "term": "fun",
+      "class": "positive",
+      "label": 1,
+      "chi2": 23.18745665172174,
+      "rank": 16,
+      "documents_with_term": 124,
+      "documents_with_term_in_class": 88
+    },
+    {
+      "term": "performances",
+      "class": "positive",
+      "label": 1,
+      "chi2": 22.92501992105509,
+      "rank": 17,
+      "documents_with_term": 88,
+      "documents_with_term_in_class": 66
+    },
+    {
+      "term": "loved",
+      "class": "positive",
+      "label": 1,
+      "chi2": 22.340202755995918,
+      "rank": 18,
+      "documents_with_term": 82,
+      "documents_with_term_in_class": 62
+    },
+    {
+      "term": "sweet",
+      "class": "positive",
+      "label": 1,
+      "chi2": 21.37382138639398,
+      "rank": 19,
+      "documents_with_term": 32,
+      "documents_with_term_in_class": 29
+    },
+    {
+      "term": "drama",
+      "class": "positive",
+      "label": 1,
+      "chi2": 21.04276102869819,
+      "rank": 20,
+      "documents_with_term": 67,
+      "documents_with_term_in_class": 52
+    },
+    {
+      "term": "gives",
+      "class": "positive",
+      "label": 1,
+      "chi2": 19.653211576600402,
+      "rank": 21,
+      "documents_with_term": 76,
+      "documents_with_term_in_class": 57
+    },
+    {
+      "term": "will",
+      "class": "positive",
+      "label": 1,
+      "chi2": 19.31027281037357,
+      "rank": 22,
+      "documents_with_term": 346,
+      "documents_with_term_in_class": 210
+    },
+    {
+      "term": "heart",
+      "class": "positive",
+      "label": 1,
+      "chi2": 19.141926146205225,
+      "rank": 23,
+      "documents_with_term": 62,
+      "documents_with_term_in_class": 48
+    },
+    {
+      "term": "portrayal",
+      "class": "positive",
+      "label": 1,
+      "chi2": 18.419978779858695,
+      "rank": 24,
+      "documents_with_term": 29,
+      "documents_with_term_in_class": 26
+    },
+    {
+      "term": "beautifully",
+      "class": "positive",
+      "label": 1,
+      "chi2": 17.77770671284586,
+      "rank": 25,
+      "documents_with_term": 25,
+      "documents_with_term_in_class": 23
+    },
+    {
+      "term": "supporting",
+      "class": "positive",
+      "label": 1,
+      "chi2": 17.670841846011694,
+      "rank": 26,
+      "documents_with_term": 52,
+      "documents_with_term_in_class": 41
+    },
+    {
+      "term": "favorite",
+      "class": "positive",
+      "label": 1,
+      "chi2": 17.4947941408345,
+      "rank": 27,
+      "documents_with_term": 60,
+      "documents_with_term_in_class": 46
+    },
+    {
+      "term": "classic",
+      "class": "positive",
+      "label": 1,
+      "chi2": 17.415136088843795,
+      "rank": 28,
+      "documents_with_term": 91,
+      "documents_with_term_in_class": 65
+    },
+    {
+      "term": "moving",
+      "class": "positive",
+      "label": 1,
+      "chi2": 17.030267627981253,
+      "rank": 29,
+      "documents_with_term": 54,
+      "documents_with_term_in_class": 42
+    },
+    {
+      "term": "family",
+      "class": "positive",
+      "label": 1,
+      "chi2": 16.69711379643349,
+      "rank": 30,
+      "documents_with_term": 129,
+      "documents_with_term_in_class": 87
+    },
+    {
+      "term": "works",
+      "class": "positive",
+      "label": 1,
+      "chi2": 16.683827333460023,
+      "rank": 31,
+      "documents_with_term": 59,
+      "documents_with_term_in_class": 45
+    },
+    {
+      "term": "feelings",
+      "class": "positive",
+      "label": 1,
+      "chi2": 16.471210027000357,
+      "rank": 32,
+      "documents_with_term": 27,
+      "documents_with_term_in_class": 24
+    },
+    {
+      "term": "wonderfully",
+      "class": "positive",
+      "label": 1,
+      "chi2": 16.471210027000357,
+      "rank": 33,
+      "documents_with_term": 27,
+      "documents_with_term_in_class": 24
+    },
+    {
+      "term": "fantastic",
+      "class": "positive",
+      "label": 1,
+      "chi2": 15.614308156434502,
+      "rank": 34,
+      "documents_with_term": 44,
+      "documents_with_term_in_class": 35
+    },
+    {
+      "term": "superb",
+      "class": "positive",
+      "label": 1,
+      "chi2": 15.34494520447013,
+      "rank": 35,
+      "documents_with_term": 29,
+      "documents_with_term_in_class": 25
+    },
+    {
+      "term": "recommended",
+      "class": "positive",
+      "label": 1,
+      "chi2": 15.293551255898945,
+      "rank": 36,
+      "documents_with_term": 35,
+      "documents_with_term_in_class": 29
+    },
+    {
+      "term": "amazing",
+      "class": "positive",
+      "label": 1,
+      "chi2": 14.881550344440267,
+      "rank": 37,
+      "documents_with_term": 62,
+      "documents_with_term_in_class": 46
+    },
+    {
+      "term": "its",
+      "class": "positive",
+      "label": 1,
+      "chi2": 14.489767581787005,
+      "rank": 38,
+      "documents_with_term": 268,
+      "documents_with_term_in_class": 163
+    },
+    {
+      "term": "both",
+      "class": "positive",
+      "label": 1,
+      "chi2": 14.252692889084756,
+      "rank": 39,
+      "documents_with_term": 125,
+      "documents_with_term_in_class": 83
+    },
+    {
+      "term": "superbly",
+      "class": "positive",
+      "label": 1,
+      "chi2": 14.033318888661945,
+      "rank": 40,
+      "documents_with_term": 14,
+      "documents_with_term_in_class": 14
+    },
+    {
+      "term": "lives",
+      "class": "positive",
+      "label": 1,
+      "chi2": 13.60209532205738,
+      "rank": 41,
+      "documents_with_term": 68,
+      "documents_with_term_in_class": 49
+    },
+    {
+      "term": "well",
+      "class": "positive",
+      "label": 1,
+      "chi2": 13.546263524846616,
+      "rank": 42,
+      "documents_with_term": 425,
+      "documents_with_term_in_class": 246
+    },
+    {
+      "term": "7",
+      "class": "positive",
+      "label": 1,
+      "chi2": 13.524306653536117,
+      "rank": 43,
+      "documents_with_term": 47,
+      "documents_with_term_in_class": 36
+    },
+    {
+      "term": "beauty",
+      "class": "positive",
+      "label": 1,
+      "chi2": 13.502033750899114,
+      "rank": 44,
+      "documents_with_term": 33,
+      "documents_with_term_in_class": 27
+    },
+    {
+      "term": "also",
+      "class": "positive",
+      "label": 1,
+      "chi2": 13.28385354771821,
+      "rank": 45,
+      "documents_with_term": 324,
+      "documents_with_term_in_class": 192
+    },
+    {
+      "term": "always",
+      "class": "positive",
+      "label": 1,
+      "chi2": 13.069950243162195,
+      "rank": 46,
+      "documents_with_term": 130,
+      "documents_with_term_in_class": 85
+    },
+    {
+      "term": "captures",
+      "class": "positive",
+      "label": 1,
+      "chi2": 13.023246560151827,
+      "rank": 47,
+      "documents_with_term": 13,
+      "documents_with_term_in_class": 13
+    },
+    {
+      "term": "8",
+      "class": "positive",
+      "label": 1,
+      "chi2": 12.770770169879764,
+      "rank": 48,
+      "documents_with_term": 54,
+      "documents_with_term_in_class": 40
+    },
+    {
+      "term": "brilliant",
+      "class": "positive",
+      "label": 1,
+      "chi2": 12.770770169879764,
+      "rank": 49,
+      "documents_with_term": 54,
+      "documents_with_term_in_class": 40
+    },
+    {
+      "term": "charming",
+      "class": "positive",
+      "label": 1,
+      "chi2": 12.547535934408808,
+      "rank": 50,
+      "documents_with_term": 26,
+      "documents_with_term_in_class": 22
+    }
+  ]
+}
