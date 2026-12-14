@@ -217,7 +217,7 @@ A task is not finished until all of these are true:
 
 Keep this section up to date. Change it in the same commit as the work it describes.
 
-- **Milestone:** M1 — TF-IDF baselines and the evaluation engine
+- **Milestone:** M2 — deep model, test-set evaluation and seeds (E3–E5 done)
 - **Done:** 2026-12-14 — repository skeleton, `.gitignore`, pinned `requirements.txt`, `src/config.py`;
   `src/data.py` with tests, `notebooks/01_data.ipynb`, `results/dataset_summary.json`. Dataset column
   names confirmed; pairing and leakage assertions pass; `pytest -q` passed. Committed as `e35afa9`
@@ -231,7 +231,7 @@ Keep this section up to date. Change it in the same commit as the work it descri
   `src/evaluate.py` with tests. `results/metrics.csv` currently covers train and dev only; no model
   has been evaluated on either test set. Committed as `4cccd4f`.
 - **Remote:** private GitHub repository `arnab326/feature-engineering-to-feature-learning`,
-  `master` pushed, including `196fe67` (E3 module and Colab notebook). Cloning it from Colab needs a read-only token.
+  `master` pushed, including the E5 evaluation results. Cloning it from Colab needs a read-only token.
 - **Also done:** 2026-12-14 — `src/train_transformer.py` (E3) with tests, and
   `notebooks/03_colab_train.ipynb`. Plain PyTorch loop: lr 2e-5, batch 16, up to 3 epochs, best epoch
   kept on validation macro-F1 with patience 1. `max_length` is the smallest length measured in
@@ -263,12 +263,14 @@ Keep this section up to date. Change it in the same commit as the work it descri
 - **E5 training done:** 2026-12-14 — E2 at seeds 21 and 42 trained locally (identical to seed 13:
   same C, coefficients and metrics, as expected with `lbfgs`); E3 at seeds 21 and 42 trained on Colab
   (Tesla T4). Weights local only (`models/` is git-ignored).
-- **Next:** E5 step 4 —
-  `python -m src.evaluate --all` (first test-set use for the four new seed models)
-- **Before E5:** E2 does not depend on the seed (no random step with `lbfgs`). Proposed, not yet
-  confirmed: run all three seeds anyway and report the zero spread with the reason. E5 also needs
-  the seed list in `src/config.py` (ask first) and a per-seed model naming scheme that
-  `src/evaluate.py` can read
+- **E5 done:** 2026-12-14 — `python -m src.evaluate --all` with all seven models: E2 and E3 at seeds
+  13, 21, 42 on every split (first test-set use for the four new seed models), plus E1 at seed 13.
+  Per-seed rows in `results/metrics.csv`, mean and sample std in `results/metrics_summary.csv`.
+  E2 is identical at every seed (`lbfgs` has no random step), so its spread is reported as zero with
+  that reason. Existing rows and figures were reproduced unchanged.
+- **Next:** E6 — attributions for both models on 20 fixed documents (`src/explain_linear.py`,
+  `src/explain_transformer.py`), seed-13 models only; plan first, and the 20 documents must not be
+  picked using test or revised-test results
 - **Blocked on:** nothing
 - **Open decision:** whether to keep the duplicated and unchanged reviews (kept for now)
 - **Deep model:** DistilBERT fine-tuning (step-down to frozen embeddings + logistic regression if no
