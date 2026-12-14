@@ -1,6 +1,7 @@
 {
   "seed": 13,
   "models": [
+    "distilbert",
     "linear_bigram",
     "linear_unigram"
   ],

@@ -242,8 +242,12 @@ Keep this section up to date. Change it in the same commit as the work it descri
   ended it after epoch 2; epoch 1 was kept. Outputs in `results/metrics_distilbert.json` and
   `results/train_transformer_run_log.json`; weights in `models/distilbert/` (git-ignored, local copy
   only). Trained on GPU, so a rerun may not be bitwise identical.
-- **Next:** `python -m src.evaluate --all --splits train dev` to add E3 to `results/metrics.csv`
-  (no test set); then E4 needs permission to evaluate on the test sets
+- **E3 evaluated:** 2026-12-14 — `python -m src.evaluate --all --splits train dev` added E3 to
+  `results/metrics.csv` (train and dev only; no test set). Linear rows unchanged. E3 has the same
+  dev accuracy on original and revised by coincidence: checked per pair, the errors fall on different
+  reviews. Linear train/revised scores reflect a perfect fit to the originals, not held-out robustness.
+- **Next:** E4 — evaluate E2 and E3 on the original and revised test sets. Needs explicit permission
+  (section 9); the `src/evaluate.py` default includes the test sets, so always pass `--splits` until then
 - **Before E5:** E2 does not depend on the seed (no random step with `lbfgs`). Proposed, not yet
   confirmed: run all three seeds anyway and report the zero spread with the reason. E5 also needs
   the seed list in `src/config.py` (ask first) and a per-seed model naming scheme that
