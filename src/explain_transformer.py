@@ -132,6 +132,12 @@ def check_summary(results: list[dict]) -> dict:
     }
 
 
+def run_log_name(e6: bool, n_steps: int) -> str:
+    """Return the run-log filename; a non-default n_steps gets its own, so E9 keeps the E6 log."""
+    steps = "" if n_steps == N_STEPS else f"_steps{n_steps}"
+    return f"explain_transformer{'_e6' if e6 else ''}{steps}_run_log.json"
+
+
 def main() -> None:
     """Return nothing; explain N_CHECK validation reviews, or with --e6 the 20 E6 test documents, and write the run log."""
     parser = argparse.ArgumentParser(description=__doc__)
@@ -171,7 +177,7 @@ def main() -> None:
     run["outputs"] = [path.relative_to(config.ROOT).as_posix()]
     run["runtime_seconds"] = round(time.perf_counter() - start, 1)
     print("summary:", run["summary"], f"in {run['runtime_seconds']}s")
-    data.write_json(run, f"explain_transformer{'_e6' if args.e6 else ''}_run_log.json")
+    data.write_json(run, run_log_name(args.e6, args.n_steps))
 
 
 if __name__ == "__main__":

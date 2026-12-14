@@ -219,8 +219,8 @@ A task is not finished until all of these are true:
 
 Keep this section up to date. Change it in the same commit as the work it describes.
 
-- **Milestone:** E8 complete — comprehensiveness and sufficiency at four values of k with a random
-  baseline. E1–E8 are done; E9 remains.
+- **Milestone:** E9 complete — Integrated Gradients stability at n_steps 50 vs 200. E1–E9 are all
+  done.
 - **Done** (all 2026-12-14, all on `master`):
   - Data: repository skeleton, `.gitignore`, pinned `requirements.txt`, `src/config.py`, `src/data.py`
     with pairing and leakage assertions, `notebooks/01_data.ipynb`, `results/dataset_summary.json`
@@ -291,6 +291,16 @@ Keep this section up to date. Change it in the same commit as the work it descri
     Every recomputed prediction must match the E6 file within 1e-5 (largest gap was 0.0). Writes
     `results/faithfulness.csv` (480 rows), `results/figures/faithfulness_{comprehensiveness,
     sufficiency}.png` and the run log. Two runs were byte-identical, about 6 minutes each on CPU.
+  - E9 (2026-12-15): IG recomputed with `python -m src.explain_transformer --e6 --n-steps 50` and
+    `--n-steps 200` (all 40 E6 entries). The 50-step file reproduced byte for byte (only the run
+    log's runtime changed; that log was restored to the E6 record). `run_log_name()` gives a
+    non-default n_steps its own run log (`explain_transformer_e6_steps200_run_log.json`).
+    `src/stability.py` reads the two files without loading a model and writes
+    `results/stability.csv` (`doc_id, version, n_scored, spearman, jaccard_at_10, delta_50,
+    delta_200, delta_ratio_50, delta_ratio_200`). Spearman is the Pearson correlation of average
+    ranks with numpy (pandas 3's own Spearman calls scipy, which is not pinned); it matched scipy to
+    1e-16. Jaccard@10 uses `overlap.top_k`. Two runs were byte-identical. 200 steps took 1791 s on
+    CPU, the 50-step rerun 536 s.
   - Every re-evaluation reproduced the existing rows and figures unchanged. Weights are local only
     (`models/` is git-ignored); E3 was trained on GPU, so a rerun may not be bitwise identical.
   - Environment: `torch` was found uninstalled from `.venv` mid-session (cause unknown) and was
@@ -302,11 +312,10 @@ Keep this section up to date. Change it in the same commit as the work it descri
   and one original is shared between train and dev (ids and counts in `results/dataset_summary.json`);
   nothing has been dropped.
 - **Remote:** private GitHub repository `arnab326/feature-engineering-to-feature-learning`,
-  `master` pushed up to `662f9b8` (E6); the E7 and E8 commits are local until pushed. Cloning it from Colab needs a read-only token.
-- **Next:** E9, IG stability at n_steps 50 vs 200 (Spearman and Jaccard@10 per document to
-  `results/stability.csv`); proposed as a new `src/stability.py`, which needs approval. Plan first.
-  Then the error analysis (outside E1–E9 and against rule 5 as written: needs explicit approval) and
-  `src/export_demo.py`.
+  `master` pushed up to `662f9b8` (E6); the E7, E8 and E9 commits are local until pushed. Cloning it from Colab needs a read-only token.
+- **Next:** the error analysis (outside E1–E9 and against rule 5 as written: needs explicit
+  approval, and a single run on test/original to save per-document predictions and confidences),
+  then `src/export_demo.py` (needs the invented-word example text). Plan first.
 - **Blocked on:** nothing
 - **Open decision:** whether to keep the duplicated and unchanged reviews (kept for now)
 - **Deep model:** DistilBERT fine-tuning (step-down to frozen embeddings + logistic regression if no

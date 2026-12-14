@@ -1,0 +1,20 @@
+{
+  "seed": 13,
+  "steps": [
+    50,
+    200
+  ],
+  "k": 10,
+  "sources": [
+    "results/explanations/e6_ig_distilbert_pad_steps50.json",
+    "results/explanations/e6_ig_distilbert_pad_steps200.json"
+  ],
+  "ranking": "top-k toward the predicted class, ties by position (overlap.top_k); unscored words excluded",
+  "spearman": "Pearson correlation of average ranks (pandas rank, numpy corrcoef); NaN if either side is constant",
+  "rows": 40,
+  "nan_spearman": 0,
+  "outputs": [
+    "results/stability.csv"
+  ],
+  "runtime_seconds": 0.1
+}
