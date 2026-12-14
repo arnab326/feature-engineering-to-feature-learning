@@ -141,6 +141,7 @@ pip install -r requirements.txt
 # data
 python -m src.data --download
 python -m src.data --check          # runs the pairing and leakage assertions
+python -m src.data --select         # E6: the 20 fixed test documents → results/e6_documents.json
 
 # experiments
 python -m src.train_linear          # E1, E2
@@ -148,6 +149,7 @@ python -m src.train_transformer     # E3 (run this in Colab if there is no local
 python -m src.evaluate --all        # E4, E5
 python -m src.explain_linear
 python -m src.explain_transformer
+python -m src.occlusion
 python -m src.overlap               # E7
 python -m src.faithfulness          # E8
 python -m src.export_demo           # results/ → web/public/data/demo.json
@@ -270,10 +272,13 @@ Keep this section up to date. Change it in the same commit as the work it descri
     function. DistilBERT words past the 384-token limit score `null`. The command line checks five
     validation reviews per model (`results/explanations/occlusion_*_dev_check.json`). The tiny
     fast-tokeniser DistilBERT fixture now lives in `tests/conftest.py` (`tiny_dir`).
-- **Next:** the 20-document
-  selection in `src/data.py`: a seeded draw of 10 positive and 10 negative original test reviews
-  that never looks at model output. Ask before running anything on those test documents. If Captum
-  takes more than an hour, stop and switch both models to occlusion.
+  - Done: the 20-document selection, `python -m src.data --select`. From test/original, leaving out
+    pairs whose revision equals the original (only id 8893), it draws 10 ids per label with
+    `random.Random(SEED)`. Labels and texts only, never a model. Writes `results/e6_documents.json`
+    with both versions of each review.
+- **Next:** give the three explanation modules a mode that runs on `results/e6_documents.json`
+  (originals, and revised texts as needed for E7), seed-13 models only. **Ask before running it**:
+  it touches the test set.
 - **Blocked on:** nothing
 - **Open decision:** whether to keep the duplicated and unchanged reviews (kept for now)
 - **Deep model:** DistilBERT fine-tuning (step-down to frozen embeddings + logistic regression if no

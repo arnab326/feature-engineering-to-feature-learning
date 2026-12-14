@@ -269,11 +269,7 @@ def duplicate_checks(data: Dataset) -> dict:
         for b in names[index + 1 :]
         if sets[a] & sets[b]
     }
-    unchanged = {}
-    for split in SPLITS:
-        originals = dict(zip(data[(split, "original")][2], data[(split, "original")][0]))
-        texts, _, ids = data[(split, "revised")]
-        unchanged[split] = [i for i, text in zip(ids, texts) if originals[i] == text]
+    unchanged = {split: unchanged_ids(data, split) for split in SPLITS}
     return {"within": within, "between": between, "unchanged_revision_ids": unchanged}
 
 
@@ -347,6 +343,76 @@ def summarise(data: Dataset) -> dict:
     }
 
 
+N_EXPLAINED_PER_LABEL = 10  # E6: 20 fixed test documents, balanced by label
+SELECTION_FILE = "e6_documents.json"
+
+
+def unchanged_ids(data: Dataset, split: str) -> list[int]:
+    """Return ids in one split whose revision is identical to its original."""
+    originals = dict(zip(data[(split, "original")][2], data[(split, "original")][0]))
+    texts, _, ids = data[(split, "revised")]
+    return [i for i, text in zip(ids, texts) if originals[i] == text]
+
+
+def select_documents(data: Dataset, n_per_label: int = N_EXPLAINED_PER_LABEL, seed: int = config.SEED) -> list[int]:
+    """Return sorted test ids drawn per label with a seeded RNG; uses labels and texts only, never a model.
+
+    Pairs whose revision equals the original are left out, since they carry no human edit to
+    compare an explanation against.
+    """
+    _, labels, ids = data[("test", "original")]
+    excluded = set(unchanged_ids(data, "test"))
+    rng = random.Random(seed)
+    chosen = []
+    for label in sorted(config.LABELS):
+        pool = sorted(i for i, y in zip(ids, labels) if y == label and i not in excluded)
+        if len(pool) < n_per_label:
+            raise ValueError(f"only {len(pool)} {config.LABELS[label]} test documents, need {n_per_label}")
+        chosen.extend(rng.sample(pool, n_per_label))
+    return sorted(chosen)
+
+
+def selected_documents(data: Dataset, ids: list[int]) -> list[dict]:
+    """Return the original and revised text and label of each chosen test id."""
+    original = {i: (t, y) for t, y, i in zip(*data[("test", "original")])}
+    revised = {i: (t, y) for t, y, i in zip(*data[("test", "revised")])}
+    return [
+        {
+            "id": i,
+            "label": original[i][1],
+            "label_name": config.LABELS[original[i][1]],
+            "revised_label": revised[i][1],
+            "original": original[i][0],
+            "revised": revised[i][0],
+        }
+        for i in ids
+    ]
+
+
+def write_selection(data: Dataset) -> dict:
+    """Return the run log of the E6 selection, after writing the chosen documents under results/."""
+    ids = select_documents(data)
+    rule = (
+        f"from test/original, excluding pairs whose revision equals the original, draw "
+        f"{N_EXPLAINED_PER_LABEL} ids per label with random.Random(SEED), labels in order "
+        f"{sorted(config.LABELS)}, each pool sorted by id; no model output is used"
+    )
+    content = {
+        "seed": config.SEED,
+        "rule": rule,
+        "excluded_unchanged_ids": unchanged_ids(data, "test"),
+        "ids": ids,
+        "documents": selected_documents(data, ids),
+    }
+    path = write_json(content, SELECTION_FILE)
+    return {"seed": config.SEED, "rule": rule, "ids": ids, "output": path.relative_to(config.ROOT).as_posix()}
+
+
+def load_selection(path: Path = config.RESULTS_DIR / SELECTION_FILE) -> list[dict]:
+    """Return the chosen E6 documents as written by write_selection."""
+    return json.loads(path.read_text(encoding="utf-8"))["documents"]
+
+
 def show(content: object) -> None:
     """Return nothing; print content as indented JSON."""
     print(json.dumps(content, indent=2))
@@ -365,9 +431,18 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--download", action="store_true", help="fetch missing raw files")
     parser.add_argument("--check", action="store_true", help="run pairing and leakage assertions")
+    parser.add_argument("--select", action="store_true", help="choose the 20 E6 test documents")
     args = parser.parse_args()
-    if not (args.download or args.check):
-        parser.error("pass --download and/or --check")
+    if not (args.download or args.check or args.select):
+        parser.error("pass --download, --check and/or --select")
+    if args.select:
+        config.set_seeds()
+        log = write_selection(load_all())
+        print("config:", json.dumps({k: log[k] for k in ("seed", "rule")}))
+        print("selected ids:", log["ids"], "->", log["output"])
+        write_json(log, "select_documents_run_log.json")
+        if not (args.download or args.check):
+            return
 
     config.set_seeds()
     run = {"seed": config.SEED, "source_commit": COMMIT, "download": args.download, "check": args.check}

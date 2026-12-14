@@ -102,3 +102,36 @@ def test_unmatchable_original_raises(repo: Path) -> None:
     source.write_text(HEADER + "Positive\tsomething else entirely\nNegative\ttrain dull<br />plot\n", encoding="utf-8")
     with pytest.raises(ValueError, match="no paired entry"):
         data.load_split("train", "original", repo)
+
+
+def _fake_test_split(n_per_label: int, unchanged: tuple[int, ...] = ()) -> data.Dataset:
+    """Return a dataset whose test split has n_per_label ids per label; listed ids are unchanged pairs."""
+    ids = list(range(100, 100 + 2 * n_per_label))
+    labels = [i % 2 for i in ids]
+    originals = [f"review {i}" for i in ids]
+    revised = [text if i in unchanged else f"edited {i}" for i, text in zip(ids, originals)]
+    return {("test", "original"): (originals, labels, ids), ("test", "revised"): (revised, [1 - y for y in labels], ids)}
+
+
+def test_selection_is_balanced_seeded_and_skips_unchanged_pairs() -> None:
+    """Return nothing; n per label, the same ids every time, never an unchanged pair."""
+    dataset = _fake_test_split(30, unchanged=(100, 101, 102))
+    first = data.select_documents(dataset, n_per_label=10)
+    assert first == data.select_documents(dataset, n_per_label=10) == sorted(first)
+    labels = dict(zip(dataset[("test", "original")][2], dataset[("test", "original")][1]))
+    assert sorted(labels[i] for i in first) == [0] * 10 + [1] * 10
+    assert not {100, 101, 102} & set(first)
+    assert first != data.select_documents(dataset, n_per_label=10, seed=21)
+
+
+def test_selection_refuses_too_few_documents() -> None:
+    """Return nothing; a label with fewer than n eligible documents raises."""
+    with pytest.raises(ValueError):
+        data.select_documents(_fake_test_split(3, unchanged=(100,)), n_per_label=3)
+
+
+def test_selected_documents_carry_both_versions() -> None:
+    """Return nothing; each entry holds its original and revised text with opposite labels."""
+    dataset = _fake_test_split(2)
+    (entry,) = data.selected_documents(dataset, [101])
+    assert entry == {"id": 101, "label": 1, "label_name": "positive", "revised_label": 0, "original": "review 101", "revised": "edited 101"}

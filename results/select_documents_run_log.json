@@ -1,0 +1,27 @@
+{
+  "seed": 13,
+  "rule": "from test/original, excluding pairs whose revision equals the original, draw 10 ids per label with random.Random(SEED), labels in order [0, 1], each pool sorted by id; no model output is used",
+  "ids": [
+    1737,
+    2465,
+    2703,
+    2999,
+    6836,
+    7172,
+    8648,
+    9191,
+    9545,
+    9609,
+    13371,
+    14083,
+    14267,
+    14854,
+    15247,
+    17741,
+    19030,
+    19268,
+    19736,
+    21352
+  ],
+  "output": "results/e6_documents.json"
+}
