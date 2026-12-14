@@ -231,7 +231,7 @@ Keep this section up to date. Change it in the same commit as the work it descri
   `src/evaluate.py` with tests. `results/metrics.csv` currently covers train and dev only; no model
   has been evaluated on either test set. Committed as `4cccd4f`.
 - **Remote:** private GitHub repository `arnab326/feature-engineering-to-feature-learning`,
-  `master` pushed up to `4cccd4f`. Cloning it from Colab needs a read-only token.
+  `master` pushed, including `196fe67` (E3 module and Colab notebook). Cloning it from Colab needs a read-only token.
 - **Also done:** 2026-12-14 — `src/train_transformer.py` (E3) with tests, and
   `notebooks/03_colab_train.ipynb`. Plain PyTorch loop: lr 2e-5, batch 16, up to 3 epochs, best epoch
   kept on validation macro-F1 with patience 1. `max_length` is the smallest length measured in
