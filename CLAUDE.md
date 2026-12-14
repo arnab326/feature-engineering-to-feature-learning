@@ -328,6 +328,12 @@ Keep this section up to date. Change it in the same commit as the work it descri
     `git_commit`/`generated_at` are HEAD's; it refuses uncommitted changes, so the committed file
     names the commit before the one that adds it. Two runs were byte-identical. 9609 has `null`
     DistilBERT scores past 384 tokens; the website must show them as unscored.
+  - README (2026-12-15): rewritten with no result values (rule 1): it links to `results/` files and
+    embeds the committed figures. Sections: comparison, data, setup, reproduce table (marking the
+    commands that read a test set), experiments, method notes, reproducibility, limitations,
+    error-analysis annotation, layout as it exists, references, licence. `tests/test_readme.py`
+    checks that named paths exist, that no decimal number appears outside code, and the banned
+    wording. No author name; the code licence is not chosen yet.
   - Every re-evaluation reproduced the existing rows and figures unchanged. Weights are local only
     (`models/` is git-ignored); E3 was trained on GPU, so a rerun may not be bitwise identical.
   - Environment: `torch` was found uninstalled from `.venv` mid-session (cause unknown) and was
@@ -339,9 +345,9 @@ Keep this section up to date. Change it in the same commit as the work it descri
   and one original is shared between train and dev (ids and counts in `results/dataset_summary.json`);
   nothing has been dropped.
 - **Remote:** private GitHub repository `arnab326/feature-engineering-to-feature-learning`,
-  `master` pushed up to `deb5e7b` (error analysis); later commits are local until pushed. Cloning it from Colab needs a read-only token.
-- **Next:** not yet chosen: the Next.js site in `web/`, `service/app.py`, `app_streamlit.py` or
-  the README. Re-run `python -m src.export_demo` (on a clean tree) whenever `results/` changes. The cause column in
+  `master` pushed, including the README. Cloning it from Colab needs a read-only token.
+- **Next:** not yet chosen: the Next.js site in `web/`, `service/app.py` or `app_streamlit.py`.
+  Open: the code licence and whether the README names an author. Re-run `python -m src.export_demo` (on a clean tree) whenever `results/` changes. The cause column in
   `results/error_samples.md` is to be filled in by hand.
 - **Blocked on:** nothing
 - **Open decision:** whether to keep the duplicated and unchanged reviews (kept for now)
