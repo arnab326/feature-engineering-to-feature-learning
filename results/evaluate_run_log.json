@@ -1,0 +1,17 @@
+{
+  "seed": 13,
+  "models": [
+    "linear_bigram",
+    "linear_unigram"
+  ],
+  "splits": [
+    "train",
+    "dev"
+  ],
+  "versions": [
+    "original",
+    "revised"
+  ],
+  "confidence_interval": "95% normal approximation",
+  "mcnemar_exact_below": 25
+}

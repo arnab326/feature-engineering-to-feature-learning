@@ -217,15 +217,24 @@ A task is not finished until all of these are true:
 
 Keep this section up to date. Change it in the same commit as the work it describes.
 
-- **Milestone:** M0 — environment, repository, data inspection
+- **Milestone:** M1 — TF-IDF baselines and the evaluation engine
 - **Done:** 2026-12-14 — repository skeleton, `.gitignore`, pinned `requirements.txt`, `src/config.py`;
-  `src/data.py` with tests, `notebooks/01_data.ipynb`, `results/dataset_summary.json`.
+  `src/data.py` with tests, `notebooks/01_data.ipynb`, `results/dataset_summary.json`. Dataset column
+  names confirmed; pairing and leakage assertions pass; `pytest -q` passed. Committed as `e35afa9`
+  on `master`, not pushed.
 - **Data notes:** raw columns are `Sentiment`, `Text` (plus `batch_id` in the paired files), with
   CSV-style quoting. Five originals are not exact entries in the paired files; `train` batch 18146
   holds an unrelated text in place of its original. Some revisions are identical to their original
   and one original is shared between train and dev (ids and counts in `results/dataset_summary.json`);
   nothing has been dropped.
-- **Next:** `src/train_linear.py` (E1, E2)
-- **Blocked on:** a decision on whether to keep the duplicated and unchanged reviews (kept for now)
+- **Also done:** 2026-12-14 — `src/train_linear.py` (E1, E2; C selected on validation macro-F1) and
+  `src/evaluate.py` with tests. `results/metrics.csv` currently covers train and dev only; no model
+  has been evaluated on either test set.
+- **Next:** `src/train_transformer.py` (E3); it must save the seed as `model.config.seed` and the
+  tokeniser's `model_max_length`, which `src/evaluate.py` reads
+- **Before E5:** the linear solver does not depend on the seed, so decide how to report E2 across
+  seeds; `src/evaluate.py` also needs a naming scheme for per-seed models
+- **Blocked on:** nothing
+- **Open decision:** whether to keep the duplicated and unchanged reviews (kept for now)
 - **Deep model:** DistilBERT fine-tuning (step-down to frozen embeddings + logistic regression if no
   GPU session is available within two days of starting M2)

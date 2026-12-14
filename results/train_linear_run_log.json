@@ -1,0 +1,56 @@
+{
+  "unigram": {
+    "experiment": "E1",
+    "model": "linear_unigram",
+    "seed": 13,
+    "ngram_range": [
+      1,
+      1
+    ],
+    "c_grid": [
+      0.01,
+      0.1,
+      1.0,
+      10.0,
+      100.0
+    ],
+    "max_iter": 2000,
+    "selection": "validation macro_f1",
+    "train_data": "train/original",
+    "validation_data": "dev/original",
+    "split_sizes": {
+      "train": 1707,
+      "validation": 245
+    },
+    "selected_c": 10.0,
+    "c_at_grid_edge": false,
+    "runtime_seconds": 1.585062600002857
+  },
+  "bigram": {
+    "experiment": "E2",
+    "model": "linear_bigram",
+    "seed": 13,
+    "ngram_range": [
+      1,
+      2
+    ],
+    "c_grid": [
+      0.01,
+      0.1,
+      1.0,
+      10.0,
+      100.0
+    ],
+    "max_iter": 2000,
+    "selection": "validation macro_f1",
+    "train_data": "train/original",
+    "validation_data": "dev/original",
+    "split_sizes": {
+      "train": 1707,
+      "validation": 245
+    },
+    "selected_c": 10.0,
+    "c_at_grid_edge": false,
+    "runtime_seconds": 5.818676800001413
+  }
+}
