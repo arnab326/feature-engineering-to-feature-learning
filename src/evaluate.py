@@ -1,4 +1,8 @@
-"""The only place metrics are computed: scores, intervals, confusion matrices and McNemar."""
+"""The only place metrics are computed: scores, intervals, confusion matrices and McNemar.
+
+--dataset picks the data, labels and models from config.DATASETS. Sentiment writes metrics.csv;
+another dataset writes metrics_<dataset>.csv with a majority-class baseline beside every score.
+"""
 
 import argparse
 import itertools
@@ -16,6 +20,7 @@ from statsmodels.stats.contingency_tables import mcnemar as mcnemar_test
 from src import config, data
 
 EXPERIMENTS = {"linear_unigram": "E1", "linear_bigram": "E2", "distilbert": "E3"}
+DATASET_EXPERIMENTS = {"sentiment": EXPERIMENTS, "ag_news": {"distilbert": "F3"}}
 Z_95 = 1.959963984540054
 EXACT_BELOW = 25  # discordant pairs below which McNemar uses the exact binomial test
 BATCH_SIZE = 32
@@ -40,6 +45,11 @@ def split_name(name: str) -> tuple[str, int]:
     return base, seed
 
 
+def smoke_dir(dataset: str) -> Path:
+    """Return where a --limit run reads and writes, two levels down so no real run finds it."""
+    return config.MODELS_DIR / "smoke" / dataset
+
+
 def find_models(models_dir: Path = config.MODELS_DIR) -> list[Path]:
     """Return the saved pipelines and model directories, sorted by name."""
     pipelines = list(models_dir.glob("*.joblib"))
@@ -47,31 +57,33 @@ def find_models(models_dir: Path = config.MODELS_DIR) -> list[Path]:
     return sorted(pipelines + directories, key=model_name)
 
 
-def load_predictor(model_path: Path) -> tuple[Predictor, int]:
+def load_predictor(
+    model_path: Path, device: str | None = None, batch_size: int = BATCH_SIZE
+) -> tuple[Predictor, int]:
     """Return (a texts-to-labels function, the seed the model was trained with)."""
     model_path = Path(model_path)
     if model_path.is_dir():
-        return _load_transformer(model_path)
+        return _load_transformer(model_path, device, batch_size)
     pipeline = joblib.load(model_path)
     seed = pipeline.named_steps["clf"].random_state
     return lambda texts: [int(label) for label in pipeline.predict(list(texts))], seed
 
 
-def _load_transformer(model_dir: Path) -> tuple[Predictor, int]:
+def _load_transformer(model_dir: Path, device: str | None, batch_size: int) -> tuple[Predictor, int]:
     """Return the predictor and seed of a save_pretrained sequence classifier."""
     import torch
     from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
-    device = "cuda" if torch.cuda.is_available() else "cpu"
+    device = device or ("cuda" if torch.cuda.is_available() else "cpu")
     tokenizer = AutoTokenizer.from_pretrained(model_dir)
     model = AutoModelForSequenceClassification.from_pretrained(model_dir).to(device).eval()
     max_length = min(tokenizer.model_max_length, model.config.max_position_embeddings)
 
     def predict(texts: Sequence[str]) -> list[int]:
         labels: list[int] = []
-        for start in range(0, len(texts), BATCH_SIZE):
+        for start in range(0, len(texts), batch_size):
             batch = tokenizer(
-                list(texts[start : start + BATCH_SIZE]),
+                list(texts[start : start + batch_size]),
                 padding=True,
                 truncation=True,
                 max_length=max_length,
@@ -90,9 +102,12 @@ def confidence_interval(accuracy: float, n: int) -> tuple[float, float]:
     return max(0.0, accuracy - half), min(1.0, accuracy + half)
 
 
-def compute_metrics(y_true: Sequence[int], y_pred: Sequence[int]) -> dict:
+def compute_metrics(
+    y_true: Sequence[int], y_pred: Sequence[int], label_map: dict[int, str] | None = None
+) -> dict:
     """Return n, accuracy with its interval, macro-F1, per-class scores and the confusion matrix."""
-    ids = sorted(config.LABELS)
+    label_map = label_map or config.LABELS
+    ids = sorted(label_map)
     accuracy = float(accuracy_score(y_true, y_pred))
     precision, recall, f1, support = precision_recall_fscore_support(
         y_true, y_pred, labels=ids, zero_division=0
@@ -103,7 +118,7 @@ def compute_metrics(y_true: Sequence[int], y_pred: Sequence[int]) -> dict:
         "accuracy_ci95": list(confidence_interval(accuracy, len(y_true))),
         "macro_f1": float(f1.mean()),
         "per_class": {
-            config.LABELS[i]: {
+            label_map[i]: {
                 "precision": float(precision[i]),
                 "recall": float(recall[i]),
                 "f1": float(f1[i]),
@@ -114,6 +129,14 @@ def compute_metrics(y_true: Sequence[int], y_pred: Sequence[int]) -> dict:
         # rows are the true label, columns the predicted label, both in label-id order
         "confusion_matrix": confusion_matrix(y_true, y_pred, labels=ids).tolist(),
     }
+
+
+def majority_baseline(
+    train_labels: Sequence[int], y_true: Sequence[int], label_map: dict[int, str] | None = None
+) -> dict:
+    """Return the metrics of always predicting the commonest training class (lowest id on a tie)."""
+    majority = max(sorted(set(train_labels)), key=list(train_labels).count)
+    return {"majority_class": majority, **compute_metrics(y_true, [majority] * len(y_true), label_map)}
 
 
 def evaluate(model_path: Path, split: str, version: str, repo_dir: Path = data.REPO_DIR) -> dict:
@@ -129,11 +152,13 @@ def evaluate(model_path: Path, split: str, version: str, repo_dir: Path = data.R
     }
 
 
-def confusion_matrix_figure(result: dict, path: Path) -> Path:
-    """Return the path of a labelled 2x2 PNG of one evaluate() result."""
+def confusion_matrix_figure(result: dict, path: Path, label_map: dict[int, str] | None = None) -> Path:
+    """Return the path of a labelled NxN PNG of one evaluate() result, N being the number of classes."""
+    label_map = label_map or config.LABELS
     matrix = result["confusion_matrix"]
-    names = [config.LABELS[i] for i in sorted(config.LABELS)]
-    figure = Figure(figsize=(4, 4))
+    names = [label_map[i] for i in sorted(label_map)]
+    size = max(4, len(names) + 1)
+    figure = Figure(figsize=(size, size))
     axis = figure.subplots()
     axis.imshow(matrix, cmap="Blues", vmin=0)
     largest = max(max(row) for row in matrix)
@@ -177,15 +202,16 @@ def mcnemar(model_a: Path, model_b: Path, split: str, version: str, repo_dir: Pa
     return compare_predictions(labels, predict_a(texts), predict_b(texts))
 
 
-def metric_values(result: dict) -> dict[str, float]:
+def metric_values(result: dict, label_map: dict[int, str] | None = None) -> dict[str, float]:
     """Return one evaluate() result flattened to metric name and value."""
+    label_map = label_map or config.LABELS
     values = {key: result[key] for key in ("n", "accuracy", "macro_f1")}
     values["accuracy_ci95_low"], values["accuracy_ci95_high"] = result["accuracy_ci95"]
     for name, scores in result["per_class"].items():
         values.update({f"{key}_{name}": value for key, value in scores.items()})
-    for i, row in zip(sorted(config.LABELS), result["confusion_matrix"]):
-        for j, count in zip(sorted(config.LABELS), row):
-            values[f"confusion_true_{config.LABELS[i]}_predicted_{config.LABELS[j]}"] = count
+    for i, row in zip(sorted(label_map), result["confusion_matrix"]):
+        for j, count in zip(sorted(label_map), row):
+            values[f"confusion_true_{label_map[i]}_predicted_{label_map[j]}"] = count
     return values
 
 
@@ -197,18 +223,40 @@ def _rows(experiment: str, model: str, split: str, version: str, seed: int, valu
     ]
 
 
+def _load_part(dataset: str, split: str, version: str, repo_dir: Path, limit: int | None) -> tuple[list, list]:
+    """Return (texts, labels) of one part of a dataset, cut to its first `limit` documents if given."""
+    if dataset == "sentiment":
+        texts, labels, _ = data.load_split(split, version, repo_dir)
+    else:
+        texts, labels, _ = data.load_dataset_split(dataset, split, version)
+    return texts[:limit], labels[:limit]
+
+
 def _evaluate_part(
-    predictors: dict[str, tuple[Predictor, int]], split: str, version: str, results_dir: Path, repo_dir: Path
+    predictors: dict[str, tuple[Predictor, int]], split: str, version: str, results_dir: Path, repo_dir: Path,
+    dataset: str = "sentiment", limit: int | None = None, train_labels: Sequence[int] | None = None,
 ) -> list[dict]:
     """Return the rows for every model, and every pair of models, on one split and version."""
-    texts, labels, _ = data.load_split(split, version, repo_dir)
+    label_map = config.dataset_config(dataset).labels
+    experiments = DATASET_EXPERIMENTS[dataset]
+    tag = "" if dataset == "sentiment" else f"{dataset}_"
+    texts, labels = _load_part(dataset, split, version, repo_dir, limit)
+    baseline = {}
+    if train_labels is not None:
+        scores = metric_values(majority_baseline(train_labels, labels, label_map), label_map)
+        baseline = {metric: value for metric, value in scores.items() if not NOT_SUMMARISED.match(metric)}
     predictions = {name: predict(texts) for name, (predict, _) in predictors.items()}
     rows: list[dict] = []
     for name, (_, seed) in predictors.items():
         base = split_name(name)[0]
-        result = {"model": name, "split": split, "version": version, **compute_metrics(labels, predictions[name])}
-        rows += _rows(EXPERIMENTS[base], base, split, version, seed, metric_values(result))
-        confusion_matrix_figure(result, results_dir / "figures" / f"confusion_{name}_{split}_{version}.png")
+        scores = compute_metrics(labels, predictions[name], label_map)
+        result = {"model": name, "split": split, "version": version, **scores}
+        added = _rows(experiments[base], base, split, version, seed, metric_values(result, label_map))
+        if train_labels is not None:
+            added = [{**row, "baseline": baseline.get(row["metric"])} for row in added]
+        rows += added
+        figure = results_dir / "figures" / f"confusion_{tag}{name}_{split}_{version}.png"
+        confusion_matrix_figure(result, figure, label_map)
     for a, b in itertools.combinations(predictors, 2):
         if predictors[a][1] != predictors[b][1]:
             continue  # models are compared only within one seed
@@ -216,7 +264,7 @@ def _evaluate_part(
         del outcome["test"]
         base_a, base_b = split_name(a)[0], split_name(b)[0]
         rows += _rows(
-            f"{EXPERIMENTS[base_a]}|{EXPERIMENTS[base_b]}", f"{base_a}|{base_b}", split, version,
+            f"{experiments[base_a]}|{experiments[base_b]}", f"{base_a}|{base_b}", split, version,
             predictors[a][1], {f"mcnemar_{key}": value for key, value in outcome.items()},
         )
     return rows
@@ -238,42 +286,65 @@ def summarise(metrics: pd.DataFrame) -> pd.DataFrame:
 
 
 def evaluate_all(
-    models_dir: Path = config.MODELS_DIR,
-    results_dir: Path = config.RESULTS_DIR,
+    models_dir: Path | None = None,
+    results_dir: Path | None = None,
     splits: Sequence[str] = data.SPLITS,
     repo_dir: Path = data.REPO_DIR,
+    dataset: str = "sentiment",
+    limit: int | None = None,
+    device: str | None = None,
+    batch_size: int = BATCH_SIZE,
 ) -> Path:
-    """Return the path of metrics.csv covering every saved model on the chosen splits; also writes metrics_summary.csv."""
+    """Return the path of the metrics CSV covering every saved model of a dataset on the chosen splits."""
+    entry = config.dataset_config(dataset)
+    if limit is not None and limit < 1:
+        raise ValueError(f"--limit must be at least 1, not {limit}")
+    # a --limit run is a smoke test: by default it must not overwrite a real result
+    models_dir = models_dir or (smoke_dir(dataset) if limit else entry.models_dir)
+    results_dir = results_dir or (smoke_dir(dataset) / "results" if limit else config.RESULTS_DIR)
     paths = find_models(models_dir)
     if not paths:
         raise FileNotFoundError(f"no saved models in {models_dir}")
-    unknown = [model_name(p) for p in paths if split_name(model_name(p))[0] not in EXPERIMENTS]
+    experiments = DATASET_EXPERIMENTS[dataset]
+    unknown = [model_name(p) for p in paths if split_name(model_name(p))[0] not in experiments]
     if unknown:
         raise ValueError(f"no experiment id for saved models: {unknown}")
-    predictors = {model_name(p): load_predictor(p) for p in paths}
+    predictors = {model_name(p): load_predictor(p, device, batch_size) for p in paths}
     for name, (_, seed) in predictors.items():
         if split_name(name)[1] != seed:
             raise ValueError(f"{name} was saved with seed {seed}, which its name does not say")
+    versions = list(data.VERSIONS) if dataset == "sentiment" else ["original"]
     run = {
         "seeds": sorted({seed for _, seed in predictors.values()}),
         "models": list(predictors),
         "splits": list(splits),
-        "versions": list(data.VERSIONS),
+        "versions": versions,
         "confidence_interval": "95% normal approximation",
         "mcnemar_exact_below": EXACT_BELOW,
         "mcnemar_pairs": "same seed only",
         "summary": f"mean and sample std (ddof=1) over seeds {list(config.SEEDS)}, models trained at all of them",
     }
+    train_labels = None
+    if dataset != "sentiment":
+        run["dataset"] = dataset
+        run["baseline"] = "always the commonest class of the training labels"
+        train_labels = _load_part(dataset, "train", "original", repo_dir, limit)[1]
+    if limit:
+        run["limit"] = limit
     print("config:", run)
     rows: list[dict] = []
-    for split, version in itertools.product(splits, data.VERSIONS):
-        rows += _evaluate_part(predictors, split, version, results_dir, repo_dir)
+    for split, version in itertools.product(splits, versions):
+        rows += _evaluate_part(predictors, split, version, results_dir, repo_dir, dataset, limit, train_labels)
     results_dir.mkdir(parents=True, exist_ok=True)
-    target = results_dir / "metrics.csv"
-    metrics = pd.DataFrame(rows, columns=COLUMNS)
+    tag = "" if dataset == "sentiment" else f"_{dataset}"
+    target = results_dir / f"metrics{tag}.csv"
+    columns = COLUMNS if train_labels is None else COLUMNS + ["baseline"]
+    metrics = pd.DataFrame(rows, columns=columns)
     metrics.to_csv(target, index=False, lineterminator="\n")
-    summarise(metrics).to_csv(results_dir / "metrics_summary.csv", index=False, lineterminator="\n")
-    data.write_json(run, results_dir / "evaluate_run_log.json")
+    summary = summarise(metrics)
+    if dataset == "sentiment" or len(summary):  # AG News has one seed, so no spread to report
+        summary.to_csv(results_dir / f"metrics_summary{tag}.csv", index=False, lineterminator="\n")
+    data.write_json(run, results_dir / f"evaluate_run_log{tag}.json")
     return target
 
 
@@ -283,11 +354,18 @@ def main() -> None:
     parser.add_argument("--all", action="store_true", required=True, help="evaluate every saved model")
     parser.add_argument(
         "--splits", nargs="+", choices=data.SPLITS, default=list(data.SPLITS),
-        help="splits to evaluate; the default includes both test sets",
+        help="splits to evaluate; the default includes the test split",
     )
+    parser.add_argument("--dataset", choices=tuple(config.DATASETS), default="sentiment")
+    parser.add_argument("--limit", type=int, help="smoke test on the first N documents of models/smoke/")
+    parser.add_argument("--device", choices=("cpu", "cuda"), help="default: cuda when torch sees a GPU")
+    parser.add_argument("--batch-size", type=int, default=BATCH_SIZE)
     args = parser.parse_args()
     config.set_seeds()
-    print("written:", evaluate_all(splits=args.splits))
+    written = evaluate_all(
+        splits=args.splits, dataset=args.dataset, limit=args.limit, device=args.device, batch_size=args.batch_size
+    )
+    print("written:", written)
 
 
 if __name__ == "__main__":
