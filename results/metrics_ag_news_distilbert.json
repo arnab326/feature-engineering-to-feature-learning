@@ -1,0 +1,417 @@
+{
+  "config": {
+    "experiment": "F3",
+    "model": "distilbert",
+    "base_model": "distilbert-base-uncased",
+    "seed": 13,
+    "max_length": 256,
+    "max_length_rule": "smallest measured length truncating under 5.0% of ag_news train",
+    "train_truncated_percent": 0.0,
+    "learning_rate": 2e-05,
+    "batch_size": 16,
+    "max_epochs": 3,
+    "patience": 1,
+    "optimizer": "AdamW",
+    "weight_decay": 0.0,
+    "schedule": "linear decay to 0",
+    "warmup_steps": 0,
+    "selection": "validation macro_f1, best epoch kept",
+    "train_data": "ag_news train",
+    "validation_data": "ag_news dev",
+    "split_sizes": {
+      "train": 10000,
+      "validation": 2000
+    },
+    "device": "cuda (Tesla T4)",
+    "versions": {
+      "torch": "2.14.1+cu130",
+      "transformers": "5.27.1"
+    },
+    "determinism_note": "identical on repeated CPU runs; some CUDA kernels are not bitwise deterministic",
+    "dataset": "ag_news",
+    "epochs_run": 3,
+    "best_epoch": 3
+  },
+  "train": {
+    "n": 10000,
+    "accuracy": 0.9746,
+    "accuracy_ci95": [
+      0.9715162571690741,
+      0.977683742830926
+    ],
+    "macro_f1": 0.9746380715407015,
+    "per_class": {
+      "world": {
+        "precision": 0.986901350798199,
+        "recall": 0.9647859143657463,
+        "f1": 0.9757183326588426,
+        "support": 2499
+      },
+      "sports": {
+        "precision": 0.9892344497607656,
+        "recall": 0.9967858577742065,
+        "f1": 0.9929957974784871,
+        "support": 2489
+      },
+      "business": {
+        "precision": 0.9721437222446507,
+        "recall": 0.9589804858622063,
+        "f1": 0.9655172413793104,
+        "support": 2511
+      },
+      "sci_tech": {
+        "precision": 0.9510108864696734,
+        "recall": 0.9780087964814075,
+        "f1": 0.964320914646166,
+        "support": 2501
+      }
+    },
+    "confusion_matrix": [
+      [
+        2411,
+        20,
+        30,
+        38
+      ],
+      [
+        2,
+        2481,
+        1,
+        5
+      ],
+      [
+        15,
+        5,
+        2408,
+        83
+      ],
+      [
+        15,
+        2,
+        38,
+        2446
+      ]
+    ]
+  },
+  "validation": {
+    "n": 2000,
+    "accuracy": 0.914,
+    "accuracy_ci95": [
+      0.9017127295719952,
+      0.9262872704280048
+    ],
+    "macro_f1": 0.9147138976882475,
+    "per_class": {
+      "world": {
+        "precision": 0.9298969072164949,
+        "recall": 0.884313725490196,
+        "f1": 0.9065326633165829,
+        "support": 510
+      },
+      "sports": {
+        "precision": 0.9714867617107943,
+        "recall": 0.9916839916839917,
+        "f1": 0.9814814814814815,
+        "support": 481
+      },
+      "business": {
+        "precision": 0.8973305954825462,
+        "recall": 0.875751503006012,
+        "f1": 0.8864097363083164,
+        "support": 499
+      },
+      "sci_tech": {
+        "precision": 0.8621973929236499,
+        "recall": 0.907843137254902,
+        "f1": 0.8844317096466093,
+        "support": 510
+      }
+    },
+    "confusion_matrix": [
+      [
+        451,
+        13,
+        23,
+        23
+      ],
+      [
+        1,
+        477,
+        0,
+        3
+      ],
+      [
+        14,
+        0,
+        437,
+        48
+      ],
+      [
+        19,
+        1,
+        27,
+        463
+      ]
+    ]
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.38251641070842746,
+      "validation": {
+        "n": 2000,
+        "accuracy": 0.9,
+        "accuracy_ci95": [
+          0.8868521618913513,
+          0.9131478381086487
+        ],
+        "macro_f1": 0.9008101226835579,
+        "per_class": {
+          "world": {
+            "precision": 0.9261603375527426,
+            "recall": 0.8607843137254902,
+            "f1": 0.8922764227642277,
+            "support": 510
+          },
+          "sports": {
+            "precision": 0.9634146341463414,
+            "recall": 0.9854469854469855,
+            "f1": 0.9743062692702981,
+            "support": 481
+          },
+          "business": {
+            "precision": 0.85,
+            "recall": 0.8857715430861723,
+            "f1": 0.8675171736997056,
+            "support": 499
+          },
+          "sci_tech": {
+            "precision": 0.8657587548638133,
+            "recall": 0.8725490196078431,
+            "f1": 0.869140625,
+            "support": 510
+          }
+        },
+        "confusion_matrix": [
+          [
+            439,
+            18,
+            31,
+            22
+          ],
+          [
+            2,
+            474,
+            2,
+            3
+          ],
+          [
+            13,
+            0,
+            442,
+            44
+          ],
+          [
+            20,
+            0,
+            45,
+            445
+          ]
+        ]
+      }
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.20338875449448823,
+      "validation": {
+        "n": 2000,
+        "accuracy": 0.9075,
+        "accuracy_ci95": [
+          0.8948022352581322,
+          0.9201977647418678
+        ],
+        "macro_f1": 0.9082526777046173,
+        "per_class": {
+          "world": {
+            "precision": 0.9154929577464789,
+            "recall": 0.8921568627450981,
+            "f1": 0.9036742800397219,
+            "support": 510
+          },
+          "sports": {
+            "precision": 0.9733606557377049,
+            "recall": 0.9875259875259875,
+            "f1": 0.9803921568627451,
+            "support": 481
+          },
+          "business": {
+            "precision": 0.9108695652173913,
+            "recall": 0.8396793587174348,
+            "f1": 0.8738269030239834,
+            "support": 499
+          },
+          "sci_tech": {
+            "precision": 0.8396396396396396,
+            "recall": 0.9137254901960784,
+            "f1": 0.8751173708920188,
+            "support": 510
+          }
+        },
+        "confusion_matrix": [
+          [
+            455,
+            12,
+            20,
+            23
+          ],
+          [
+            3,
+            475,
+            0,
+            3
+          ],
+          [
+            17,
+            0,
+            419,
+            63
+          ],
+          [
+            22,
+            1,
+            21,
+            466
+          ]
+        ]
+      }
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.13200235725343226,
+      "validation": {
+        "n": 2000,
+        "accuracy": 0.914,
+        "accuracy_ci95": [
+          0.9017127295719952,
+          0.9262872704280048
+        ],
+        "macro_f1": 0.9147138976882475,
+        "per_class": {
+          "world": {
+            "precision": 0.9298969072164949,
+            "recall": 0.884313725490196,
+            "f1": 0.9065326633165829,
+            "support": 510
+          },
+          "sports": {
+            "precision": 0.9714867617107943,
+            "recall": 0.9916839916839917,
+            "f1": 0.9814814814814815,
+            "support": 481
+          },
+          "business": {
+            "precision": 0.8973305954825462,
+            "recall": 0.875751503006012,
+            "f1": 0.8864097363083164,
+            "support": 499
+          },
+          "sci_tech": {
+            "precision": 0.8621973929236499,
+            "recall": 0.907843137254902,
+            "f1": 0.8844317096466093,
+            "support": 510
+          }
+        },
+        "confusion_matrix": [
+          [
+            451,
+            13,
+            23,
+            23
+          ],
+          [
+            1,
+            477,
+            0,
+            3
+          ],
+          [
+            14,
+            0,
+            437,
+            48
+          ],
+          [
+            19,
+            1,
+            27,
+            463
+          ]
+        ]
+      }
+    }
+  ],
+  "runtime_seconds": 823.9306136130001,
+  "majority_baseline": {
+    "majority_class": 2,
+    "n": 2000,
+    "accuracy": 0.2495,
+    "accuracy_ci95": [
+      0.23053539871483889,
+      0.26846460128516114
+    ],
+    "macro_f1": 0.09983993597438975,
+    "per_class": {
+      "world": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 510
+      },
+      "sports": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 481
+      },
+      "business": {
+        "precision": 0.2495,
+        "recall": 1.0,
+        "f1": 0.399359743897559,
+        "support": 499
+      },
+      "sci_tech": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 510
+      }
+    },
+    "confusion_matrix": [
+      [
+        0,
+        0,
+        510,
+        0
+      ],
+      [
+        0,
+        0,
+        481,
+        0
+      ],
+      [
+        0,
+        0,
+        499,
+        0
+      ],
+      [
+        0,
+        0,
+        510,
+        0
+      ]
+    ]
+  }
+}

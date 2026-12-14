@@ -1,0 +1,34 @@
+{
+  "experiment": "F3",
+  "model": "distilbert",
+  "base_model": "distilbert-base-uncased",
+  "seed": 13,
+  "max_length": 256,
+  "max_length_rule": "smallest measured length truncating under 5.0% of ag_news train",
+  "train_truncated_percent": 0.0,
+  "learning_rate": 2e-05,
+  "batch_size": 16,
+  "max_epochs": 3,
+  "patience": 1,
+  "optimizer": "AdamW",
+  "weight_decay": 0.0,
+  "schedule": "linear decay to 0",
+  "warmup_steps": 0,
+  "selection": "validation macro_f1, best epoch kept",
+  "train_data": "ag_news train",
+  "validation_data": "ag_news dev",
+  "split_sizes": {
+    "train": 10000,
+    "validation": 2000
+  },
+  "device": "cuda (Tesla T4)",
+  "versions": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.27.1"
+  },
+  "determinism_note": "identical on repeated CPU runs; some CUDA kernels are not bitwise deterministic",
+  "dataset": "ag_news",
+  "epochs_run": 3,
+  "best_epoch": 3,
+  "runtime_seconds": 823.9306136130001
+}

@@ -1,0 +1,22 @@
+{
+  "seeds": [
+    13
+  ],
+  "models": [
+    "distilbert"
+  ],
+  "splits": [
+    "train",
+    "dev",
+    "test"
+  ],
+  "versions": [
+    "original"
+  ],
+  "confidence_interval": "95% normal approximation",
+  "mcnemar_exact_below": 25,
+  "mcnemar_pairs": "same seed only",
+  "summary": "mean and sample std (ddof=1) over seeds [13, 21, 42], models trained at all of them",
+  "dataset": "ag_news",
+  "baseline": "always the commonest class of the training labels"
+}
