@@ -1,0 +1,19 @@
+{
+  "dataset": "ag_news",
+  "seed": 13,
+  "data_used": "ag_news train",
+  "split_sizes": {
+    "train": 10000
+  },
+  "top_per_class": 50,
+  "figure_top": 20,
+  "vocabulary_size": 24701,
+  "outputs": [
+    "results/chi2_selected_ag_news.json",
+    "results/figures/chi2_ag_news_world.png",
+    "results/figures/chi2_ag_news_sports.png",
+    "results/figures/chi2_ag_news_business.png",
+    "results/figures/chi2_ag_news_sci_tech.png"
+  ],
+  "runtime_seconds": 10.9
+}

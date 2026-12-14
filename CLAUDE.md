@@ -325,7 +325,8 @@ build and the GPU is silently lost. Install only what is missing.
 Keep this section up to date. Change it in the same commit as the work it describes.
 
 - **Milestone:** E1–E9, the approved error analysis, `src/export_demo.py`, F0–F3 and F5
-  are complete and on `master`. F4 and F6–F9 are approved and not started.
+  are complete and on `master`. F4 is partly done (chi-square only).
+  F6–F9 are approved and not started.
 - **Done** (all 2026-12-14 unless noted, all on `master`):
   - Data: repository skeleton, `.gitignore`, pinned `requirements.txt`, `src/config.py`, `src/data.py`
     with pairing and leakage assertions, `notebooks/01_data.ipynb`, `results/dataset_summary.json`
@@ -463,7 +464,11 @@ Keep this section up to date. Change it in the same commit as the work it descri
     only, and the probe's regularisation is the default, not tuned. The train file is sorted by
     label, so the quick-test subset is stratified. The control labels change with the set of
     properties run, so only the three-property run is kept. Hidden states are cached; a rerun takes
-    about 30 seconds. spaCy was installed for the parser and is not yet in `requirements.txt`.
+    about 30 seconds. spaCy and its `en_core_web_sm` model are in `requirements.txt`.
+  - F4, chi-square half (2026-12-15): `python -m src.select --dataset ag_news` on the 10,000
+    training documents only. Writes `results/chi2_selected_ag_news.json`, four figures and
+    `results/select_run_log_ag_news.json`; two runs gave an identical selection file. The
+    attribution half needs the AG News model and is not run.
   - Every re-evaluation reproduced the existing rows and figures unchanged. Weights are local only
     (`models/` is git-ignored); E3 was trained on GPU, so a rerun may not be bitwise identical.
   - Environment: `torch` was found uninstalled from `.venv` mid-session (cause unknown) and was
@@ -477,10 +482,10 @@ Keep this section up to date. Change it in the same commit as the work it descri
 - **Remote:** private GitHub repository `arnab326/feature-engineering-to-feature-learning`,
   `master` pushed up to `c46e208` (tag `phase2-lenses-complete`); later commits are local until
   pushed. The remote feature branches are gone. Cloning it from Colab needs a read-only token.
-- **Next:** add spaCy (and its `en_core_web_sm` model) to `requirements.txt`; copy the AG News model
-  from Drive to `models/ag_news/` and verify it locally; then F4 (the F2 comparison on AG News) and F6. The cause column in `results/error_samples.md` is
-  to be filled in by hand.
-- **Blocked on:** nothing
+- **Next:** download `ag_news_distilbert.zip` from the Drive used by Colab, unzip it into
+  `models/` (giving `models/ag_news/distilbert/`) and verify it locally; then the rest of F4 and
+  F6. The cause column in `results/error_samples.md` is to be filled in by hand.
+- **Blocked on:** the AG News model is not on this machine (F4 attributions, F6 onwards)
 - **Open decision:** whether to keep the duplicated and unchanged reviews (kept for now)
 - **Deep model:** DistilBERT fine-tuning; the step-down to frozen embeddings never fired and is no
   longer needed.

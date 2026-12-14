@@ -1,0 +1,1824 @@
+{
+  "dataset": "ag_news",
+  "seed": 13,
+  "split": "train",
+  "statistic": "Pearson chi-square, 2x2 document table, each class against the rest, no continuity correction",
+  "vectoriser": {
+    "class": "CountVectorizer",
+    "binary": true,
+    "token_pattern": "\\w+",
+    "lowercase": true
+  },
+  "ranking": "positively associated terms only, by chi-square, ties by term",
+  "n_documents": 10000,
+  "class_counts": {
+    "world": 2499,
+    "sports": 2489,
+    "business": 2511,
+    "sci_tech": 2501
+  },
+  "vocabulary_size": 24701,
+  "top_per_class": 50,
+  "terms": [
+    {
+      "term": "iraq",
+      "class": "world",
+      "label": 0,
+      "chi2": 799.3590064173175,
+      "rank": 1,
+      "documents_with_term": 360,
+      "documents_with_term_in_class": 318
+    },
+    {
+      "term": "minister",
+      "class": "world",
+      "label": 0,
+      "chi2": 631.965876823284,
+      "rank": 2,
+      "documents_with_term": 288,
+      "documents_with_term_in_class": 254
+    },
+    {
+      "term": "killed",
+      "class": "world",
+      "label": 0,
+      "chi2": 616.0585288943681,
+      "rank": 3,
+      "documents_with_term": 224,
+      "documents_with_term_in_class": 215
+    },
+    {
+      "term": "president",
+      "class": "world",
+      "label": 0,
+      "chi2": 515.0112664279407,
+      "rank": 4,
+      "documents_with_term": 454,
+      "documents_with_term_in_class": 318
+    },
+    {
+      "term": "prime",
+      "class": "world",
+      "label": 0,
+      "chi2": 459.46110102707877,
+      "rank": 5,
+      "documents_with_term": 218,
+      "documents_with_term_in_class": 190
+    },
+    {
+      "term": "iraqi",
+      "class": "world",
+      "label": 0,
+      "chi2": 405.06694463709357,
+      "rank": 6,
+      "documents_with_term": 151,
+      "documents_with_term_in_class": 144
+    },
+    {
+      "term": "israeli",
+      "class": "world",
+      "label": 0,
+      "chi2": 365.7355973198067,
+      "rank": 7,
+      "documents_with_term": 123,
+      "documents_with_term_in_class": 122
+    },
+    {
+      "term": "palestinian",
+      "class": "world",
+      "label": 0,
+      "chi2": 358.4182104333334,
+      "rank": 8,
+      "documents_with_term": 118,
+      "documents_with_term_in_class": 118
+    },
+    {
+      "term": "military",
+      "class": "world",
+      "label": 0,
+      "chi2": 334.3538053706814,
+      "rank": 9,
+      "documents_with_term": 140,
+      "documents_with_term_in_class": 128
+    },
+    {
+      "term": "troops",
+      "class": "world",
+      "label": 0,
+      "chi2": 314.79510473898654,
+      "rank": 10,
+      "documents_with_term": 109,
+      "documents_with_term_in_class": 107
+    },
+    {
+      "term": "baghdad",
+      "class": "world",
+      "label": 0,
+      "chi2": 308.3824581492653,
+      "rank": 11,
+      "documents_with_term": 112,
+      "documents_with_term_in_class": 108
+    },
+    {
+      "term": "peace",
+      "class": "world",
+      "label": 0,
+      "chi2": 304.4256346779868,
+      "rank": 12,
+      "documents_with_term": 123,
+      "documents_with_term_in_class": 114
+    },
+    {
+      "term": "nuclear",
+      "class": "world",
+      "label": 0,
+      "chi2": 282.64763330986153,
+      "rank": 13,
+      "documents_with_term": 111,
+      "documents_with_term_in_class": 104
+    },
+    {
+      "term": "forces",
+      "class": "world",
+      "label": 0,
+      "chi2": 280.4826234490846,
+      "rank": 14,
+      "documents_with_term": 147,
+      "documents_with_term_in_class": 124
+    },
+    {
+      "term": "un",
+      "class": "world",
+      "label": 0,
+      "chi2": 273.5249280622955,
+      "rank": 15,
+      "documents_with_term": 108,
+      "documents_with_term_in_class": 101
+    },
+    {
+      "term": "leader",
+      "class": "world",
+      "label": 0,
+      "chi2": 273.2468868006474,
+      "rank": 16,
+      "documents_with_term": 170,
+      "documents_with_term_in_class": 135
+    },
+    {
+      "term": "militants",
+      "class": "world",
+      "label": 0,
+      "chi2": 269.5413752222713,
+      "rank": 17,
+      "documents_with_term": 89,
+      "documents_with_term_in_class": 89
+    },
+    {
+      "term": "gaza",
+      "class": "world",
+      "label": 0,
+      "chi2": 266.4859325489679,
+      "rank": 18,
+      "documents_with_term": 88,
+      "documents_with_term_in_class": 88
+    },
+    {
+      "term": "people",
+      "class": "world",
+      "label": 0,
+      "chi2": 263.2825689689353,
+      "rank": 19,
+      "documents_with_term": 351,
+      "documents_with_term_in_class": 217
+    },
+    {
+      "term": "killing",
+      "class": "world",
+      "label": 0,
+      "chi2": 262.5693393634036,
+      "rank": 20,
+      "documents_with_term": 97,
+      "documents_with_term_in_class": 93
+    },
+    {
+      "term": "israel",
+      "class": "world",
+      "label": 0,
+      "chi2": 259.73736046135895,
+      "rank": 21,
+      "documents_with_term": 91,
+      "documents_with_term_in_class": 89
+    },
+    {
+      "term": "police",
+      "class": "world",
+      "label": 0,
+      "chi2": 245.39581795184856,
+      "rank": 22,
+      "documents_with_term": 154,
+      "documents_with_term_in_class": 122
+    },
+    {
+      "term": "bomb",
+      "class": "world",
+      "label": 0,
+      "chi2": 244.48201470499765,
+      "rank": 23,
+      "documents_with_term": 96,
+      "documents_with_term_in_class": 90
+    },
+    {
+      "term": "al",
+      "class": "world",
+      "label": 0,
+      "chi2": 236.38100973497782,
+      "rank": 24,
+      "documents_with_term": 159,
+      "documents_with_term_in_class": 123
+    },
+    {
+      "term": "government",
+      "class": "world",
+      "label": 0,
+      "chi2": 229.6536824475286,
+      "rank": 25,
+      "documents_with_term": 379,
+      "documents_with_term_in_class": 220
+    },
+    {
+      "term": "dead",
+      "class": "world",
+      "label": 0,
+      "chi2": 218.99710095423072,
+      "rank": 26,
+      "documents_with_term": 90,
+      "documents_with_term_in_class": 83
+    },
+    {
+      "term": "afp",
+      "class": "world",
+      "label": 0,
+      "chi2": 210.09339553317287,
+      "rank": 27,
+      "documents_with_term": 209,
+      "documents_with_term_in_class": 142
+    },
+    {
+      "term": "darfur",
+      "class": "world",
+      "label": 0,
+      "chi2": 208.54943528111073,
+      "rank": 28,
+      "documents_with_term": 69,
+      "documents_with_term_in_class": 69
+    },
+    {
+      "term": "soldiers",
+      "class": "world",
+      "label": 0,
+      "chi2": 207.93915980151309,
+      "rank": 29,
+      "documents_with_term": 74,
+      "documents_with_term_in_class": 72
+    },
+    {
+      "term": "in",
+      "class": "world",
+      "label": 0,
+      "chi2": 206.04933251233047,
+      "rank": 30,
+      "documents_with_term": 5273,
+      "documents_with_term_in_class": 1628
+    },
+    {
+      "term": "arafat",
+      "class": "world",
+      "label": 0,
+      "chi2": 205.50628628414717,
+      "rank": 31,
+      "documents_with_term": 68,
+      "documents_with_term_in_class": 68
+    },
+    {
+      "term": "elections",
+      "class": "world",
+      "label": 0,
+      "chi2": 201.76457777091167,
+      "rank": 32,
+      "documents_with_term": 89,
+      "documents_with_term_in_class": 80
+    },
+    {
+      "term": "iran",
+      "class": "world",
+      "label": 0,
+      "chi2": 200.9116437535054,
+      "rank": 33,
+      "documents_with_term": 84,
+      "documents_with_term_in_class": 77
+    },
+    {
+      "term": "afghan",
+      "class": "world",
+      "label": 0,
+      "chi2": 199.4218263105524,
+      "rank": 34,
+      "documents_with_term": 66,
+      "documents_with_term_in_class": 66
+    },
+    {
+      "term": "election",
+      "class": "world",
+      "label": 0,
+      "chi2": 198.04280181194193,
+      "rank": 35,
+      "documents_with_term": 155,
+      "documents_with_term_in_class": 114
+    },
+    {
+      "term": "hostage",
+      "class": "world",
+      "label": 0,
+      "chi2": 193.3398157974945,
+      "rank": 36,
+      "documents_with_term": 64,
+      "documents_with_term_in_class": 64
+    },
+    {
+      "term": "yasser",
+      "class": "world",
+      "label": 0,
+      "chi2": 190.29972862648128,
+      "rank": 37,
+      "documents_with_term": 63,
+      "documents_with_term_in_class": 63
+    },
+    {
+      "term": "bush",
+      "class": "world",
+      "label": 0,
+      "chi2": 190.06707641847888,
+      "rank": 38,
+      "documents_with_term": 175,
+      "documents_with_term_in_class": 122
+    },
+    {
+      "term": "pakistan",
+      "class": "world",
+      "label": 0,
+      "chi2": 180.50060815132952,
+      "rank": 39,
+      "documents_with_term": 104,
+      "documents_with_term_in_class": 85
+    },
+    {
+      "term": "war",
+      "class": "world",
+      "label": 0,
+      "chi2": 180.40119738114393,
+      "rank": 40,
+      "documents_with_term": 158,
+      "documents_with_term_in_class": 112
+    },
+    {
+      "term": "afghanistan",
+      "class": "world",
+      "label": 0,
+      "chi2": 179.2937038342922,
+      "rank": 41,
+      "documents_with_term": 62,
+      "documents_with_term_in_class": 61
+    },
+    {
+      "term": "said",
+      "class": "world",
+      "label": 0,
+      "chi2": 178.91217491091413,
+      "rank": 42,
+      "documents_with_term": 1616,
+      "documents_with_term_in_class": 617
+    },
+    {
+      "term": "rebels",
+      "class": "world",
+      "label": 0,
+      "chi2": 177.56588232597187,
+      "rank": 43,
+      "documents_with_term": 64,
+      "documents_with_term_in_class": 62
+    },
+    {
+      "term": "army",
+      "class": "world",
+      "label": 0,
+      "chi2": 177.09708435928283,
+      "rank": 44,
+      "documents_with_term": 92,
+      "documents_with_term_in_class": 78
+    },
+    {
+      "term": "talks",
+      "class": "world",
+      "label": 0,
+      "chi2": 176.93919091689554,
+      "rank": 45,
+      "documents_with_term": 168,
+      "documents_with_term_in_class": 116
+    },
+    {
+      "term": "sudan",
+      "class": "world",
+      "label": 0,
+      "chi2": 175.10846623904038,
+      "rank": 46,
+      "documents_with_term": 58,
+      "documents_with_term_in_class": 58
+    },
+    {
+      "term": "rebel",
+      "class": "world",
+      "label": 0,
+      "chi2": 174.53813448741283,
+      "rank": 47,
+      "documents_with_term": 68,
+      "documents_with_term_in_class": 64
+    },
+    {
+      "term": "terror",
+      "class": "world",
+      "label": 0,
+      "chi2": 165.48002743464914,
+      "rank": 48,
+      "documents_with_term": 65,
+      "documents_with_term_in_class": 61
+    },
+    {
+      "term": "country",
+      "class": "world",
+      "label": 0,
+      "chi2": 163.94615593204557,
+      "rank": 49,
+      "documents_with_term": 217,
+      "documents_with_term_in_class": 135
+    },
+    {
+      "term": "least",
+      "class": "world",
+      "label": 0,
+      "chi2": 163.79161448917003,
+      "rank": 50,
+      "documents_with_term": 183,
+      "documents_with_term_in_class": 120
+    },
+    {
+      "term": "league",
+      "class": "sports",
+      "label": 1,
+      "chi2": 639.8374743340113,
+      "rank": 1,
+      "documents_with_term": 228,
+      "documents_with_term_in_class": 220
+    },
+    {
+      "term": "game",
+      "class": "sports",
+      "label": 1,
+      "chi2": 622.8284311341642,
+      "rank": 2,
+      "documents_with_term": 396,
+      "documents_with_term_in_class": 309
+    },
+    {
+      "term": "season",
+      "class": "sports",
+      "label": 1,
+      "chi2": 588.3933578110632,
+      "rank": 3,
+      "documents_with_term": 312,
+      "documents_with_term_in_class": 260
+    },
+    {
+      "term": "win",
+      "class": "sports",
+      "label": 1,
+      "chi2": 575.5859835504618,
+      "rank": 4,
+      "documents_with_term": 333,
+      "documents_with_term_in_class": 269
+    },
+    {
+      "term": "team",
+      "class": "sports",
+      "label": 1,
+      "chi2": 522.31335666356,
+      "rank": 5,
+      "documents_with_term": 315,
+      "documents_with_term_in_class": 251
+    },
+    {
+      "term": "night",
+      "class": "sports",
+      "label": 1,
+      "chi2": 495.5232033673739,
+      "rank": 6,
+      "documents_with_term": 350,
+      "documents_with_term_in_class": 264
+    },
+    {
+      "term": "victory",
+      "class": "sports",
+      "label": 1,
+      "chi2": 484.91752132746484,
+      "rank": 7,
+      "documents_with_term": 269,
+      "documents_with_term_in_class": 221
+    },
+    {
+      "term": "cup",
+      "class": "sports",
+      "label": 1,
+      "chi2": 466.2253524494563,
+      "rank": 8,
+      "documents_with_term": 170,
+      "documents_with_term_in_class": 163
+    },
+    {
+      "term": "sports",
+      "class": "sports",
+      "label": 1,
+      "chi2": 463.30939644945335,
+      "rank": 9,
+      "documents_with_term": 174,
+      "documents_with_term_in_class": 165
+    },
+    {
+      "term": "his",
+      "class": "sports",
+      "label": 1,
+      "chi2": 438.49567163163715,
+      "rank": 10,
+      "documents_with_term": 1004,
+      "documents_with_term_in_class": 522
+    },
+    {
+      "term": "coach",
+      "class": "sports",
+      "label": 1,
+      "chi2": 430.9486448388541,
+      "rank": 11,
+      "documents_with_term": 146,
+      "documents_with_term_in_class": 144
+    },
+    {
+      "term": "football",
+      "class": "sports",
+      "label": 1,
+      "chi2": 367.06175060861216,
+      "rank": 12,
+      "documents_with_term": 133,
+      "documents_with_term_in_class": 128
+    },
+    {
+      "term": "championship",
+      "class": "sports",
+      "label": 1,
+      "chi2": 319.34607085962705,
+      "rank": 13,
+      "documents_with_term": 120,
+      "documents_with_term_in_class": 114
+    },
+    {
+      "term": "olympic",
+      "class": "sports",
+      "label": 1,
+      "chi2": 291.6346439917549,
+      "rank": 14,
+      "documents_with_term": 123,
+      "documents_with_term_in_class": 112
+    },
+    {
+      "term": "sox",
+      "class": "sports",
+      "label": 1,
+      "chi2": 270.1476340518653,
+      "rank": 15,
+      "documents_with_term": 99,
+      "documents_with_term_in_class": 95
+    },
+    {
+      "term": "points",
+      "class": "sports",
+      "label": 1,
+      "chi2": 244.96021169637729,
+      "rank": 16,
+      "documents_with_term": 119,
+      "documents_with_term_in_class": 103
+    },
+    {
+      "term": "games",
+      "class": "sports",
+      "label": 1,
+      "chi2": 240.63038222813998,
+      "rank": 17,
+      "documents_with_term": 176,
+      "documents_with_term_in_class": 132
+    },
+    {
+      "term": "he",
+      "class": "sports",
+      "label": 1,
+      "chi2": 239.51089656759734,
+      "rank": 18,
+      "documents_with_term": 602,
+      "documents_with_term_in_class": 309
+    },
+    {
+      "term": "players",
+      "class": "sports",
+      "label": 1,
+      "chi2": 232.21670645333182,
+      "rank": 19,
+      "documents_with_term": 161,
+      "documents_with_term_in_class": 123
+    },
+    {
+      "term": "champions",
+      "class": "sports",
+      "label": 1,
+      "chi2": 229.19984793638764,
+      "rank": 20,
+      "documents_with_term": 78,
+      "documents_with_term_in_class": 77
+    },
+    {
+      "term": "champion",
+      "class": "sports",
+      "label": 1,
+      "chi2": 218.24886754866222,
+      "rank": 21,
+      "documents_with_term": 77,
+      "documents_with_term_in_class": 75
+    },
+    {
+      "term": "england",
+      "class": "sports",
+      "label": 1,
+      "chi2": 214.53484456596146,
+      "rank": 22,
+      "documents_with_term": 126,
+      "documents_with_term_in_class": 102
+    },
+    {
+      "term": "athens",
+      "class": "sports",
+      "label": 1,
+      "chi2": 211.182820913952,
+      "rank": 23,
+      "documents_with_term": 112,
+      "documents_with_term_in_class": 94
+    },
+    {
+      "term": "title",
+      "class": "sports",
+      "label": 1,
+      "chi2": 209.99302851894734,
+      "rank": 24,
+      "documents_with_term": 105,
+      "documents_with_term_in_class": 90
+    },
+    {
+      "term": "nfl",
+      "class": "sports",
+      "label": 1,
+      "chi2": 209.6664655872406,
+      "rank": 25,
+      "documents_with_term": 69,
+      "documents_with_term_in_class": 69
+    },
+    {
+      "term": "quarterback",
+      "class": "sports",
+      "label": 1,
+      "chi2": 209.6664655872406,
+      "rank": 26,
+      "documents_with_term": 69,
+      "documents_with_term_in_class": 69
+    },
+    {
+      "term": "scored",
+      "class": "sports",
+      "label": 1,
+      "chi2": 207.4474867856555,
+      "rank": 27,
+      "documents_with_term": 76,
+      "documents_with_term_in_class": 73
+    },
+    {
+      "term": "match",
+      "class": "sports",
+      "label": 1,
+      "chi2": 205.08189349000682,
+      "rank": 28,
+      "documents_with_term": 85,
+      "documents_with_term_in_class": 78
+    },
+    {
+      "term": "stadium",
+      "class": "sports",
+      "label": 1,
+      "chi2": 202.8935398913779,
+      "rank": 29,
+      "documents_with_term": 77,
+      "documents_with_term_in_class": 73
+    },
+    {
+      "term": "beat",
+      "class": "sports",
+      "label": 1,
+      "chi2": 200.45447378947114,
+      "rank": 30,
+      "documents_with_term": 119,
+      "documents_with_term_in_class": 96
+    },
+    {
+      "term": "first",
+      "class": "sports",
+      "label": 1,
+      "chi2": 200.42020624086317,
+      "rank": 31,
+      "documents_with_term": 696,
+      "documents_with_term_in_class": 329
+    },
+    {
+      "term": "lead",
+      "class": "sports",
+      "label": 1,
+      "chi2": 199.9897415606021,
+      "rank": 32,
+      "documents_with_term": 219,
+      "documents_with_term_in_class": 144
+    },
+    {
+      "term": "final",
+      "class": "sports",
+      "label": 1,
+      "chi2": 198.18706306896908,
+      "rank": 33,
+      "documents_with_term": 187,
+      "documents_with_term_in_class": 129
+    },
+    {
+      "term": "yankees",
+      "class": "sports",
+      "label": 1,
+      "chi2": 197.18665875325814,
+      "rank": 34,
+      "documents_with_term": 80,
+      "documents_with_term_in_class": 74
+    },
+    {
+      "term": "round",
+      "class": "sports",
+      "label": 1,
+      "chi2": 196.6993356897735,
+      "rank": 35,
+      "documents_with_term": 126,
+      "documents_with_term_in_class": 99
+    },
+    {
+      "term": "play",
+      "class": "sports",
+      "label": 1,
+      "chi2": 190.82499005586848,
+      "rank": 36,
+      "documents_with_term": 128,
+      "documents_with_term_in_class": 99
+    },
+    {
+      "term": "red",
+      "class": "sports",
+      "label": 1,
+      "chi2": 182.6956036947209,
+      "rank": 37,
+      "documents_with_term": 141,
+      "documents_with_term_in_class": 104
+    },
+    {
+      "term": "at",
+      "class": "sports",
+      "label": 1,
+      "chi2": 182.6070980806697,
+      "rank": 38,
+      "documents_with_term": 1728,
+      "documents_with_term_in_class": 651
+    },
+    {
+      "term": "sunday",
+      "class": "sports",
+      "label": 1,
+      "chi2": 173.12923481429567,
+      "rank": 39,
+      "documents_with_term": 413,
+      "documents_with_term_in_class": 216
+    },
+    {
+      "term": "0",
+      "class": "sports",
+      "label": 1,
+      "chi2": 171.4188104429595,
+      "rank": 40,
+      "documents_with_term": 209,
+      "documents_with_term_in_class": 133
+    },
+    {
+      "term": "manager",
+      "class": "sports",
+      "label": 1,
+      "chi2": 169.12303185674023,
+      "rank": 41,
+      "documents_with_term": 108,
+      "documents_with_term_in_class": 85
+    },
+    {
+      "term": "series",
+      "class": "sports",
+      "label": 1,
+      "chi2": 167.9433770244583,
+      "rank": 42,
+      "documents_with_term": 186,
+      "documents_with_term_in_class": 122
+    },
+    {
+      "term": "boston",
+      "class": "sports",
+      "label": 1,
+      "chi2": 163.10494118667722,
+      "rank": 43,
+      "documents_with_term": 116,
+      "documents_with_term_in_class": 88
+    },
+    {
+      "term": "baseball",
+      "class": "sports",
+      "label": 1,
+      "chi2": 158.01431215251836,
+      "rank": 44,
+      "documents_with_term": 74,
+      "documents_with_term_in_class": 65
+    },
+    {
+      "term": "medal",
+      "class": "sports",
+      "label": 1,
+      "chi2": 157.9043581672443,
+      "rank": 45,
+      "documents_with_term": 67,
+      "documents_with_term_in_class": 61
+    },
+    {
+      "term": "injury",
+      "class": "sports",
+      "label": 1,
+      "chi2": 157.20838276153975,
+      "rank": 46,
+      "documents_with_term": 57,
+      "documents_with_term_in_class": 55
+    },
+    {
+      "term": "club",
+      "class": "sports",
+      "label": 1,
+      "chi2": 144.9668453295834,
+      "rank": 47,
+      "documents_with_term": 87,
+      "documents_with_term_in_class": 70
+    },
+    {
+      "term": "olympics",
+      "class": "sports",
+      "label": 1,
+      "chi2": 143.16876079806423,
+      "rank": 48,
+      "documents_with_term": 69,
+      "documents_with_term_in_class": 60
+    },
+    {
+      "term": "saturday",
+      "class": "sports",
+      "label": 1,
+      "chi2": 140.65264457021007,
+      "rank": 49,
+      "documents_with_term": 357,
+      "documents_with_term_in_class": 184
+    },
+    {
+      "term": "career",
+      "class": "sports",
+      "label": 1,
+      "chi2": 137.95429710182043,
+      "rank": 50,
+      "documents_with_term": 58,
+      "documents_with_term_in_class": 53
+    },
+    {
+      "term": "oil",
+      "class": "business",
+      "label": 2,
+      "chi2": 719.4927050209287,
+      "rank": 1,
+      "documents_with_term": 386,
+      "documents_with_term_in_class": 321
+    },
+    {
+      "term": "prices",
+      "class": "business",
+      "label": 2,
+      "chi2": 658.4262226981884,
+      "rank": 2,
+      "documents_with_term": 316,
+      "documents_with_term_in_class": 274
+    },
+    {
+      "term": "inc",
+      "class": "business",
+      "label": 2,
+      "chi2": 494.90327594292165,
+      "rank": 3,
+      "documents_with_term": 496,
+      "documents_with_term_in_class": 334
+    },
+    {
+      "term": "percent",
+      "class": "business",
+      "label": 2,
+      "chi2": 454.0868834165123,
+      "rank": 4,
+      "documents_with_term": 312,
+      "documents_with_term_in_class": 239
+    },
+    {
+      "term": "profit",
+      "class": "business",
+      "label": 2,
+      "chi2": 394.79914250858724,
+      "rank": 5,
+      "documents_with_term": 184,
+      "documents_with_term_in_class": 162
+    },
+    {
+      "term": "shares",
+      "class": "business",
+      "label": 2,
+      "chi2": 394.79914250858724,
+      "rank": 6,
+      "documents_with_term": 184,
+      "documents_with_term_in_class": 162
+    },
+    {
+      "term": "quarter",
+      "class": "business",
+      "label": 2,
+      "chi2": 334.9791691216849,
+      "rank": 7,
+      "documents_with_term": 307,
+      "documents_with_term_in_class": 214
+    },
+    {
+      "term": "stocks",
+      "class": "business",
+      "label": 2,
+      "chi2": 307.20386993300536,
+      "rank": 8,
+      "documents_with_term": 159,
+      "documents_with_term_in_class": 135
+    },
+    {
+      "term": "company",
+      "class": "business",
+      "label": 2,
+      "chi2": 297.66753189994773,
+      "rank": 9,
+      "documents_with_term": 594,
+      "documents_with_term_in_class": 326
+    },
+    {
+      "term": "sales",
+      "class": "business",
+      "label": 2,
+      "chi2": 276.9201911527774,
+      "rank": 10,
+      "documents_with_term": 226,
+      "documents_with_term_in_class": 164
+    },
+    {
+      "term": "its",
+      "class": "business",
+      "label": 2,
+      "chi2": 270.01099137354976,
+      "rank": 11,
+      "documents_with_term": 1556,
+      "documents_with_term_in_class": 649
+    },
+    {
+      "term": "billion",
+      "class": "business",
+      "label": 2,
+      "chi2": 260.2728928173511,
+      "rank": 12,
+      "documents_with_term": 250,
+      "documents_with_term_in_class": 172
+    },
+    {
+      "term": "earnings",
+      "class": "business",
+      "label": 2,
+      "chi2": 258.7576571924617,
+      "rank": 13,
+      "documents_with_term": 127,
+      "documents_with_term_in_class": 110
+    },
+    {
+      "term": "growth",
+      "class": "business",
+      "label": 2,
+      "chi2": 254.08774282834523,
+      "rank": 14,
+      "documents_with_term": 166,
+      "documents_with_term_in_class": 130
+    },
+    {
+      "term": "corp",
+      "class": "business",
+      "label": 2,
+      "chi2": 250.1613234852352,
+      "rank": 15,
+      "documents_with_term": 415,
+      "documents_with_term_in_class": 241
+    },
+    {
+      "term": "york",
+      "class": "business",
+      "label": 2,
+      "chi2": 243.37613316423665,
+      "rank": 16,
+      "documents_with_term": 518,
+      "documents_with_term_in_class": 280
+    },
+    {
+      "term": "investors",
+      "class": "business",
+      "label": 2,
+      "chi2": 236.98205638172024,
+      "rank": 17,
+      "documents_with_term": 137,
+      "documents_with_term_in_class": 112
+    },
+    {
+      "term": "fell",
+      "class": "business",
+      "label": 2,
+      "chi2": 232.96625073653226,
+      "rank": 18,
+      "documents_with_term": 116,
+      "documents_with_term_in_class": 100
+    },
+    {
+      "term": "rose",
+      "class": "business",
+      "label": 2,
+      "chi2": 231.98337202595863,
+      "rank": 19,
+      "documents_with_term": 154,
+      "documents_with_term_in_class": 120
+    },
+    {
+      "term": "dollar",
+      "class": "business",
+      "label": 2,
+      "chi2": 230.02874584149095,
+      "rank": 20,
+      "documents_with_term": 115,
+      "documents_with_term_in_class": 99
+    },
+    {
+      "term": "reuters",
+      "class": "business",
+      "label": 2,
+      "chi2": 227.82347194735473,
+      "rank": 21,
+      "documents_with_term": 1067,
+      "documents_with_term_in_class": 470
+    },
+    {
+      "term": "co",
+      "class": "business",
+      "label": 2,
+      "chi2": 219.40265207133496,
+      "rank": 22,
+      "documents_with_term": 219,
+      "documents_with_term_in_class": 149
+    },
+    {
+      "term": "stock",
+      "class": "business",
+      "label": 2,
+      "chi2": 204.95802980097912,
+      "rank": 23,
+      "documents_with_term": 132,
+      "documents_with_term_in_class": 104
+    },
+    {
+      "term": "higher",
+      "class": "business",
+      "label": 2,
+      "chi2": 204.78736265247906,
+      "rank": 24,
+      "documents_with_term": 134,
+      "documents_with_term_in_class": 105
+    },
+    {
+      "term": "us",
+      "class": "business",
+      "label": 2,
+      "chi2": 203.5739999338678,
+      "rank": 25,
+      "documents_with_term": 795,
+      "documents_with_term_in_class": 367
+    },
+    {
+      "term": "rise",
+      "class": "business",
+      "label": 2,
+      "chi2": 199.3652910692251,
+      "rank": 26,
+      "documents_with_term": 130,
+      "documents_with_term_in_class": 102
+    },
+    {
+      "term": "crude",
+      "class": "business",
+      "label": 2,
+      "chi2": 194.98115901069556,
+      "rank": 27,
+      "documents_with_term": 103,
+      "documents_with_term_in_class": 87
+    },
+    {
+      "term": "quote",
+      "class": "business",
+      "label": 2,
+      "chi2": 182.99890901024284,
+      "rank": 28,
+      "documents_with_term": 90,
+      "documents_with_term_in_class": 78
+    },
+    {
+      "term": "economy",
+      "class": "business",
+      "label": 2,
+      "chi2": 181.02270634255103,
+      "rank": 29,
+      "documents_with_term": 111,
+      "documents_with_term_in_class": 89
+    },
+    {
+      "term": "quarterly",
+      "class": "business",
+      "label": 2,
+      "chi2": 177.89036873938548,
+      "rank": 30,
+      "documents_with_term": 86,
+      "documents_with_term_in_class": 75
+    },
+    {
+      "term": "profits",
+      "class": "business",
+      "label": 2,
+      "chi2": 171.6729485796804,
+      "rank": 31,
+      "documents_with_term": 77,
+      "documents_with_term_in_class": 69
+    },
+    {
+      "term": "largest",
+      "class": "business",
+      "label": 2,
+      "chi2": 168.91250443330054,
+      "rank": 32,
+      "documents_with_term": 193,
+      "documents_with_term_in_class": 126
+    },
+    {
+      "term": "bankruptcy",
+      "class": "business",
+      "label": 2,
+      "chi2": 166.0679963003493,
+      "rank": 33,
+      "documents_with_term": 68,
+      "documents_with_term_in_class": 63
+    },
+    {
+      "term": "economic",
+      "class": "business",
+      "label": 2,
+      "chi2": 163.45813404165148,
+      "rank": 34,
+      "documents_with_term": 119,
+      "documents_with_term_in_class": 90
+    },
+    {
+      "term": "bank",
+      "class": "business",
+      "label": 2,
+      "chi2": 159.6480229804994,
+      "rank": 35,
+      "documents_with_term": 158,
+      "documents_with_term_in_class": 108
+    },
+    {
+      "term": "forecast",
+      "class": "business",
+      "label": 2,
+      "chi2": 153.05407332928405,
+      "rank": 36,
+      "documents_with_term": 73,
+      "documents_with_term_in_class": 64
+    },
+    {
+      "term": "said",
+      "class": "business",
+      "label": 2,
+      "chi2": 151.12419384153299,
+      "rank": 37,
+      "documents_with_term": 1616,
+      "documents_with_term_in_class": 602
+    },
+    {
+      "term": "financial",
+      "class": "business",
+      "label": 2,
+      "chi2": 148.60014083493152,
+      "rank": 38,
+      "documents_with_term": 131,
+      "documents_with_term_in_class": 93
+    },
+    {
+      "term": "profile",
+      "class": "business",
+      "label": 2,
+      "chi2": 147.49441636679103,
+      "rank": 39,
+      "documents_with_term": 99,
+      "documents_with_term_in_class": 77
+    },
+    {
+      "term": "wall",
+      "class": "business",
+      "label": 2,
+      "chi2": 144.6310714352269,
+      "rank": 40,
+      "documents_with_term": 100,
+      "documents_with_term_in_class": 77
+    },
+    {
+      "term": "third",
+      "class": "business",
+      "label": 2,
+      "chi2": 142.63137019020303,
+      "rank": 41,
+      "documents_with_term": 342,
+      "documents_with_term_in_class": 180
+    },
+    {
+      "term": "buy",
+      "class": "business",
+      "label": 2,
+      "chi2": 141.14154500995235,
+      "rank": 42,
+      "documents_with_term": 130,
+      "documents_with_term_in_class": 91
+    },
+    {
+      "term": "airline",
+      "class": "business",
+      "label": 2,
+      "chi2": 140.09185972504756,
+      "rank": 43,
+      "documents_with_term": 64,
+      "documents_with_term_in_class": 57
+    },
+    {
+      "term": "cuts",
+      "class": "business",
+      "label": 2,
+      "chi2": 135.98235962465324,
+      "rank": 44,
+      "documents_with_term": 76,
+      "documents_with_term_in_class": 63
+    },
+    {
+      "term": "insurance",
+      "class": "business",
+      "label": 2,
+      "chi2": 135.7991767261377,
+      "rank": 45,
+      "documents_with_term": 53,
+      "documents_with_term_in_class": 50
+    },
+    {
+      "term": "rates",
+      "class": "business",
+      "label": 2,
+      "chi2": 134.77825932060134,
+      "rank": 46,
+      "documents_with_term": 69,
+      "documents_with_term_in_class": 59
+    },
+    {
+      "term": "interest",
+      "class": "business",
+      "label": 2,
+      "chi2": 131.2699336907668,
+      "rank": 47,
+      "documents_with_term": 70,
+      "documents_with_term_in_class": 59
+    },
+    {
+      "term": "street",
+      "class": "business",
+      "label": 2,
+      "chi2": 129.89734077919235,
+      "rank": 48,
+      "documents_with_term": 118,
+      "documents_with_term_in_class": 83
+    },
+    {
+      "term": "rate",
+      "class": "business",
+      "label": 2,
+      "chi2": 129.86008348333664,
+      "rank": 49,
+      "documents_with_term": 76,
+      "documents_with_term_in_class": 62
+    },
+    {
+      "term": "pay",
+      "class": "business",
+      "label": 2,
+      "chi2": 128.48914961869232,
+      "rank": 50,
+      "documents_with_term": 125,
+      "documents_with_term_in_class": 86
+    },
+    {
+      "term": "microsoft",
+      "class": "sci_tech",
+      "label": 3,
+      "chi2": 747.4182476881235,
+      "rank": 1,
+      "documents_with_term": 300,
+      "documents_with_term_in_class": 277
+    },
+    {
+      "term": "software",
+      "class": "sci_tech",
+      "label": 3,
+      "chi2": 463.7357955714942,
+      "rank": 2,
+      "documents_with_term": 288,
+      "documents_with_term_in_class": 228
+    },
+    {
+      "term": "internet",
+      "class": "sci_tech",
+      "label": 3,
+      "chi2": 443.19874543615214,
+      "rank": 3,
+      "documents_with_term": 287,
+      "documents_with_term_in_class": 224
+    },
+    {
+      "term": "space",
+      "class": "sci_tech",
+      "label": 3,
+      "chi2": 358.2662168701779,
+      "rank": 4,
+      "documents_with_term": 162,
+      "documents_with_term_in_class": 144
+    },
+    {
+      "term": "computer",
+      "class": "sci_tech",
+      "label": 3,
+      "chi2": 335.3296609026718,
+      "rank": 5,
+      "documents_with_term": 198,
+      "documents_with_term_in_class": 160
+    },
+    {
+      "term": "users",
+      "class": "sci_tech",
+      "label": 3,
+      "chi2": 333.9743674658154,
+      "rank": 6,
+      "documents_with_term": 140,
+      "documents_with_term_in_class": 128
+    },
+    {
+      "term": "technology",
+      "class": "sci_tech",
+      "label": 3,
+      "chi2": 305.17712834628327,
+      "rank": 7,
+      "documents_with_term": 218,
+      "documents_with_term_in_class": 165
+    },
+    {
+      "term": "music",
+      "class": "sci_tech",
+      "label": 3,
+      "chi2": 296.86236192780365,
+      "rank": 8,
+      "documents_with_term": 137,
+      "documents_with_term_in_class": 121
+    },
+    {
+      "term": "web",
+      "class": "sci_tech",
+      "label": 3,
+      "chi2": 281.4593797755429,
+      "rank": 9,
+      "documents_with_term": 173,
+      "documents_with_term_in_class": 138
+    },
+    {
+      "term": "apple",
+      "class": "sci_tech",
+      "label": 3,
+      "chi2": 277.61242799716814,
+      "rank": 10,
+      "documents_with_term": 107,
+      "documents_with_term_in_class": 101
+    },
+    {
+      "term": "windows",
+      "class": "sci_tech",
+      "label": 3,
+      "chi2": 264.1159006685285,
+      "rank": 11,
+      "documents_with_term": 105,
+      "documents_with_term_in_class": 98
+    },
+    {
+      "term": "nasa",
+      "class": "sci_tech",
+      "label": 3,
+      "chi2": 256.4070927090212,
+      "rank": 12,
+      "documents_with_term": 90,
+      "documents_with_term_in_class": 88
+    },
+    {
+      "term": "online",
+      "class": "sci_tech",
+      "label": 3,
+      "chi2": 230.59734414936668,
+      "rank": 13,
+      "documents_with_term": 175,
+      "documents_with_term_in_class": 130
+    },
+    {
+      "term": "service",
+      "class": "sci_tech",
+      "label": 3,
+      "chi2": 229.83573388896588,
+      "rank": 14,
+      "documents_with_term": 215,
+      "documents_with_term_in_class": 149
+    },
+    {
+      "term": "scientists",
+      "class": "sci_tech",
+      "label": 3,
+      "chi2": 225.49795404769168,
+      "rank": 15,
+      "documents_with_term": 113,
+      "documents_with_term_in_class": 97
+    },
+    {
+      "term": "digital",
+      "class": "sci_tech",
+      "label": 3,
+      "chi2": 222.51014787946966,
+      "rank": 16,
+      "documents_with_term": 96,
+      "documents_with_term_in_class": 87
+    },
+    {
+      "term": "version",
+      "class": "sci_tech",
+      "label": 3,
+      "chi2": 204.78507736971227,
+      "rank": 17,
+      "documents_with_term": 97,
+      "documents_with_term_in_class": 85
+    },
+    {
+      "term": "pc",
+      "class": "sci_tech",
+      "label": 3,
+      "chi2": 194.45755234418434,
+      "rank": 18,
+      "documents_with_term": 98,
+      "documents_with_term_in_class": 84
+    },
+    {
+      "term": "ibm",
+      "class": "sci_tech",
+      "label": 3,
+      "chi2": 193.5526953214017,
+      "rank": 19,
+      "documents_with_term": 115,
+      "documents_with_term_in_class": 93
+    },
+    {
+      "term": "linux",
+      "class": "sci_tech",
+      "label": 3,
+      "chi2": 192.47157768708973,
+      "rank": 20,
+      "documents_with_term": 74,
+      "documents_with_term_in_class": 70
+    },
+    {
+      "term": "mobile",
+      "class": "sci_tech",
+      "label": 3,
+      "chi2": 189.23831090848378,
+      "rank": 21,
+      "documents_with_term": 142,
+      "documents_with_term_in_class": 106
+    },
+    {
+      "term": "system",
+      "class": "sci_tech",
+      "label": 3,
+      "chi2": 187.22803948852737,
+      "rank": 22,
+      "documents_with_term": 153,
+      "documents_with_term_in_class": 111
+    },
+    {
+      "term": "search",
+      "class": "sci_tech",
+      "label": 3,
+      "chi2": 171.19497218006774,
+      "rank": 23,
+      "documents_with_term": 145,
+      "documents_with_term_in_class": 104
+    },
+    {
+      "term": "server",
+      "class": "sci_tech",
+      "label": 3,
+      "chi2": 162.23068175230233,
+      "rank": 24,
+      "documents_with_term": 59,
+      "documents_with_term_in_class": 57
+    },
+    {
+      "term": "source",
+      "class": "sci_tech",
+      "label": 3,
+      "chi2": 157.46915085563148,
+      "rank": 25,
+      "documents_with_term": 96,
+      "documents_with_term_in_class": 77
+    },
+    {
+      "term": "ipod",
+      "class": "sci_tech",
+      "label": 3,
+      "chi2": 148.6073754736589,
+      "rank": 26,
+      "documents_with_term": 57,
+      "documents_with_term_in_class": 54
+    },
+    {
+      "term": "e",
+      "class": "sci_tech",
+      "label": 3,
+      "chi2": 148.20576581364796,
+      "rank": 27,
+      "documents_with_term": 105,
+      "documents_with_term_in_class": 80
+    },
+    {
+      "term": "browser",
+      "class": "sci_tech",
+      "label": 3,
+      "chi2": 144.61739419987632,
+      "rank": 28,
+      "documents_with_term": 48,
+      "documents_with_term_in_class": 48
+    },
+    {
+      "term": "researchers",
+      "class": "sci_tech",
+      "label": 3,
+      "chi2": 142.5783066882657,
+      "rank": 29,
+      "documents_with_term": 55,
+      "documents_with_term_in_class": 52
+    },
+    {
+      "term": "phone",
+      "class": "sci_tech",
+      "label": 3,
+      "chi2": 136.47838998573374,
+      "rank": 30,
+      "documents_with_term": 124,
+      "documents_with_term_in_class": 87
+    },
+    {
+      "term": "available",
+      "class": "sci_tech",
+      "label": 3,
+      "chi2": 131.16773207483752,
+      "rank": 31,
+      "documents_with_term": 63,
+      "documents_with_term_in_class": 55
+    },
+    {
+      "term": "wireless",
+      "class": "sci_tech",
+      "label": 3,
+      "chi2": 129.46406886289748,
+      "rank": 32,
+      "documents_with_term": 104,
+      "documents_with_term_in_class": 76
+    },
+    {
+      "term": "phones",
+      "class": "sci_tech",
+      "label": 3,
+      "chi2": 126.27275067283355,
+      "rank": 33,
+      "documents_with_term": 68,
+      "documents_with_term_in_class": 57
+    },
+    {
+      "term": "mail",
+      "class": "sci_tech",
+      "label": 3,
+      "chi2": 125.77536117843403,
+      "rank": 34,
+      "documents_with_term": 70,
+      "documents_with_term_in_class": 58
+    },
+    {
+      "term": "sony",
+      "class": "sci_tech",
+      "label": 3,
+      "chi2": 124.56812310275463,
+      "rank": 35,
+      "documents_with_term": 63,
+      "documents_with_term_in_class": 54
+    },
+    {
+      "term": "com",
+      "class": "sci_tech",
+      "label": 3,
+      "chi2": 123.48510766812116,
+      "rank": 36,
+      "documents_with_term": 180,
+      "documents_with_term_in_class": 109
+    },
+    {
+      "term": "devices",
+      "class": "sci_tech",
+      "label": 3,
+      "chi2": 122.48915375055,
+      "rank": 37,
+      "documents_with_term": 71,
+      "documents_with_term_in_class": 58
+    },
+    {
+      "term": "systems",
+      "class": "sci_tech",
+      "label": 3,
+      "chi2": 121.54392771840755,
+      "rank": 38,
+      "documents_with_term": 101,
+      "documents_with_term_in_class": 73
+    },
+    {
+      "term": "intel",
+      "class": "sci_tech",
+      "label": 3,
+      "chi2": 121.23770126699559,
+      "rank": 39,
+      "documents_with_term": 81,
+      "documents_with_term_in_class": 63
+    },
+    {
+      "term": "google",
+      "class": "sci_tech",
+      "label": 3,
+      "chi2": 117.7671820713739,
+      "rank": 40,
+      "documents_with_term": 111,
+      "documents_with_term_in_class": 77
+    },
+    {
+      "term": "customers",
+      "class": "sci_tech",
+      "label": 3,
+      "chi2": 116.95898461270751,
+      "rank": 41,
+      "documents_with_term": 105,
+      "documents_with_term_in_class": 74
+    },
+    {
+      "term": "launch",
+      "class": "sci_tech",
+      "label": 3,
+      "chi2": 116.50533538056493,
+      "rank": 42,
+      "documents_with_term": 101,
+      "documents_with_term_in_class": 72
+    },
+    {
+      "term": "earth",
+      "class": "sci_tech",
+      "label": 3,
+      "chi2": 115.16648451980723,
+      "rank": 43,
+      "documents_with_term": 53,
+      "documents_with_term_in_class": 47
+    },
+    {
+      "term": "desktop",
+      "class": "sci_tech",
+      "label": 3,
+      "chi2": 114.26178608783975,
+      "rank": 44,
+      "documents_with_term": 48,
+      "documents_with_term_in_class": 44
+    },
+    {
+      "term": "xp",
+      "class": "sci_tech",
+      "label": 3,
+      "chi2": 108.33241974185837,
+      "rank": 45,
+      "documents_with_term": 36,
+      "documents_with_term_in_class": 36
+    },
+    {
+      "term": "is",
+      "class": "sci_tech",
+      "label": 3,
+      "chi2": 103.73052752714929,
+      "rank": 46,
+      "documents_with_term": 1628,
+      "documents_with_term_in_class": 570
+    },
+    {
+      "term": "announced",
+      "class": "sci_tech",
+      "label": 3,
+      "chi2": 103.62511919387401,
+      "rank": 47,
+      "documents_with_term": 294,
+      "documents_with_term_in_class": 148
+    },
+    {
+      "term": "spacecraft",
+      "class": "sci_tech",
+      "label": 3,
+      "chi2": 101.88824930945941,
+      "rank": 48,
+      "documents_with_term": 39,
+      "documents_with_term_in_class": 37
+    },
+    {
+      "term": "that",
+      "class": "sci_tech",
+      "label": 3,
+      "chi2": 100.60677461848542,
+      "rank": 49,
+      "documents_with_term": 2128,
+      "documents_with_term_in_class": 710
+    },
+    {
+      "term": "firefox",
+      "class": "sci_tech",
+      "label": 3,
+      "chi2": 99.27482804410091,
+      "rank": 50,
+      "documents_with_term": 33,
+      "documents_with_term_in_class": 33
+    }
+  ]
+}

@@ -14,3 +14,7 @@ __pycache__/
 .ipynb_checkpoints/
 node_modules/
 .next/
+
+# local copies of Colab downloads; what is wanted from them is already under results/
+/colab_outputs/
+/sample200_outputs/
