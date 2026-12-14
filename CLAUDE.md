@@ -324,8 +324,8 @@ build and the GPU is silently lost. Install only what is missing.
 
 Keep this section up to date. Change it in the same commit as the work it describes.
 
-- **Milestone:** E1–E9 complete, plus the approved error analysis. Remaining from phase 1:
-  `src/export_demo.py`. Phase 2 (F0–F9) approved and not started.
+- **Milestone:** E1–E9, the approved error analysis, `src/export_demo.py` and F0 are complete.
+  F1–F9 are approved and not started.
 - **Done** (all 2026-12-14 unless noted, all on `master`):
   - Data: repository skeleton, `.gitignore`, pinned `requirements.txt`, `src/config.py`, `src/data.py`
     with pairing and leakage assertions, `notebooks/01_data.ipynb`, `results/dataset_summary.json`
@@ -416,6 +416,26 @@ Keep this section up to date. Change it in the same commit as the work it descri
     cell's sorted ids, with an empty cause column for hand annotation. It refuses to overwrite the
     file once any cause is filled in. Two runs were byte-identical. Ids 8648 and 21352 are also E6
     documents.
+  - Demo export: `src/explain_example.py` (the invented-word example, `b96da81`),
+    `src/export_demo.py` (`c969e90`) and `web/public/data/demo.json` (`dea1ffb`).
+  - F0 (2026-12-15):
+    - `config.py` (`daf1391`): `DATASETS` registry (label map, data and model directories),
+      `load_transformer(dataset, seed, device)`, `FL_DATA_DIR`/`FL_MODELS_DIR`. AG News models go
+      in `models/ag_news/`, one level down, so `evaluate --all` does not score them as sentiment
+      models. Run logs say `models/...` also under an override.
+    - `data.py` (`17ec715`): `--dataset`; `load_dataset_split(dataset, split, version)`. AG News is
+      `fancyzhx/ag_news` at a pinned revision: 10k train and 2k **dev** from the official training
+      rows (no overlap), 2k test from the official test rows, ids are row numbers. The dev part was
+      approved on 2026-12-15 for F3's epoch choice. The source text had lost the "&" of many
+      entities and carried backslashes and HTML links; `clean_news` repairs it (our rule, recorded in
+      `results/dataset_summary.json` under `ag_news`). `demo.json` leaves that key out.
+    - Explainers: `--sample N` (uniform over sorted test ids, `random.Random(SEED)`, original text,
+      `results/explanations/sample<N>_*.json`), `--device`, and `--dataset` on
+      `explain_transformer.py` and `occlusion.py` for F4. `explain_linear.py` is sentiment-only:
+      no AG News linear model is in scope. Dev checks reproduced byte for byte, runtimes aside.
+      `--sample` has not been run on the real test set yet; CUDA is untested (local torch is CPU).
+    - `notebooks/04_colab_sample.ipynb` runs `--sample 200` on Colab from
+      `models/sample_models.zip` (git-ignored).
   - Every re-evaluation reproduced the existing rows and figures unchanged. Weights are local only
     (`models/` is git-ignored); E3 was trained on GPU, so a rerun may not be bitwise identical.
   - Environment: `torch` was found uninstalled from `.venv` mid-session (cause unknown) and was
@@ -428,9 +448,9 @@ Keep this section up to date. Change it in the same commit as the work it descri
   nothing has been dropped.
 - **Remote:** private GitHub repository `arnab326/feature-engineering-to-feature-learning`,
   `master` pushed up to `166b6b6` (E9); later commits are local until pushed. Cloning it from Colab needs a read-only token.
-- **Next:** F0 (the multi-dataset foundation) and `src/export_demo.py`, which still needs the
-  invented-word example text — that text must first be predicted and explained into `results/` by a
-  script. Then the three parallel tracks in section 12. The cause column in
+- **Next:** push, run `notebooks/04_colab_sample.ipynb`, fast-forward the three worktrees to
+  `master`, then the tracks in section 12. Track B still has to add `--dataset` to training and
+  evaluation before AG News can be fine-tuned on Colab. The cause column in
   `results/error_samples.md` is to be filled in by hand.
 - **Blocked on:** nothing
 - **Open decision:** whether to keep the duplicated and unchanged reviews (kept for now)
