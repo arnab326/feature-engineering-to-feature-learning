@@ -260,7 +260,10 @@ Keep this section up to date. Change it in the same commit as the work it descri
   SEEDS; models trained at every seed only). With seed-13 models only, train/dev rows and figures are
   reproduced exactly.
 - **E5 step 3 done:** 2026-12-14 — `notebooks/03_colab_train.ipynb` trains E3 at seeds 21 and 42.
-- **Next:** E5 step 4 — E2 at seeds 21 and 42 locally, the Colab run, and
+- **E5 training done:** 2026-12-14 — E2 at seeds 21 and 42 trained locally (identical to seed 13:
+  same C, coefficients and metrics, as expected with `lbfgs`); E3 at seeds 21 and 42 trained on Colab
+  (Tesla T4). Weights local only (`models/` is git-ignored).
+- **Next:** E5 step 4 —
   `python -m src.evaluate --all` (first test-set use for the four new seed models)
 - **Before E5:** E2 does not depend on the seed (no random step with `lbfgs`). Proposed, not yet
   confirmed: run all three seeds anyway and report the zero spread with the reason. E5 also needs
