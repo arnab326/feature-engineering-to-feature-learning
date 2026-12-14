@@ -8,23 +8,13 @@ import torch
 
 from src import explain_linear, explain_transformer
 
-VOCAB = ["[PAD]", "[UNK]", "[CLS]", "[SEP]", "[MASK]", "a", "good", "bad", "film", "plot", "dull", "great", "##ly", "!", ",", "'", "t", "don"]
-MAX_LENGTH = 12
+from tests.conftest import TINY_MAX_LENGTH as MAX_LENGTH
 
 
 @pytest.fixture
-def tiny(tmp_path: Path):
-    """Return (model, fast tokeniser) for a tiny random DistilBERT saved and reloaded from disk."""
-    from transformers import DistilBertConfig, DistilBertForSequenceClassification, DistilBertTokenizerFast
-
-    directory = tmp_path / "tiny"
-    directory.mkdir()
-    (directory / "vocab.txt").write_text("\n".join(VOCAB) + "\n", encoding="utf-8")
-    DistilBertTokenizerFast(vocab_file=str(directory / "vocab.txt"), model_max_length=MAX_LENGTH).save_pretrained(directory)
-    settings = DistilBertConfig(vocab_size=len(VOCAB), dim=8, n_layers=1, n_heads=2, hidden_dim=16, max_position_embeddings=16)
-    torch.manual_seed(0)
-    DistilBertForSequenceClassification(settings).save_pretrained(directory)
-    return explain_transformer.load_model(directory)
+def tiny(tiny_dir: Path):
+    """Return (model, fast tokeniser) for the tiny random DistilBERT."""
+    return explain_transformer.load_model(tiny_dir)
 
 
 def test_subwords_are_summed_into_words() -> None:

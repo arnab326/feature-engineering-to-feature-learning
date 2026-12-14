@@ -265,7 +265,12 @@ Keep this section up to date. Change it in the same commit as the work it descri
     punctuation is reported as `unassigned`, and a test checks that words + unassigned − logit
     gap = convergence delta. The command line checks five validation reviews only, writing
     `results/explanations/ig_distilbert_pad_steps50_dev_check.json`. Captum worked without problems.
-- **Next:** `src/occlusion.py`, then the 20-document
+  - Done: `src/occlusion.py`. Deletes one word span at a time, predicts again, and scores the drop
+    in the predicted class's probability; works for both models through a texts-to-probabilities
+    function. DistilBERT words past the 384-token limit score `null`. The command line checks five
+    validation reviews per model (`results/explanations/occlusion_*_dev_check.json`). The tiny
+    fast-tokeniser DistilBERT fixture now lives in `tests/conftest.py` (`tiny_dir`).
+- **Next:** the 20-document
   selection in `src/data.py`: a seeded draw of 10 positive and 10 negative original test reviews
   that never looks at model output. Ask before running anything on those test documents. If Captum
   takes more than an hour, stop and switch both models to occlusion.
