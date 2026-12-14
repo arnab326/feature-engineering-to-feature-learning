@@ -14,7 +14,6 @@ from pathlib import Path
 
 import torch
 from captum.attr import LayerIntegratedGradients
-from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
 from src import config, data
 from src.explain_linear import E6_SOURCE, EXPLANATIONS_DIR, explain_selection, word_spans, write_selection_explanations
@@ -28,11 +27,7 @@ N_CHECK = 5  # validation reviews explained by the command-line sanity check
 
 def load_model(model_dir: Path):
     """Return (model in eval mode on CPU, fast tokeniser) from a save_pretrained directory."""
-    tokenizer = AutoTokenizer.from_pretrained(model_dir)
-    if not tokenizer.is_fast:
-        raise ValueError("a fast tokeniser is needed for the offset mapping")
-    model = AutoModelForSequenceClassification.from_pretrained(model_dir).eval()
-    return model, tokenizer
+    return config.load_model_dir(model_dir)
 
 
 def baseline_ids(input_ids: torch.Tensor, special_mask: torch.Tensor, tokenizer, baseline: str) -> torch.Tensor:
@@ -154,7 +149,7 @@ def main() -> None:
     model, tokenizer = load_model(model_dir)
     run = {
         "model": args.model,
-        "model_path": model_dir.relative_to(config.ROOT).as_posix(),
+        "model_path": config.display_path(model_dir),
         "seed": getattr(model.config, "seed", config.SEED),
         "baseline": args.baseline,
         "n_steps": args.n_steps,

@@ -5,6 +5,7 @@ from pathlib import Path
 
 import pytest
 import torch
+from transformers import AutoTokenizer
 
 from src import explain_linear, explain_transformer
 
@@ -83,7 +84,7 @@ def test_two_runs_are_identical(tiny) -> None:
 def test_slow_tokeniser_is_refused(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     """Return nothing; without offsets the words cannot be recovered, so loading fails."""
     slow = type("SlowTokenizer", (), {"is_fast": False})()
-    monkeypatch.setattr(explain_transformer.AutoTokenizer, "from_pretrained", lambda *a, **k: slow)
+    monkeypatch.setattr(AutoTokenizer, "from_pretrained", lambda *a, **k: slow)
     with pytest.raises(ValueError, match="fast tokeniser"):
         explain_transformer.load_model(tmp_path)
 

@@ -164,7 +164,7 @@ def main() -> None:
     pipeline = joblib.load(model_path)
     run = {
         "model": args.model,
-        "model_path": model_path.relative_to(config.ROOT).as_posix(),
+        "model_path": config.display_path(model_path),
         "seed": int(pipeline.named_steps["clf"].random_state),
         "top_n": args.top,
         "n_features": len(pipeline.named_steps["tfidf"].vocabulary_),
