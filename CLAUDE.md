@@ -219,7 +219,7 @@ A task is not finished until all of these are true:
 
 Keep this section up to date. Change it in the same commit as the work it describes.
 
-- **Milestone:** M2 complete — the deep model (E3), test-set evaluation (E4) and seeds (E5). E1–E6
+- **Milestone:** E6 complete — attributions for both models on the 20 fixed test documents. E1–E6
   are done; E7–E9 remain.
 - **Done** (all 2026-12-14, all on `master`):
   - Data: repository skeleton, `.gitignore`, pinned `requirements.txt`, `src/config.py`, `src/data.py`
@@ -241,6 +241,36 @@ Keep this section up to date. Change it in the same commit as the work it descri
     and sample std (`8291a8d`). E2 trained at seeds 21 and 42 locally, E3 on Colab (`4d9c607`,
     `f9b3f63`); all seven models evaluated (`e083da9`). E2 is identical at every seed (`lbfgs` has no
     random step), so its spread is reported as zero with that reason.
+  - E6 (`24a5bc9`–`eca001f`). Every explanation module returns `{"tokens", "scores", "predicted",
+    "proba", "meta"}`. Words are `\w+` spans (`explain_linear.word_spans`), shared by all three
+    modules. Scores point toward the predicted class.
+    - `src/explain_linear.py` (`24a5bc9`): E2's global top-25 coefficients each way (JSON and
+      figure), and exact per-word contributions. Each unigram's share is split over its occurrences,
+      each bigram's half and half between its two words. A test checks that contributions + intercept
+      = `decision_function` within 1e-6.
+    - `src/explain_transformer.py` (`d084ebf`): Captum LayerIntegratedGradients on the
+      word-embedding layer, toward the predicted class's logit. n_steps 50, [PAD] baseline keeping
+      [CLS]/[SEP], run on CPU with a fixed internal batch size. Subwords are summed into words via
+      the offset mapping. Attribution on special tokens and punctuation is reported as `unassigned`,
+      and words past 384 tokens score `null`. Captum worked without problems, so the switch to
+      occlusion for both models was not needed.
+    - `src/occlusion.py` (`ae6a5fd`): deletes one word, predicts again, and scores the drop in the
+      predicted class's probability. Works for both models. The tiny fast-tokeniser DistilBERT fixture
+      is `tiny_dir` in `tests/conftest.py`.
+    - Selection (`b0d7294`): `python -m src.data --select` draws 10 ids per label from test/original
+      with `random.Random(SEED)`, leaving out the one unchanged pair (id 8893). Labels and texts
+      only, never a model. Writes `results/e6_documents.json` with both versions.
+    - `--e6` flag on all three modules (`bb01884`); without it, outputs are byte-identical to before.
+      Run once with approval (`eca001f`): four `results/explanations/e6_*.json` files, 40 entries
+      each (20 ids × original/revised). Ids, versions and word lists match across the files. Linear
+      exactness holds on all 40, and IG and occlusion agree on every DistilBERT prediction. Ids 9545
+      and 9609 are truncated, so 86 words score `null` in both DistilBERT files. In 2 IG entries
+      (9609/original, 2465/revised) the review's and the baseline's target logits are almost equal,
+      so the total attribution is tiny and the convergence delta is a large share of it. Keep this in
+      mind for E7 and E9.
+    - The command lines without `--e6` check five validation reviews only
+      (`results/explanations/*_dev_check.json`). Validation runs were repeated and byte-identical; the
+      test run was done once (about 37 minutes on CPU).
   - Every re-evaluation reproduced the existing rows and figures unchanged. Weights are local only
     (`models/` is git-ignored); E3 was trained on GPU, so a rerun may not be bitwise identical.
   - Environment: `torch` was found uninstalled from `.venv` mid-session (cause unknown) and was
@@ -252,43 +282,7 @@ Keep this section up to date. Change it in the same commit as the work it descri
   and one original is shared between train and dev (ids and counts in `results/dataset_summary.json`);
   nothing has been dropped.
 - **Remote:** private GitHub repository `arnab326/feature-engineering-to-feature-learning`,
-  `master` pushed, including the E5 evaluation results. Cloning it from Colab needs a read-only token.
-- **E6 in progress.** Agreed design: every explanation module returns `{"tokens", "scores",
-  "predicted", "proba", "meta"}`. Words are `\w+` spans (`explain_linear.word_spans`, shared by
-  all three modules). Scores point toward the predicted class. For DistilBERT, words past the
-  truncation point score `null`, and the IG baseline keeps `[CLS]`/`[SEP]` and pads the rest.
-  - Done: `src/explain_linear.py`, with exact per-word contributions (unigram shares split over
-    occurrences, bigram shares split half and half between their two words) and a test that
-    contributions + intercept equal `decision_function` within 1e-6. Writes
-    `results/explanations/linear_bigram_global_top25.json` and the matching figure.
-  - Done: `src/explain_transformer.py`. LayerIntegratedGradients on the word-embedding layer,
-    toward the predicted class's logit, n_steps 50, run on CPU with a fixed internal batch size.
-    Subwords are summed into words using the offset mapping; attribution on [CLS], [SEP] and
-    punctuation is reported as `unassigned`, and a test checks that words + unassigned − logit
-    gap = convergence delta. The command line checks five validation reviews only, writing
-    `results/explanations/ig_distilbert_pad_steps50_dev_check.json`. Captum worked without problems.
-  - Done: `src/occlusion.py`. Deletes one word span at a time, predicts again, and scores the drop
-    in the predicted class's probability; works for both models through a texts-to-probabilities
-    function. DistilBERT words past the 384-token limit score `null`. The command line checks five
-    validation reviews per model (`results/explanations/occlusion_*_dev_check.json`). The tiny
-    fast-tokeniser DistilBERT fixture now lives in `tests/conftest.py` (`tiny_dir`).
-  - Done: the 20-document selection, `python -m src.data --select`. From test/original, leaving out
-    pairs whose revision equals the original (only id 8893), it draws 10 ids per label with
-    `random.Random(SEED)`. Labels and texts only, never a model. Writes `results/e6_documents.json`
-    with both versions of each review.
-  - Done: an `--e6` flag on `src.explain_linear`, `src.explain_transformer` and `src.occlusion`.
-    It explains the original and revised text of each of the 20 documents with the seed-13 models
-    and writes `results/explanations/e6_*.json` plus `*_e6_run_log.json`. Without the flag, every
-    output is unchanged (checked byte for byte).
-  - Run once with approval (2026-12-14): `results/explanations/e6_linear_bigram.json`,
-    `e6_ig_distilbert_pad_steps50.json`, `e6_occlusion_linear_bigram.json`,
-    `e6_occlusion_distilbert.json`, 40 entries each (20 ids × original/revised). Ids, versions and
-    word lists match across all four files. Linear exactness holds on all 40. IG and occlusion agree
-    on every DistilBERT prediction. Ids 9545 and 9609 are truncated at 384 tokens, so 86 words score
-    `null` in both DistilBERT files. For 2 of the 40 IG entries the review's and the baseline's
-    target logits are almost equal, so the convergence delta is a large fraction of a tiny total:
-    9609/original and 2465/revised (see `explain_transformer_e6_run_log.json`). Keep this in mind
-    for E7 and E9.
+  `master` pushed, including the E6 results. Cloning it from Colab needs a read-only token.
 - **Next:** E7, `src/overlap.py`: edit spans from the word diff of original vs revised,
   Edit-Overlap@5 and @10 on the E6 files, and a chance baseline. Plan first.
 - **Blocked on:** nothing
