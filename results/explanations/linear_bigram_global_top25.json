@@ -1,0 +1,209 @@
+{
+  "direction": "positive coefficients push towards positive",
+  "n": 25,
+  "intercept": 0.15751634478258542,
+  "positive": [
+    {
+      "feature": "great",
+      "coefficient": 6.691414344871499
+    },
+    {
+      "feature": "love",
+      "coefficient": 3.7846394183153325
+    },
+    {
+      "feature": "romantic",
+      "coefficient": 3.6659833378629796
+    },
+    {
+      "feature": "will",
+      "coefficient": 3.575642016781837
+    },
+    {
+      "feature": "and",
+      "coefficient": 3.23734258542885
+    },
+    {
+      "feature": "wonderful",
+      "coefficient": 3.1849653197492205
+    },
+    {
+      "feature": "excellent",
+      "coefficient": 3.116411024260946
+    },
+    {
+      "feature": "perfect",
+      "coefficient": 2.978915828514344
+    },
+    {
+      "feature": "fun",
+      "coefficient": 2.9340056032343127
+    },
+    {
+      "feature": "well",
+      "coefficient": 2.787413347927231
+    },
+    {
+      "feature": "my",
+      "coefficient": 2.6551928128583535
+    },
+    {
+      "feature": "life",
+      "coefficient": 2.6318947491232016
+    },
+    {
+      "feature": "best",
+      "coefficient": 2.619588301606963
+    },
+    {
+      "feature": "has",
+      "coefficient": 2.5993615460362856
+    },
+    {
+      "feature": "especially",
+      "coefficient": 2.4847210944825524
+    },
+    {
+      "feature": "one of",
+      "coefficient": 2.4786413337646325
+    },
+    {
+      "feature": "its",
+      "coefficient": 2.376315739479164
+    },
+    {
+      "feature": "enjoyed",
+      "coefficient": 2.2879470426844133
+    },
+    {
+      "feature": "beautiful",
+      "coefficient": 2.105917200456996
+    },
+    {
+      "feature": "in",
+      "coefficient": 2.0895010721044724
+    },
+    {
+      "feature": "classic",
+      "coefficient": 2.0527181397997047
+    },
+    {
+      "feature": "romance",
+      "coefficient": 1.981061803367857
+    },
+    {
+      "feature": "both",
+      "coefficient": 1.97828354219363
+    },
+    {
+      "feature": "loved",
+      "coefficient": 1.97631189490184
+    },
+    {
+      "feature": "the best",
+      "coefficient": 1.9099684610933536
+    }
+  ],
+  "negative": [
+    {
+      "feature": "bad",
+      "coefficient": -7.2877631065043085
+    },
+    {
+      "feature": "horror",
+      "coefficient": -5.008576584039943
+    },
+    {
+      "feature": "worst",
+      "coefficient": -4.283348163392074
+    },
+    {
+      "feature": "boring",
+      "coefficient": -3.846644494804628
+    },
+    {
+      "feature": "the worst",
+      "coefficient": -3.7239356003455244
+    },
+    {
+      "feature": "awful",
+      "coefficient": -3.7233902826061755
+    },
+    {
+      "feature": "terrible",
+      "coefficient": -3.713254217264883
+    },
+    {
+      "feature": "waste",
+      "coefficient": -3.483883922106167
+    },
+    {
+      "feature": "no",
+      "coefficient": -3.334999032938242
+    },
+    {
+      "feature": "poor",
+      "coefficient": -3.2647696815532803
+    },
+    {
+      "feature": "even",
+      "coefficient": -3.0925733423143855
+    },
+    {
+      "feature": "stupid",
+      "coefficient": -2.856216033567272
+    },
+    {
+      "feature": "worse",
+      "coefficient": -2.828133160100001
+    },
+    {
+      "feature": "nothing",
+      "coefficient": -2.8026321940075305
+    },
+    {
+      "feature": "something",
+      "coefficient": -2.7883738780119134
+    },
+    {
+      "feature": "why",
+      "coefficient": -2.514206019134584
+    },
+    {
+      "feature": "don",
+      "coefficient": -2.3831600590928024
+    },
+    {
+      "feature": "horrible",
+      "coefficient": -2.3749801887494444
+    },
+    {
+      "feature": "plot",
+      "coefficient": -2.3198986006731266
+    },
+    {
+      "feature": "they",
+      "coefficient": -2.3184723724142606
+    },
+    {
+      "feature": "this",
+      "coefficient": -2.308026590190418
+    },
+    {
+      "feature": "poorly",
+      "coefficient": -2.3061065050963356
+    },
+    {
+      "feature": "pointless",
+      "coefficient": -2.259530298541379
+    },
+    {
+      "feature": "script",
+      "coefficient": -2.2451297067629006
+    },
+    {
+      "feature": "like",
+      "coefficient": -2.200332468512639
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "model": "linear_bigram",
+  "model_path": "models/linear_bigram.joblib",
+  "seed": 13,
+  "top_n": 25,
+  "n_features": 151659,
+  "data_used": "none: coefficients only",
+  "outputs": [
+    "results/explanations/linear_bigram_global_top25.json",
+    "results/figures/linear_bigram_global_top25.png"
+  ]
+}

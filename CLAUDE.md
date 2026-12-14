@@ -251,10 +251,19 @@ Keep this section up to date. Change it in the same commit as the work it descri
   nothing has been dropped.
 - **Remote:** private GitHub repository `arnab326/feature-engineering-to-feature-learning`,
   `master` pushed, including the E5 evaluation results. Cloning it from Colab needs a read-only token.
-- **Next:** E6 — attributions for both models on 20 fixed test documents (`src/explain_linear.py`,
-  `src/explain_transformer.py`), seed-13 models only. Plan first. The 20 documents must be chosen by
-  a rule that does not look at any model's predictions or scores (for example a seeded draw,
-  balanced by label).
+- **E6 in progress.** Agreed design: every explanation module returns `{"tokens", "scores",
+  "predicted", "proba", "meta"}`. Words are `\w+` spans (`explain_linear.word_spans`, shared by
+  all three modules). Scores point toward the predicted class. For DistilBERT, words past the
+  truncation point score `null`, and the IG baseline keeps `[CLS]`/`[SEP]` and pads the rest.
+  - Done: `src/explain_linear.py`, with exact per-word contributions (unigram shares split over
+    occurrences, bigram shares split half and half between their two words) and a test that
+    contributions + intercept equal `decision_function` within 1e-6. Writes
+    `results/explanations/linear_bigram_global_top25.json` and the matching figure.
+- **Next:** `src/explain_transformer.py` (LayerIntegratedGradients, n_steps 50, convergence delta,
+  subwords summed into words using offset mapping), then `src/occlusion.py`, then the 20-document
+  selection in `src/data.py`: a seeded draw of 10 positive and 10 negative original test reviews
+  that never looks at model output. Ask before running anything on those test documents. If Captum
+  takes more than an hour, stop and switch both models to occlusion.
 - **Blocked on:** nothing
 - **Open decision:** whether to keep the duplicated and unchanged reviews (kept for now)
 - **Deep model:** DistilBERT fine-tuning (step-down to frozen embeddings + logistic regression if no
