@@ -312,6 +312,11 @@ Keep this section up to date. Change it in the same commit as the work it descri
     cell's sorted ids, with an empty cause column for hand annotation. It refuses to overwrite the
     file once any cause is filled in. Two runs were byte-identical. Ids 8648 and 21352 are also E6
     documents.
+  - Invented-word example (2026-12-15): `src/explain_example.py` explains one fixed text, "The
+    acting was superb, but the ending felt utterly snorfled.", with E2 contributions and E3 IG
+    (n_steps 50, [PAD] baseline). It refuses a word the TF-IDF vocabulary knows and records the
+    TF-IDF features containing the word (none) and DistilBERT's subwords for it. Writes
+    `results/explanations/invented_word.json`; no dataset is read. Two runs were byte-identical.
   - Every re-evaluation reproduced the existing rows and figures unchanged. Weights are local only
     (`models/` is git-ignored); E3 was trained on GPU, so a rerun may not be bitwise identical.
   - Environment: `torch` was found uninstalled from `.venv` mid-session (cause unknown) and was
@@ -323,9 +328,10 @@ Keep this section up to date. Change it in the same commit as the work it descri
   and one original is shared between train and dev (ids and counts in `results/dataset_summary.json`);
   nothing has been dropped.
 - **Remote:** private GitHub repository `arnab326/feature-engineering-to-feature-learning`,
-  `master` pushed up to `166b6b6` (E9); later commits are local until pushed. Cloning it from Colab needs a read-only token.
-- **Next:** `src/export_demo.py` (needs the invented-word example text, which must first be
-  predicted and explained into `results/` by a script). Plan first. The cause column in
+  `master` pushed up to `deb5e7b` (error analysis); later commits are local until pushed. Cloning it from Colab needs a read-only token.
+- **Next:** `src/export_demo.py`, plan agreed 2026-12-15: reads only `results/`, six E6 examples
+  (3 per true label, `random.Random(SEED)`), original and revised with E2 contributions and E3 IG,
+  `generated_at` = HEAD's commit time, refuses uncommitted changes. The cause column in
   `results/error_samples.md` is to be filled in by hand.
 - **Blocked on:** nothing
 - **Open decision:** whether to keep the duplicated and unchanged reviews (kept for now)

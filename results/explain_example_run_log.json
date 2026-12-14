@@ -1,0 +1,19 @@
+{
+  "seed": 13,
+  "models": [
+    "linear_bigram",
+    "distilbert"
+  ],
+  "text": "The acting was superb, but the ending felt utterly snorfled.",
+  "word": "snorfled",
+  "methods": {
+    "linear_bigram": "exact contributions",
+    "distilbert": "Integrated Gradients, pad baseline, n_steps 50"
+  },
+  "device": "cpu",
+  "data_used": "none: the text is fixed in src/explain_example.py",
+  "outputs": [
+    "results/explanations/invented_word.json"
+  ],
+  "runtime_seconds": 5.1
+}

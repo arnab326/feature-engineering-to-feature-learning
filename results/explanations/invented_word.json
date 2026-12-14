@@ -1,0 +1,185 @@
+{
+  "text": "The acting was superb, but the ending felt utterly snorfled.",
+  "word": "snorfled",
+  "word_positions": [
+    9
+  ],
+  "tfidf_features_containing_word": [],
+  "distilbert_subwords": [
+    "s",
+    "##nor",
+    "##fle",
+    "##d"
+  ],
+  "explanations": {
+    "linear_bigram": {
+      "tokens": [
+        "The",
+        "acting",
+        "was",
+        "superb",
+        "but",
+        "the",
+        "ending",
+        "felt",
+        "utterly",
+        "snorfled"
+      ],
+      "scores": [
+        0.17587495170243453,
+        0.5587091976690347,
+        0.149960278556504,
+        -0.5606550441831225,
+        0.15696453962178714,
+        -0.11040896332458952,
+        -0.444797849539293,
+        0.015581930526735592,
+        0.34567535748401856,
+        0.0
+      ],
+      "predicted": 0,
+      "proba": 0.5323019613511792,
+      "meta": {
+        "method": "tfidf_x_coefficient",
+        "model": "linear_bigram",
+        "sign": "toward_predicted",
+        "units": "log-odds",
+        "spans": [
+          [
+            0,
+            3
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            11,
+            14
+          ],
+          [
+            15,
+            21
+          ],
+          [
+            23,
+            26
+          ],
+          [
+            27,
+            30
+          ],
+          [
+            31,
+            37
+          ],
+          [
+            38,
+            42
+          ],
+          [
+            43,
+            50
+          ],
+          [
+            51,
+            59
+          ]
+        ],
+        "intercept_toward_predicted": -0.15751634478258542,
+        "decision_toward_predicted": 0.12938805373092405,
+        "intercept": 0.15751634478258542,
+        "decision_function": -0.12938805373092405,
+        "n_features_present": 13
+      }
+    },
+    "distilbert": {
+      "tokens": [
+        "The",
+        "acting",
+        "was",
+        "superb",
+        "but",
+        "the",
+        "ending",
+        "felt",
+        "utterly",
+        "snorfled"
+      ],
+      "scores": [
+        0.00027038808912038803,
+        0.044108062982559204,
+        -0.030071251094341278,
+        -0.20268912613391876,
+        0.10107339918613434,
+        0.033435799181461334,
+        0.06298443675041199,
+        0.0479394905269146,
+        0.05781448259949684,
+        0.07148002739995718
+      ],
+      "predicted": 0,
+      "proba": 0.6791492104530334,
+      "meta": {
+        "method": "layer_integrated_gradients",
+        "model": "distilbert",
+        "sign": "toward_predicted",
+        "units": "logit",
+        "target": 0,
+        "layer": "word embeddings",
+        "baseline": "pad, keeping [CLS] and [SEP]",
+        "n_steps": 50,
+        "convergence_delta": 0.012873262166976929,
+        "logit_target": 0.33550041913986206,
+        "baseline_logit_target": 0.014260430820286274,
+        "unassigned": 0.14776752889156342,
+        "n_subwords": 17,
+        "max_length": 384,
+        "truncated": false,
+        "words_without_score": 0,
+        "spans": [
+          [
+            0,
+            3
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            11,
+            14
+          ],
+          [
+            15,
+            21
+          ],
+          [
+            23,
+            26
+          ],
+          [
+            27,
+            30
+          ],
+          [
+            31,
+            37
+          ],
+          [
+            38,
+            42
+          ],
+          [
+            43,
+            50
+          ],
+          [
+            51,
+            59
+          ]
+        ]
+      }
+    }
+  }
+}
