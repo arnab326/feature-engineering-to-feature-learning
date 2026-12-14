@@ -221,7 +221,8 @@ A task is not finished until all of these are true:
 
 Keep this section up to date. Change it in the same commit as the work it describes.
 
-- **Milestone:** E1–E9 complete, plus the approved error analysis. Remaining: `src/export_demo.py`.
+- **Milestone:** E1–E9 complete, plus the approved error analysis and the demo export
+  (`web/public/data/demo.json`). The website itself is not built yet.
 - **Done** (all 2026-12-14, all on `master`):
   - Data: repository skeleton, `.gitignore`, pinned `requirements.txt`, `src/config.py`, `src/data.py`
     with pairing and leakage assertions, `notebooks/01_data.ipynb`, `results/dataset_summary.json`
@@ -317,6 +318,16 @@ Keep this section up to date. Change it in the same commit as the work it descri
     (n_steps 50, [PAD] baseline). It refuses a word the TF-IDF vocabulary knows and records the
     TF-IDF features containing the word (none) and DistilBERT's subwords for it. Writes
     `results/explanations/invented_word.json`; no dataset is read. Two runs were byte-identical.
+  - Demo export (2026-12-15): `src/export_demo.py` (`c969e90`) reads eight files under `results/`
+    only and writes `web/public/data/demo.json`. It names every missing source in one error and never
+    substitutes a default; NaN is refused. Sections: E2 and E3 test metrics from
+    `metrics_summary.csv` (E1 left out by decision: the demo compares the two pipelines), mean
+    Edit-Overlap with chance, mean faithfulness with the random baseline, six E6 examples (3 per true
+    label, `random.Random(SEED)`: 2703, 6836, 9609, 14267, 14854, 21352) with both versions, E2
+    contributions and E3 IG and E7's edit spans, the invented-word example, and the dataset summary.
+    `git_commit`/`generated_at` are HEAD's; it refuses uncommitted changes, so the committed file
+    names the commit before the one that adds it. Two runs were byte-identical. 9609 has `null`
+    DistilBERT scores past 384 tokens; the website must show them as unscored.
   - Every re-evaluation reproduced the existing rows and figures unchanged. Weights are local only
     (`models/` is git-ignored); E3 was trained on GPU, so a rerun may not be bitwise identical.
   - Environment: `torch` was found uninstalled from `.venv` mid-session (cause unknown) and was
@@ -329,9 +340,8 @@ Keep this section up to date. Change it in the same commit as the work it descri
   nothing has been dropped.
 - **Remote:** private GitHub repository `arnab326/feature-engineering-to-feature-learning`,
   `master` pushed up to `deb5e7b` (error analysis); later commits are local until pushed. Cloning it from Colab needs a read-only token.
-- **Next:** `src/export_demo.py`, plan agreed 2026-12-15: reads only `results/`, six E6 examples
-  (3 per true label, `random.Random(SEED)`), original and revised with E2 contributions and E3 IG,
-  `generated_at` = HEAD's commit time, refuses uncommitted changes. The cause column in
+- **Next:** not yet chosen: the Next.js site in `web/`, `service/app.py`, `app_streamlit.py` or
+  the README. Re-run `python -m src.export_demo` (on a clean tree) whenever `results/` changes. The cause column in
   `results/error_samples.md` is to be filled in by hand.
 - **Blocked on:** nothing
 - **Open decision:** whether to keep the duplicated and unchanged reviews (kept for now)

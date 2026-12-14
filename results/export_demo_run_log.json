@@ -1,0 +1,29 @@
+{
+  "seed": 13,
+  "git_commit": "c969e9049209ba065d698152553741e4c63dfabe",
+  "generated_at": "2026-12-15T01:49:56+05:30",
+  "sources": [
+    "results/metrics_summary.csv",
+    "results/overlap.csv",
+    "results/faithfulness.csv",
+    "results/e6_documents.json",
+    "results/explanations/e6_linear_bigram.json",
+    "results/explanations/e6_ig_distilbert_pad_steps50.json",
+    "results/explanations/invented_word.json",
+    "results/dataset_summary.json"
+  ],
+  "examples_per_label": 3,
+  "example_ids": [
+    2703,
+    6836,
+    9609,
+    14267,
+    14854,
+    21352
+  ],
+  "outputs": [
+    "web/public/data/demo.json"
+  ],
+  "bytes": 234642,
+  "runtime_seconds": 0.1
+}
