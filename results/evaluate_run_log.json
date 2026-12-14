@@ -7,7 +7,8 @@
   ],
   "splits": [
     "train",
-    "dev"
+    "dev",
+    "test"
   ],
   "versions": [
     "original",

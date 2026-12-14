@@ -246,8 +246,13 @@ Keep this section up to date. Change it in the same commit as the work it descri
   `results/metrics.csv` (train and dev only; no test set). Linear rows unchanged. E3 has the same
   dev accuracy on original and revised by coincidence: checked per pair, the errors fall on different
   reviews. Linear train/revised scores reflect a perfect fit to the originals, not held-out robustness.
-- **Next:** E4 — evaluate E2 and E3 on the original and revised test sets. Needs explicit permission
-  (section 9); the `src/evaluate.py` default includes the test sets, so always pass `--splits` until then
+- **E4 done:** 2026-12-14 — `python -m src.evaluate --all` on all splits: E1, E2 and E3 each
+  evaluated once on both test sets (E1 included with permission, since `src/evaluate.py` evaluates
+  every saved model). Results in `results/metrics.csv` and `results/figures/`. From here on nothing
+  may be chosen, tuned or selected using test or revised-test results.
+- **Next:** E5 — plan first (seed list in `src/config.py`, `--seed` in both training scripts,
+  per-seed model names, same-seed McNemar pairs and `results/metrics_summary.csv` in
+  `src/evaluate.py`, Colab training of E3 at seeds 21 and 42). Seeds requested: 13, 21, 42
 - **Before E5:** E2 does not depend on the seed (no random step with `lbfgs`). Proposed, not yet
   confirmed: run all three seeds anyway and report the zero spread with the reason. E5 also needs
   the seed list in `src/config.py` (ask first) and a per-seed model naming scheme that
