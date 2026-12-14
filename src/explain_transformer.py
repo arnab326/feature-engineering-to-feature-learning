@@ -17,7 +17,7 @@ from captum.attr import LayerIntegratedGradients
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
 from src import config, data
-from src.explain_linear import EXPLANATIONS_DIR, word_spans
+from src.explain_linear import E6_SOURCE, EXPLANATIONS_DIR, explain_selection, word_spans, write_selection_explanations
 
 MODEL = "distilbert"  # E3 at the main seed
 N_STEPS = 50
@@ -133,19 +133,19 @@ def check_summary(results: list[dict]) -> dict:
 
 
 def main() -> None:
-    """Return nothing; explain the first N_CHECK validation reviews as a sanity check and write the run log."""
+    """Return nothing; explain N_CHECK validation reviews, or with --e6 the 20 E6 test documents, and write the run log."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", default=MODEL)
     parser.add_argument("--baseline", choices=BASELINES, default="pad")
     parser.add_argument("--n-steps", type=int, default=N_STEPS)
     parser.add_argument("--n-check", type=int, default=N_CHECK)
+    parser.add_argument("--e6", action="store_true", help="explain the 20 E6 test documents (touches the test set)")
     args = parser.parse_args()
     start = time.perf_counter()
     config.set_seeds(config.SEED)
     torch.use_deterministic_algorithms(True)
     model_dir = config.MODELS_DIR / args.model
     model, tokenizer = load_model(model_dir)
-    texts, _, _ = data.load_split("dev", "original")  # validation only: no test set is touched
     run = {
         "model": args.model,
         "model_path": model_dir.relative_to(config.ROOT).as_posix(),
@@ -155,17 +155,23 @@ def main() -> None:
         "internal_batch_size": INTERNAL_BATCH_SIZE,
         "max_length": _max_length(model, tokenizer),
         "device": "cpu",
-        "documents": f"first {args.n_check} of dev/original",
+        "documents": E6_SOURCE if args.e6 else f"first {args.n_check} of dev/original",
     }
     print("config:", run)
-    results = [explain_document(model, tokenizer, t, args.baseline, args.n_steps, args.model) for t in texts[: args.n_check]]
-    name = f"ig_{args.model}_{args.baseline}_steps{args.n_steps}_dev_check"
-    path = data.write_json({"summary": check_summary(results), "documents": results}, f"{EXPLANATIONS_DIR}/{name}.json")
+    explain = lambda text: explain_document(model, tokenizer, text, args.baseline, args.n_steps, args.model)
+    name = f"ig_{args.model}_{args.baseline}_steps{args.n_steps}"
+    if args.e6:
+        results = explain_selection(explain, data.load_selection())
+        path = write_selection_explanations(results, f"e6_{name}")
+    else:
+        texts, _, _ = data.load_split("dev", "original")  # validation only: no test set is touched
+        results = [explain(t) for t in texts[: args.n_check]]
+        path = data.write_json({"summary": check_summary(results), "documents": results}, f"{EXPLANATIONS_DIR}/{name}_dev_check.json")
     run["summary"] = check_summary(results)
     run["outputs"] = [path.relative_to(config.ROOT).as_posix()]
     run["runtime_seconds"] = round(time.perf_counter() - start, 1)
     print("summary:", run["summary"], f"in {run['runtime_seconds']}s")
-    data.write_json(run, "explain_transformer_run_log.json")
+    data.write_json(run, f"explain_transformer{'_e6' if args.e6 else ''}_run_log.json")
 
 
 if __name__ == "__main__":

@@ -84,3 +84,17 @@ def test_global_top_features_are_sorted_and_signed(pipeline, tmp_path: Path) -> 
     assert positive == sorted(positive, reverse=True) and all(v > 0 for v in positive)
     assert negative == sorted(negative) and all(v < 0 for v in negative)
     assert explain_linear.global_figure(top, tmp_path / "top.png", "test").stat().st_size > 0
+
+
+SELECTION = [
+    {"id": 7, "label": 1, "revised_label": 0, "original": "a great film", "revised": "a dull film"},
+    {"id": 3, "label": 0, "revised_label": 1, "original": "boring plot", "revised": "wonderful plot"},
+]
+
+
+def test_selection_explains_both_versions_in_order(pipeline) -> None:
+    """Return nothing; each document gives an original then a revised entry, tagged and unchanged."""
+    entries = explain_linear.explain_selection(lambda t: explain_linear.explain_document(pipeline, t), SELECTION)
+    assert [(e["id"], e["version"], e["label"]) for e in entries] == [(7, "original", 1), (7, "revised", 0), (3, "original", 0), (3, "revised", 1)]
+    direct = explain_linear.explain_document(pipeline, "a dull film")
+    assert {k: entries[1][k] for k in direct} == direct

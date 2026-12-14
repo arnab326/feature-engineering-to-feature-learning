@@ -84,3 +84,9 @@ def test_two_runs_are_identical(tiny_dir: Path) -> None:
     """Return nothing; occlusion is deterministic."""
     predict_proba, _ = occlusion.load_predictor(tiny_dir.name, tiny_dir.parent)
     assert occlusion.explain_document(predict_proba, "a dull plot") == occlusion.explain_document(predict_proba, "a dull plot")
+
+
+def test_explainer_matches_explain_with(models_dir: Path) -> None:
+    """Return nothing; the single-text explainer used for E6 gives what explain_with gives."""
+    explain = occlusion.explainer("linear_bigram", models_dir)
+    assert [explain(t) for t in DOCUMENTS] == occlusion.explain_with("linear_bigram", DOCUMENTS, models_dir)

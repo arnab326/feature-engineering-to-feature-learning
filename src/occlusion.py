@@ -17,7 +17,7 @@ import numpy as np
 import torch
 
 from src import config, data
-from src.explain_linear import EXPLANATIONS_DIR, word_spans
+from src.explain_linear import E6_SOURCE, EXPLANATIONS_DIR, explain_selection, word_spans, write_selection_explanations
 
 ProbaFn = Callable[[Sequence[str]], np.ndarray]  # texts -> (n, 2) class probabilities
 ReadUntilFn = Callable[[str], int | None]  # text -> first character the model does not read, or None
@@ -97,33 +97,45 @@ def load_predictor(model_name: str, models_dir: Path = config.MODELS_DIR) -> tup
     return linear_predictor(path) if path.exists() else transformer_predictor(models_dir / model_name)
 
 
+def explainer(model_name: str, models_dir: Path = config.MODELS_DIR) -> Callable[[str], dict]:
+    """Return a text-to-occlusion-explanation function for one saved model."""
+    predict_proba, read_until = load_predictor(model_name, models_dir)
+    return lambda text: explain_document(predict_proba, text, read_until(text), model_name)
+
+
 def explain_with(model_name: str, texts: Sequence[str], models_dir: Path = config.MODELS_DIR) -> list[dict]:
     """Return occlusion explanations of texts by one saved model."""
-    predict_proba, read_until = load_predictor(model_name, models_dir)
-    return [explain_document(predict_proba, t, read_until(t), model_name) for t in texts]
+    explain = explainer(model_name, models_dir)
+    return [explain(t) for t in texts]
 
 
 def main() -> None:
-    """Return nothing; explain the first N_CHECK validation reviews with each model and write the run log."""
+    """Return nothing; explain N_CHECK validation reviews, or with --e6 the 20 E6 test documents, per model."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--models", nargs="+", default=list(MODELS))
     parser.add_argument("--n-check", type=int, default=N_CHECK)
+    parser.add_argument("--e6", action="store_true", help="explain the 20 E6 test documents (touches the test set)")
     args = parser.parse_args()
     start = time.perf_counter()
     config.set_seeds(config.SEED)
     torch.use_deterministic_algorithms(True)
-    texts, _, _ = data.load_split("dev", "original")  # validation only: no test set is touched
-    run = {"models": args.models, "seed": config.SEED, "batch_size": BATCH_SIZE, "device": "cpu", "documents": f"first {args.n_check} of dev/original"}
+    documents = E6_SOURCE if args.e6 else f"first {args.n_check} of dev/original"
+    run = {"models": args.models, "seed": config.SEED, "batch_size": BATCH_SIZE, "device": "cpu", "documents": documents}
     print("config:", run)
     run["outputs"] = []
     for name in args.models:
-        results = explain_with(name, texts[: args.n_check])
-        path = data.write_json({"documents": results}, f"{EXPLANATIONS_DIR}/occlusion_{name}_dev_check.json")
+        if args.e6:
+            results = explain_selection(explainer(name), data.load_selection())
+            path = write_selection_explanations(results, f"e6_occlusion_{name}")
+        else:
+            texts, _, _ = data.load_split("dev", "original")  # validation only: no test set is touched
+            results = explain_with(name, texts[: args.n_check])
+            path = data.write_json({"documents": results}, f"{EXPLANATIONS_DIR}/occlusion_{name}_dev_check.json")
         run["outputs"].append(path.relative_to(config.ROOT).as_posix())
         print(f"{name}: {sum(r['meta']['n_predictions'] for r in results)} predictions")
     run["runtime_seconds"] = round(time.perf_counter() - start, 1)
     print("wrote:", *run["outputs"], f"in {run['runtime_seconds']}s")
-    data.write_json(run, "occlusion_run_log.json")
+    data.write_json(run, f"occlusion{'_e6' if args.e6 else ''}_run_log.json")
 
 
 if __name__ == "__main__":

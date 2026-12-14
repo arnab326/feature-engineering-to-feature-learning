@@ -10,6 +10,7 @@ import argparse
 import re
 import time
 from collections import Counter
+from collections.abc import Callable
 from pathlib import Path
 
 import joblib
@@ -23,6 +24,8 @@ MODEL = "linear_bigram"  # E2 at the main seed
 TOP_N = 25
 WORD = re.compile(r"\w+")  # the word definition shared by every explanation module
 EXPLANATIONS_DIR = "explanations"
+VERSIONS = (("original", "label"), ("revised", "revised_label"))  # text key, true-label key in e6_documents.json
+E6_SOURCE = "results/e6_documents.json: 20 test ids, original and revised text"
 
 
 def word_spans(text: str) -> list[tuple[int, int]]:
@@ -134,11 +137,27 @@ def explain_document(pipeline: Pipeline, text: str, model: str = MODEL) -> dict:
     }
 
 
+def explain_selection(explain: Callable[[str], dict], documents: list[dict]) -> list[dict]:
+    """Return one explanation per document and version, tagged with its id, version and true label."""
+    return [
+        {"id": doc["id"], "version": version, "label": doc[label_key], **explain(doc[version])}
+        for doc in documents
+        for version, label_key in VERSIONS
+    ]
+
+
+def write_selection_explanations(entries: list[dict], name: str) -> Path:
+    """Return the path of E6 explanations written under results/explanations/."""
+    content = {"source": E6_SOURCE, "ids": sorted({e["id"] for e in entries}), "documents": entries}
+    return data.write_json(content, f"{EXPLANATIONS_DIR}/{name}.json")
+
+
 def main() -> None:
     """Return nothing; write the E2 global coefficient table, its figure and the run log."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", default=MODEL)
     parser.add_argument("--top", type=int, default=TOP_N)
+    parser.add_argument("--e6", action="store_true", help="also explain the 20 E6 test documents (touches the test set)")
     args = parser.parse_args()
     start = time.perf_counter()
     model_path = config.MODELS_DIR / f"{args.model}.joblib"
@@ -149,16 +168,20 @@ def main() -> None:
         "seed": int(pipeline.named_steps["clf"].random_state),
         "top_n": args.top,
         "n_features": len(pipeline.named_steps["tfidf"].vocabulary_),
-        "data_used": "none: coefficients only",
+        "data_used": E6_SOURCE if args.e6 else "none: coefficients only",
     }
     print("config:", run)
     top = global_top_features(pipeline, args.top)
     name = f"{args.model}_global_top{args.top}"
     json_path = data.write_json(top, f"{EXPLANATIONS_DIR}/{name}.json")
     figure_path = global_figure(top, config.RESULTS_DIR / "figures" / f"{name}.png", f"{args.model}: top {args.top} coefficients each way")
-    run["outputs"] = [p.relative_to(config.ROOT).as_posix() for p in (json_path, figure_path)]
+    paths = [json_path, figure_path]
+    if args.e6:
+        entries = explain_selection(lambda text: explain_document(pipeline, text, args.model), data.load_selection())
+        paths.append(write_selection_explanations(entries, f"e6_{args.model}"))
+    run["outputs"] = [p.relative_to(config.ROOT).as_posix() for p in paths]
     print("wrote:", *run["outputs"], f"in {time.perf_counter() - start:.1f}s")
-    data.write_json(run, "explain_linear_run_log.json")
+    data.write_json(run, f"explain_linear{'_e6' if args.e6 else ''}_run_log.json")
 
 
 if __name__ == "__main__":

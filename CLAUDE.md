@@ -276,9 +276,11 @@ Keep this section up to date. Change it in the same commit as the work it descri
     pairs whose revision equals the original (only id 8893), it draws 10 ids per label with
     `random.Random(SEED)`. Labels and texts only, never a model. Writes `results/e6_documents.json`
     with both versions of each review.
-- **Next:** give the three explanation modules a mode that runs on `results/e6_documents.json`
-  (originals, and revised texts as needed for E7), seed-13 models only. **Ask before running it**:
-  it touches the test set.
+  - Done: an `--e6` flag on `src.explain_linear`, `src.explain_transformer` and `src.occlusion`.
+    It explains the original and revised text of each of the 20 documents with the seed-13 models
+    and writes `results/explanations/e6_*.json` plus `*_e6_run_log.json`. Without the flag, every
+    output is unchanged (checked byte for byte).
+- **Next:** with approval, run the three `--e6` commands once (this touches the test set), then E7.
 - **Blocked on:** nothing
 - **Open decision:** whether to keep the duplicated and unchanged reviews (kept for now)
 - **Deep model:** DistilBERT fine-tuning (step-down to frozen embeddings + logistic regression if no

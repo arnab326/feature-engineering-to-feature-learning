@@ -86,3 +86,13 @@ def test_slow_tokeniser_is_refused(monkeypatch: pytest.MonkeyPatch, tmp_path: Pa
     monkeypatch.setattr(explain_transformer.AutoTokenizer, "from_pretrained", lambda *a, **k: slow)
     with pytest.raises(ValueError, match="fast tokeniser"):
         explain_transformer.load_model(tmp_path)
+
+
+def test_selection_runs_ig_on_both_versions(tiny) -> None:
+    """Return nothing; the E6 helper gives IG entries for each version with the shared format."""
+    from tests.test_explain_linear import SELECTION
+
+    model, tokenizer = tiny
+    entries = explain_linear.explain_selection(lambda t: explain_transformer.explain_document(model, tokenizer, t, n_steps=5), SELECTION)
+    assert [e["version"] for e in entries] == ["original", "revised"] * 2
+    assert all(e["meta"]["method"] == "layer_integrated_gradients" and len(e["tokens"]) == len(e["scores"]) for e in entries)
