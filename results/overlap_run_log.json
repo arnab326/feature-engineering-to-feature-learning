@@ -1,0 +1,39 @@
+{
+  "seed": 13,
+  "ks": [
+    5,
+    10
+  ],
+  "documents": "results/e6_documents.json: 20 ids, original version",
+  "sources": [
+    {
+      "model": "linear_bigram",
+      "method": "contribution",
+      "file": "results/explanations/e6_linear_bigram.json"
+    },
+    {
+      "model": "distilbert",
+      "method": "integrated_gradients",
+      "file": "results/explanations/e6_ig_distilbert_pad_steps50.json"
+    },
+    {
+      "model": "linear_bigram",
+      "method": "occlusion",
+      "file": "results/explanations/e6_occlusion_linear_bigram.json"
+    },
+    {
+      "model": "distilbert",
+      "method": "occlusion",
+      "file": "results/explanations/e6_occlusion_distilbert.json"
+    }
+  ],
+  "ranking": "highest score toward the predicted class, ties by position; unscored words excluded",
+  "chance": "analytic hypergeometric mean, cross-checked with 1000 draws at the seed",
+  "rows": 160,
+  "documents_without_scored_spans": [],
+  "max_gap_analytic_vs_sampled": 0.009472049689440987,
+  "outputs": [
+    "results/overlap.csv"
+  ],
+  "runtime_seconds": 0.8
+}

@@ -219,8 +219,8 @@ A task is not finished until all of these are true:
 
 Keep this section up to date. Change it in the same commit as the work it describes.
 
-- **Milestone:** E6 complete — attributions for both models on the 20 fixed test documents. E1–E6
-  are done; E7–E9 remain.
+- **Milestone:** E7 complete — Edit-Overlap@5 and @10 with a chance baseline. E1–E7 are done;
+  E8 and E9 remain.
 - **Done** (all 2026-12-14, all on `master`):
   - Data: repository skeleton, `.gitignore`, pinned `requirements.txt`, `src/config.py`, `src/data.py`
     with pairing and leakage assertions, `notebooks/01_data.ipynb`, `results/dataset_summary.json`
@@ -271,6 +271,16 @@ Keep this section up to date. Change it in the same commit as the work it descri
     - The command lines without `--e6` check five validation reviews only
       (`results/explanations/*_dev_check.json`). Validation runs were repeated and byte-identical; the
       test run was done once (about 37 minutes on CPU).
+  - E7 (2026-12-15): `src/overlap.py`. `results/e6_documents.json` is the one fixed document set
+    for E7–E9 and the export (no separate `explained_documents.json`). Edit spans are the original's
+    `\w+` word positions the human replaced or deleted (`difflib.SequenceMatcher`, `autojunk=False`);
+    insertions have no original position. Only the original version of each document is used.
+    Top-k ranks scores toward the predicted class, ties by position; `null` (unread) words are left
+    out of the top-k, the spans and the chance baseline. Chance is the analytic hypergeometric mean,
+    cross-checked against 1000 draws at `SEED` on every run. Four sources: E2 contributions, E3 IG,
+    occlusion for each. Writes `results/overlap.csv` (`doc_id, model, method, k, overlap, chance,
+    n_words, n_spans`) and `results/overlap_run_log.json`; two runs were byte-identical. Only id 9609
+    has fewer scored words for DistilBERT than for E2 (272 vs 308), with the same 9 edited words.
   - Every re-evaluation reproduced the existing rows and figures unchanged. Weights are local only
     (`models/` is git-ignored); E3 was trained on GPU, so a rerun may not be bitwise identical.
   - Environment: `torch` was found uninstalled from `.venv` mid-session (cause unknown) and was
@@ -283,8 +293,11 @@ Keep this section up to date. Change it in the same commit as the work it descri
   nothing has been dropped.
 - **Remote:** private GitHub repository `arnab326/feature-engineering-to-feature-learning`,
   `master` pushed, including the E6 results. Cloning it from Colab needs a read-only token.
-- **Next:** E7, `src/overlap.py`: edit spans from the word diff of original vs revised,
-  Edit-Overlap@5 and @10 on the E6 files, and a chance baseline. Plan first.
+- **Next:** E8, `src/faithfulness.py`: one `remove_words` helper for both models, comprehensiveness
+  and sufficiency at k = 1, 5, 10 and 20% of words. Plan agreed 2026-12-15; still open: originals
+  only or both versions, occlusion as a second method, a random-removal baseline. Then E9 (a new
+  `src/stability.py`, needs approval), the error analysis (outside E1–E9 and against rule 5 as
+  written: needs explicit approval) and `src/export_demo.py`.
 - **Blocked on:** nothing
 - **Open decision:** whether to keep the duplicated and unchanged reviews (kept for now)
 - **Deep model:** DistilBERT fine-tuning (step-down to frozen embeddings + logistic regression if no
