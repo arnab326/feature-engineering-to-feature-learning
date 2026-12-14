@@ -324,9 +324,10 @@ build and the GPU is silently lost. Install only what is missing.
 
 Keep this section up to date. Change it in the same commit as the work it describes.
 
-- **Milestone:** E1–E9, the approved error analysis, `src/export_demo.py` and F0 are complete.
-  F1–F9 are approved and not started.
-- **Done** (all 2026-12-14 unless noted, all on `master`):
+- **Milestone:** E1–E9, the approved error analysis, `src/export_demo.py` and F0–F2 are on
+  `master`. F3 and F5 are complete on their own branches and not merged. F4 and F6–F9 are approved
+  and not started.
+- **Done** (all 2026-12-14 unless noted, on `master` unless a branch is named):
   - Data: repository skeleton, `.gitignore`, pinned `requirements.txt`, `src/config.py`, `src/data.py`
     with pairing and leakage assertions, `notebooks/01_data.ipynb`, `results/dataset_summary.json`
     (`e35afa9`).
@@ -433,9 +434,37 @@ Keep this section up to date. Change it in the same commit as the work it descri
       `results/explanations/sample<N>_*.json`), `--device`, and `--dataset` on
       `explain_transformer.py` and `occlusion.py` for F4. `explain_linear.py` is sentiment-only:
       no AG News linear model is in scope. Dev checks reproduced byte for byte, runtimes aside.
-      `--sample` has not been run on the real test set yet; CUDA is untested (local torch is CPU).
+      CUDA is untested locally (local torch is CPU); `--sample 200` ran on Colab (see F3).
     - `notebooks/04_colab_sample.ipynb` runs `--sample 200` on Colab from
       `models/sample_models.zip` (git-ignored).
+  - F1, F2 (2026-12-15, track A; `5bf264b`–`d76a04d`, merged in `b8b6cd5`): `src/select.py`,
+    chi-square on binary term presence over train/original only, full 2×2 table, top 50 per class.
+    `src/rq4_overlap.py`, chi-square against DistilBERT attributions on the 200 sampled test
+    reviews, over 88 shared words. Spearman ρ is 0.22 for Integrated Gradients (headline) and 0.27
+    for occlusion: weak agreement. Top-k overlap against chance, for IG: 0.50 vs 0.23 at k = 20 and
+    0.64 vs 0.57 at k = 50 (occlusion 0.60 at k = 50). Above chance, clearly at k = 20 and only
+    slightly at k = 50; no significance test has been run. The sanity check against E2's
+    coefficients passed, with only moderate agreement over the whole vocabulary (ρ 0.55, floor 0.5).
+    "superb" and "brilliant" ranked high by attribution and low among the chi-square terms.
+  - F3 (2026-12-15, track B; branch `feat/ag-news`, pushed, `b078f6f`–`85f40cc`): `--dataset` on
+    training and evaluation. AG News fine-tune on Colab with the sentiment model's hyperparameters.
+    On the 2,000-document test subset: accuracy 0.914 (majority-class baseline 0.262), macro-F1
+    0.914 (baseline 0.104). Most errors are between business and sci/tech. The best epoch was the
+    last of the three allowed; left unchanged because the test set had been read. The same branch
+    holds the four `sample200_*` explanation files. They passed consistency checks, but in a few
+    cases the IG convergence delta is large relative to the logit gap (largest ratio 0.34); keep
+    this in mind when interpreting them.
+  - F5 (2026-12-15, track C; branch `feat/probing`, not pushed, `7f2b1c4`, `d44461a`):
+    `src/probe.py`. A linear probe on each of the seven hidden states for length, dependency-parse
+    depth and sentiment, pretrained and fine-tuned, on the 1,707 train/original reviews; no test
+    data read. Each row carries the majority-class rate and a shuffled-label control, and
+    selectivity is accuracy minus control. The fine-tuned model was trained on these reviews, so its
+    sentiment probe is measured on documents it was fitted to. Ours, and written in the run log:
+    depth is averaged over a review's sentences, the thirds are cut on the probe-training portion
+    only, and the probe's regularisation is the default, not tuned. The train file is sorted by
+    label, so the quick-test subset is stratified. The control labels change with the set of
+    properties run, so only the three-property run is kept. Hidden states are cached; a rerun takes
+    about 30 seconds. spaCy was installed for the parser and is not yet in `requirements.txt`.
   - Every re-evaluation reproduced the existing rows and figures unchanged. Weights are local only
     (`models/` is git-ignored); E3 was trained on GPU, so a rerun may not be bitwise identical.
   - Environment: `torch` was found uninstalled from `.venv` mid-session (cause unknown) and was
@@ -447,11 +476,12 @@ Keep this section up to date. Change it in the same commit as the work it descri
   and one original is shared between train and dev (ids and counts in `results/dataset_summary.json`);
   nothing has been dropped.
 - **Remote:** private GitHub repository `arnab326/feature-engineering-to-feature-learning`,
-  `master` pushed up to `166b6b6` (E9); later commits are local until pushed. Cloning it from Colab needs a read-only token.
-- **Next:** push, run `notebooks/04_colab_sample.ipynb`, fast-forward the three worktrees to
-  `master`, then the tracks in section 12. Track B still has to add `--dataset` to training and
-  evaluation before AG News can be fine-tuned on Colab. The cause column in
-  `results/error_samples.md` is to be filled in by hand.
+  `master` pushed up to `b699559`; `feat/chi2-rq4` and `feat/ag-news` are pushed, `feat/probing` is
+  not. Cloning it from Colab needs a read-only token.
+- **Next:** merge `feat/ag-news` and `feat/probing` into `master`; add spaCy to
+  `requirements.txt`; copy the AG News model from Drive to `models/ag_news/` and verify it locally;
+  then F4 (the F2 comparison on AG News) and F6. The cause column in `results/error_samples.md` is
+  to be filled in by hand.
 - **Blocked on:** nothing
 - **Open decision:** whether to keep the duplicated and unchanged reviews (kept for now)
 - **Deep model:** DistilBERT fine-tuning; the step-down to frozen embeddings never fired and is no
