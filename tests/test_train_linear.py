@@ -53,3 +53,13 @@ def test_training_never_loads_test(repo: Path, tmp_path: Path, monkeypatch: pyte
     monkeypatch.setattr(data, "load_split", spy)
     _train(repo, tmp_path)
     assert requested == [("train", "original"), ("dev", "original")]
+
+
+def test_other_seed_gets_its_own_name(repo: Path, tmp_path: Path) -> None:
+    """Return nothing; seed 21 writes linear_bigram_seed21 and stores that seed."""
+    report = train_linear.train_variant("bigram", repo, tmp_path / "models", tmp_path / "results", seed=21)
+    assert report["config"]["model"] == "linear_bigram_seed21" and report["config"]["seed"] == 21
+    pipeline = joblib.load(tmp_path / "models" / "linear_bigram_seed21.joblib")
+    assert pipeline.named_steps["clf"].random_state == 21
+    assert (tmp_path / "results" / "metrics_linear_bigram_seed21.json").exists()
+    assert not (tmp_path / "models" / "linear_bigram.joblib").exists()

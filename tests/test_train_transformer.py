@@ -88,3 +88,23 @@ def test_same_seed_gives_identical_weights(
     a = AutoModelForSequenceClassification.from_pretrained(tmp_path / "a" / "models" / "distilbert").state_dict()
     b = AutoModelForSequenceClassification.from_pretrained(tmp_path / "b" / "models" / "distilbert").state_dict()
     assert all(torch.equal(a[name], b[name]) for name in a)
+
+
+def test_other_seed_gets_its_own_name(
+    repo: Path, tiny_model: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Return nothing; seed 21 writes distilbert_seed21 with that seed, and differs from seed 13."""
+    monkeypatch.setattr(train_transformer, "MIN_VALIDATION_ACCURACY", -1.0)
+    report = train_transformer.train(tiny_model, MAX_LENGTH, 1, repo, tmp_path / "models", tmp_path / "results", seed=21)
+    directory = tmp_path / "models" / "distilbert_seed21"
+    assert report["config"]["model"] == "distilbert_seed21" and report["config"]["seed"] == 21
+    assert json.loads((directory / "config.json").read_text())["seed"] == 21
+    for name in ("metrics_distilbert_seed21.json", "train_transformer_run_log_seed21.json"):
+        assert (tmp_path / "results" / name).exists()
+    assert not (tmp_path / "models" / "distilbert").exists()
+    from transformers import AutoModelForSequenceClassification
+
+    train_transformer.train(tiny_model, MAX_LENGTH, 1, repo, tmp_path / "models", tmp_path / "results")
+    a = AutoModelForSequenceClassification.from_pretrained(directory).state_dict()
+    b = AutoModelForSequenceClassification.from_pretrained(tmp_path / "models" / "distilbert").state_dict()
+    assert not all(torch.equal(a[k], b[k]) for k in a)

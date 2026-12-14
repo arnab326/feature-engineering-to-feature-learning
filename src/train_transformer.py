@@ -1,5 +1,6 @@
 """E3: fine-tune DistilBERT on the original training split, with the epoch chosen on validation."""
 
+import argparse
 import copy
 import json
 import time
@@ -36,11 +37,13 @@ def read_max_length(summary_path: Path = SUMMARY_PATH) -> tuple[int, float]:
     raise ValueError(f"no measured max_length truncates under {MAX_TRUNCATED_PERCENT}% of train reviews")
 
 
-def make_loader(tokenizer, texts: list[str], labels: list[int], max_length: int, shuffle: bool) -> DataLoader:
+def make_loader(
+    tokenizer, texts: list[str], labels: list[int], max_length: int, shuffle: bool, seed: int = config.SEED
+) -> DataLoader:
     """Return a DataLoader of (input_ids, attention_mask, labels), shuffled with a seeded generator."""
     encoded = tokenizer(texts, padding="max_length", truncation=True, max_length=max_length, return_tensors="pt")
     dataset = TensorDataset(encoded["input_ids"], encoded["attention_mask"], torch.tensor(labels))
-    generator = torch.Generator().manual_seed(config.SEED)
+    generator = torch.Generator().manual_seed(seed)
     return DataLoader(dataset, batch_size=BATCH_SIZE, shuffle=shuffle, generator=generator)
 
 
@@ -88,22 +91,24 @@ def train(
     repo_dir: Path = data.REPO_DIR,
     models_dir: Path = config.MODELS_DIR,
     results_dir: Path = config.RESULTS_DIR,
+    seed: int = config.SEED,
 ) -> dict:
     """Return the training report, after saving the best epoch's model, its metrics and the run log."""
     start = time.perf_counter()
-    config.set_seeds()  # before from_pretrained, so the new classification head is seeded too
+    config.set_seeds(seed)  # before from_pretrained, so the new classification head is seeded too
     truncated = None
     if max_length is None:
         max_length, truncated = read_max_length()
     device = "cuda" if torch.cuda.is_available() else "cpu"
+    name = OUTPUT_NAME + config.seed_suffix(seed)
     # only these two parts are ever loaded here: no test set is touched
     train_split = data.load_split("train", "original", repo_dir)
     dev_split = data.load_split("dev", "original", repo_dir)
     run = {
         "experiment": evaluate.EXPERIMENTS[OUTPUT_NAME],
-        "model": OUTPUT_NAME,
+        "model": name,
         "base_model": model_name,
-        "seed": config.SEED,
+        "seed": seed,
         "max_length": max_length,
         "max_length_rule": f"smallest measured length truncating under {MAX_TRUNCATED_PERCENT}% of train/original",
         "train_truncated_percent": truncated,
@@ -131,9 +136,9 @@ def train(
         model_name,
         num_labels=len(config.LABELS),
         id2label=config.LABELS,
-        label2id={name: index for index, name in config.LABELS.items()},
+        label2id={label: index for index, label in config.LABELS.items()},
     ).to(device)
-    train_loader = make_loader(tokenizer, train_split[0], train_split[1], max_length, shuffle=True)
+    train_loader = make_loader(tokenizer, train_split[0], train_split[1], max_length, shuffle=True, seed=seed)
     dev_loader = make_loader(tokenizer, dev_split[0], dev_split[1], max_length, shuffle=False)
     optimizer = torch.optim.AdamW(model.parameters(), lr=LEARNING_RATE, weight_decay=WEIGHT_DECAY)
     scheduler = get_linear_schedule_with_warmup(optimizer, WARMUP_STEPS, epochs * len(train_loader))
@@ -154,9 +159,9 @@ def train(
     model.load_state_dict(best_state)
     validation = history[best_epoch - 1]["validation"]
     if validation["accuracy"] <= MIN_VALIDATION_ACCURACY:
-        raise RuntimeError(f"{OUTPUT_NAME}: validation accuracy {validation['accuracy']}: check labels and data")
-    model.config.seed = config.SEED  # src/evaluate.py reads it back
-    out_dir = models_dir / OUTPUT_NAME
+        raise RuntimeError(f"{name}: validation accuracy {validation['accuracy']}: check labels and data")
+    model.config.seed = seed  # src/evaluate.py reads it back
+    out_dir = models_dir / name
     model.save_pretrained(out_dir)
     tokenizer.save_pretrained(out_dir)
 
@@ -170,14 +175,16 @@ def train(
         "history": history,
         "runtime_seconds": runtime,
     }
-    data.write_json(report, Path(results_dir) / f"metrics_{OUTPUT_NAME}.json")
-    data.write_json({**report["config"], "runtime_seconds": runtime}, Path(results_dir) / "train_transformer_run_log.json")
+    data.write_json(report, Path(results_dir) / f"metrics_{name}.json")
+    data.write_json({**report["config"], "runtime_seconds": runtime}, Path(results_dir) / f"train_transformer_run_log{config.seed_suffix(seed)}.json")
     return report
 
 
 def main() -> None:
-    """Return nothing; fine-tune, save, and print the selected epoch's scores."""
-    report = train()
+    """Return nothing; fine-tune at one seed, save, and print the selected epoch's scores."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--seed", type=int, default=config.SEED, choices=config.SEEDS)
+    report = train(seed=parser.parse_args().seed)
     print(
         f"best epoch {report['config']['best_epoch']} of {report['config']['epochs_run']}; "
         f"train accuracy {report['train']['accuracy']:.4f}; "
