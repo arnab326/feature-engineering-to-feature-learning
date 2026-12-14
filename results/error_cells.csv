@@ -1,0 +1,5 @@
+cell,linear_bigram_correct,distilbert_correct,count
+both_correct,True,True,390
+only_linear_bigram_correct,True,False,23
+only_distilbert_correct,False,True,53
+both_wrong,False,False,22

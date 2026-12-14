@@ -43,7 +43,9 @@ that breaks one of these, stop and say so instead of doing it.
    Never redefine it, never infer it from file order, never flip it locally.
 5. **The test sets are used once** per final configuration, after every choice was made on
    validation data. Never tune, threshold, select `k`, or pick examples using test or revised-test
-   performance.
+   performance. One approved exception (2026-12-15): the error-analysis samples in
+   `results/error_samples.md` are drawn from cells defined by test correctness; they are for hand
+   annotation only and are never used to choose, tune or select anything.
 6. **The revised test set is a second test set, not a validation set.** Nothing is chosen on it.
 7. **Never commit** anything under `data/`, `models/`, `.venv/`, `.env`, or any `*.pt`, `*.bin`,
    `*.safetensors`, `*.joblib` file. Check `.gitignore` before any `git add`.
@@ -219,8 +221,7 @@ A task is not finished until all of these are true:
 
 Keep this section up to date. Change it in the same commit as the work it describes.
 
-- **Milestone:** E9 complete — Integrated Gradients stability at n_steps 50 vs 200. E1–E9 are all
-  done.
+- **Milestone:** E1–E9 complete, plus the approved error analysis. Remaining: `src/export_demo.py`.
 - **Done** (all 2026-12-14, all on `master`):
   - Data: repository skeleton, `.gitignore`, pinned `requirements.txt`, `src/config.py`, `src/data.py`
     with pairing and leakage assertions, `notebooks/01_data.ipynb`, `results/dataset_summary.json`
@@ -301,6 +302,16 @@ Keep this section up to date. Change it in the same commit as the work it descri
     ranks with numpy (pandas 3's own Spearman calls scipy, which is not pinned); it matched scipy to
     1e-16. Jaccard@10 uses `overlap.top_k`. Two runs were byte-identical. 200 steps took 1791 s on
     CPU, the 50-step rerun 536 s.
+  - Error analysis (2026-12-15, approved outside E1–E9 and as the rule 5 exception):
+    `src/error_analysis.py`. `--predict` ran once on test/original (E2 and E3, seed 13, CPU, 77 s)
+    and wrote `results/test_predictions.csv` (`id, label, model, predicted, confidence`); it is
+    checked against E4's confusion matrices and McNemar cells in `results/metrics.csv` and
+    reproduced them exactly. Without the flag it reads only that file and writes
+    `results/error_cells.csv` (390 both correct, 23 only E2, 53 only DistilBERT, 22 both wrong) and
+    `results/error_samples.md`: 10 ids per disagreement cell, `random.Random(SEED)` over the
+    cell's sorted ids, with an empty cause column for hand annotation. It refuses to overwrite the
+    file once any cause is filled in. Two runs were byte-identical. Ids 8648 and 21352 are also E6
+    documents.
   - Every re-evaluation reproduced the existing rows and figures unchanged. Weights are local only
     (`models/` is git-ignored); E3 was trained on GPU, so a rerun may not be bitwise identical.
   - Environment: `torch` was found uninstalled from `.venv` mid-session (cause unknown) and was
@@ -312,10 +323,10 @@ Keep this section up to date. Change it in the same commit as the work it descri
   and one original is shared between train and dev (ids and counts in `results/dataset_summary.json`);
   nothing has been dropped.
 - **Remote:** private GitHub repository `arnab326/feature-engineering-to-feature-learning`,
-  `master` pushed up to `662f9b8` (E6); the E7, E8 and E9 commits are local until pushed. Cloning it from Colab needs a read-only token.
-- **Next:** the error analysis (outside E1–E9 and against rule 5 as written: needs explicit
-  approval, and a single run on test/original to save per-document predictions and confidences),
-  then `src/export_demo.py` (needs the invented-word example text). Plan first.
+  `master` pushed up to `166b6b6` (E9); later commits are local until pushed. Cloning it from Colab needs a read-only token.
+- **Next:** `src/export_demo.py` (needs the invented-word example text, which must first be
+  predicted and explained into `results/` by a script). Plan first. The cause column in
+  `results/error_samples.md` is to be filled in by hand.
 - **Blocked on:** nothing
 - **Open decision:** whether to keep the duplicated and unchanged reviews (kept for now)
 - **Deep model:** DistilBERT fine-tuning (step-down to frozen embeddings + logistic regression if no

@@ -1,0 +1,24 @@
+{
+  "seed": 13,
+  "models": [
+    "linear_bigram",
+    "distilbert"
+  ],
+  "split": "test",
+  "version": "original",
+  "device": "cpu",
+  "step": "cells and samples",
+  "n_samples_per_cell": 10,
+  "cells": {
+    "both_correct": 390,
+    "only_linear_bigram_correct": 23,
+    "only_distilbert_correct": 53,
+    "both_wrong": 22
+  },
+  "checked_against": "results/metrics.csv: E4 confusion matrices and McNemar cells, seed 13, test/original",
+  "outputs": [
+    "results/error_cells.csv",
+    "results/error_samples.md"
+  ],
+  "runtime_seconds": 0.1
+}
