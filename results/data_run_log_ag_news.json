@@ -1,0 +1,20 @@
+{
+  "dataset": "ag_news",
+  "seed": 13,
+  "source_commit": "eb185aade064a813bc0b7f42de02595523103ca4",
+  "subset_sizes": {
+    "train": 10000,
+    "dev": 2000,
+    "test": 2000
+  },
+  "download": false,
+  "check": true,
+  "split_sizes": {
+    "train": 10000,
+    "dev": 2000,
+    "test": 2000
+  },
+  "assertions": [
+    "ag_news passed: subset sizes and labels as expected, train and dev share no row"
+  ]
+}

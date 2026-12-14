@@ -133,6 +133,11 @@ def invented_word_section(path: Path) -> dict:
     return {**{k: source[k] for k in keys}, "models": models}
 
 
+def sentiment_summary(path: Path) -> dict:
+    """Return the dataset summary without the AG News section, which the site does not show yet."""
+    return {k: v for k, v in json.loads(path.read_text(encoding="utf-8")).items() if k != "ag_news"}
+
+
 def build_demo(results_dir: Path, commit: str, committed_at: str) -> dict:
     """Return the demo content built from results_dir alone, stamped with the given commit."""
     paths = check_sources(results_dir)
@@ -147,7 +152,7 @@ def build_demo(results_dir: Path, commit: str, committed_at: str) -> dict:
         "faithfulness": faithfulness_section(paths["faithfulness"]),
         "examples": examples_section(paths),
         "invented_word": invented_word_section(paths["invented_word"]),
-        "dataset_summary": json.loads(paths["dataset"].read_text(encoding="utf-8")),
+        "dataset_summary": sentiment_summary(paths["dataset"]),
     }
 
 

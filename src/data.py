@@ -1,4 +1,4 @@
-"""Download, load and check the sentiment half of counterfactually-augmented-data."""
+"""Download, load and check the datasets: the sentiment half of counterfactually-augmented-data, and AG News."""
 
 import argparse
 import collections
@@ -15,7 +15,16 @@ from src import config
 
 COMMIT = "6f232a1d2a11462a30ce08fb4825b734ab30828e"
 BASE_URL = f"https://raw.githubusercontent.com/acmi-lab/counterfactually-augmented-data/{COMMIT}/"
-REPO_DIR: Path = config.RAW_DATA_DIR / "counterfactually-augmented-data"
+REPO_DIR: Path = config.DATASETS["sentiment"].data_dir
+AG_NEWS_REPO = "fancyzhx/ag_news"
+AG_NEWS_COMMIT = "eb185aade064a813bc0b7f42de02595523103ca4"
+AG_NEWS_DIR: Path = config.DATASETS["ag_news"].data_dir
+AG_NEWS_SIZES = {"train": 10_000, "dev": 2_000, "test": 2_000}  # dev comes from the official training rows
+AG_NEWS_SOURCE = {"train": "train", "dev": "train", "test": "test"}  # official split each part is drawn from
+AG_NEWS_CLEANING = (
+    "ours: entities that lost their ampersand (#39; quot; amp; lt; gt;) are restored and decoded, "
+    "backslashes become spaces, HTML tags are removed, whitespace is collapsed"
+)
 SPLITS = ("train", "dev", "test")
 VERSIONS = {"original": "orig", "revised": "new"}
 FILES = ["LICENSE"] + [
@@ -23,6 +32,7 @@ FILES = ["LICENSE"] + [
     for s in SPLITS
     for name in (f"orig/{s}.tsv", f"new/{s}.tsv", f"combined/paired/{s}_paired.tsv")
 ]
+SUMMARY_FILE = "dataset_summary.json"
 MIN_SIMILARITY = 0.9  # for originals that are not an exact entry in the paired file
 MAX_LENGTHS = (256, 384)
 TOKENIZER = "distilbert-base-uncased"
@@ -148,6 +158,125 @@ def inexact_originals(repo_dir: Path = REPO_DIR) -> dict[str, list[int]]:
 def load_all(repo_dir: Path = REPO_DIR) -> Dataset:
     """Return every split and version keyed by (split, version)."""
     return {(s, v): load_split(s, v, repo_dir) for s in SPLITS for v in VERSIONS}
+
+
+def clean_news(text: str) -> str:
+    """Return an AG News text with its broken entities decoded and backslashes and tags removed."""
+    text = re.sub(r"&?(#\d+|quot|\b(?:amp|lt|gt));", r"&\1;", text)
+    text = html.unescape(text).replace("\\", " ")
+    return clean(re.sub(r"<[^<>]*>", " ", text))
+
+
+def _ag_news_rows(split: str, data_dir: Path, download: bool = False):
+    """Return one official AG News split at the pinned revision, from the local cache unless downloading."""
+    from datasets import DownloadConfig, load_dataset
+
+    return load_dataset(
+        AG_NEWS_REPO, split=split, revision=AG_NEWS_COMMIT, cache_dir=str(data_dir),
+        download_config=DownloadConfig(local_files_only=not download),
+    )
+
+
+def download_ag_news(data_dir: Path = AG_NEWS_DIR) -> Path:
+    """Return the AG News data directory, fetching the pinned revision if it is not cached."""
+    for split in sorted(set(AG_NEWS_SOURCE.values())):
+        _ag_news_rows(split, data_dir, download=True)
+    return data_dir
+
+
+def ag_news_ids(split: str, n_rows: int) -> list[int]:
+    """Return the sorted row numbers, within its official split, of one AG News part, drawn with SEED.
+
+    Train and dev are one draw from the official training rows, cut in two, so they never share a row.
+    """
+    sizes = AG_NEWS_SIZES
+    if split == "test":
+        return sorted(random.Random(config.SEED).sample(range(n_rows), sizes["test"]))
+    drawn = random.Random(config.SEED).sample(range(n_rows), sizes["train"] + sizes["dev"])
+    return sorted(drawn[: sizes["train"]] if split == "train" else drawn[sizes["train"] :])
+
+
+def load_ag_news(split: str, data_dir: Path = AG_NEWS_DIR) -> Split:
+    """Return (cleaned texts, labels, row ids) of the fixed AG News subset, sorted by id."""
+    if split not in AG_NEWS_SIZES:
+        raise ValueError(f"unknown split: {split!r}")
+    rows = _ag_news_rows(AG_NEWS_SOURCE[split], data_dir)
+    ids = ag_news_ids(split, len(rows))
+    chosen = rows.select(ids)
+    return [clean_news(text) for text in chosen["text"]], list(chosen["label"]), ids
+
+
+def load_dataset_split(dataset: str, split: str, version: str = "original") -> Split:
+    """Return (texts, labels, ids) of one split of any dataset in the registry."""
+    config.dataset_config(dataset)
+    if dataset == "sentiment":
+        return load_split(split, version)
+    if version != "original":
+        raise ValueError(f"{dataset} has no {version} version")
+    return load_ag_news(split)
+
+
+def load_all_ag_news(data_dir: Path = AG_NEWS_DIR) -> Dataset:
+    """Return every AG News part keyed by (split, "original"), like load_all."""
+    return {(split, "original"): load_ag_news(split, data_dir) for split in SPLITS}
+
+
+def assert_ag_news(data: Dataset) -> str:
+    """Return a pass message, or raise on a wrong size, unknown label, missing class or shared train/dev row."""
+    labels = config.DATASETS["ag_news"].labels
+    for split in SPLITS:
+        texts, split_labels, ids = data[(split, "original")]
+        if not len(texts) == len(split_labels) == len(set(ids)) == AG_NEWS_SIZES[split]:
+            raise AssertionError(f"ag_news {split}: expected {AG_NEWS_SIZES[split]} distinct rows")
+        if set(split_labels) != set(labels):
+            raise AssertionError(f"ag_news {split}: labels {sorted(set(split_labels))} are not {sorted(labels)}")
+    if set(data[("train", "original")][2]) & set(data[("dev", "original")][2]):
+        raise AssertionError("ag_news: train and dev share rows")
+    return "ag_news passed: subset sizes and labels as expected, train and dev share no row"
+
+
+def summarise_ag_news(data: Dataset) -> dict:
+    """Return the counts, lengths and duplicates of the AG News subset."""
+    labels = config.DATASETS["ag_news"].labels
+    parts = {split: data[(split, "original")] for split in SPLITS}
+    counts = {}
+    for split, (_, split_labels, _) in parts.items():
+        by_class = {name: split_labels.count(key) for key, name in labels.items()}
+        counts[split] = {"original": {**by_class, "total": len(split_labels),
+                                      "majority_share": max(by_class.values()) / len(split_labels)}}
+    texts = {split: set(part[0]) for split, part in parts.items()}
+    return {
+        "seed": config.SEED,
+        "source": AG_NEWS_REPO,
+        "source_commit": AG_NEWS_COMMIT,
+        "tokenizer": TOKENIZER,
+        "subset_rule": (
+            "rows drawn with random.Random(SEED): train and dev from the official training split, "
+            "without overlap; test from the official test split"
+        ),
+        "cleaning": AG_NEWS_CLEANING,
+        "counts": counts,
+        "lengths": lengths_by_split(data),
+        "duplicates": {
+            "within": {split: len(part[0]) - len(texts[split]) for split, part in parts.items()},
+            "between": {f"{a} & {b}": len(texts[a] & texts[b]) for a, b in (("train", "dev"), ("train", "test"), ("dev", "test"))},
+        },
+        "assertions": [assert_ag_news(data)],
+    }
+
+
+def record_ag_news_summary(section: dict, name: str = SUMMARY_FILE) -> Path:
+    """Return the summary path after setting its "ag_news" key, leaving every other key as it was."""
+    path = config.RESULTS_DIR / name
+    summary = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    return write_json({**summary, "ag_news": section}, name)
+
+
+def recorded_ag_news_summary(name: str = SUMMARY_FILE) -> dict:
+    """Return {"ag_news": ...} as already recorded in the summary, or {} when there is none."""
+    path = config.RESULTS_DIR / name
+    summary = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    return {key: summary[key] for key in ("ag_news",) if key in summary}
 
 
 def assert_pairing(data: Dataset | None = None) -> str:
@@ -340,6 +469,7 @@ def summarise(data: Dataset) -> dict:
         "inexact_original_ids": inexact_originals(),
         "assertions": [assert_pairing(data), assert_no_leakage(data)],
         "genre_words_train": genre_counts(data),
+        **recorded_ag_news_summary(),  # rewriting the sentiment summary must not drop AG News
     }
 
 
@@ -426,15 +556,41 @@ def write_json(content: dict, name: str) -> Path:
     return path
 
 
+def main_ag_news(download: bool, check: bool) -> None:
+    """Return nothing; download and/or check AG News, recording its counts and its own run log."""
+    config.set_seeds()
+    run = {"dataset": "ag_news", "seed": config.SEED, "source_commit": AG_NEWS_COMMIT,
+           "subset_sizes": AG_NEWS_SIZES, "download": download, "check": check}
+    print("config:", json.dumps(run))
+    if download:
+        download_ag_news()
+        print("raw files present:", config.display_path(AG_NEWS_DIR))
+    if check:
+        summary = summarise_ag_news(load_all_ag_news())
+        run["split_sizes"] = {split: c["original"]["total"] for split, c in summary["counts"].items()}
+        run["assertions"] = summary["assertions"]
+        print("counts:", json.dumps(summary["counts"]))
+        print("duplicates:", json.dumps(summary["duplicates"]))
+        print("\n".join(run["assertions"]))
+        record_ag_news_summary(summary)
+    write_json(run, "data_run_log_ag_news.json")
+
+
 def main() -> None:
-    """Return nothing; run the --download and --check commands."""
+    """Return nothing; run the --download, --check and --select commands."""
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dataset", choices=tuple(config.DATASETS), default="sentiment")
     parser.add_argument("--download", action="store_true", help="fetch missing raw files")
     parser.add_argument("--check", action="store_true", help="run pairing and leakage assertions")
     parser.add_argument("--select", action="store_true", help="choose the 20 E6 test documents")
     args = parser.parse_args()
     if not (args.download or args.check or args.select):
         parser.error("pass --download, --check and/or --select")
+    if args.dataset == "ag_news":
+        if args.select:
+            parser.error("--select chooses the E6 sentiment documents only")
+        main_ag_news(args.download, args.check)
+        return
     if args.select:
         config.set_seeds()
         log = write_selection(load_all())

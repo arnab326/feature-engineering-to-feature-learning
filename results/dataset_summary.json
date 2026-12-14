@@ -255,5 +255,116 @@
         "western": 10
       }
     }
+  },
+  "ag_news": {
+    "seed": 13,
+    "source": "fancyzhx/ag_news",
+    "source_commit": "eb185aade064a813bc0b7f42de02595523103ca4",
+    "tokenizer": "distilbert-base-uncased",
+    "subset_rule": "rows drawn with random.Random(SEED): train and dev from the official training split, without overlap; test from the official test split",
+    "cleaning": "ours: entities that lost their ampersand (#39; quot; amp; lt; gt;) are restored and decoded, backslashes become spaces, HTML tags are removed, whitespace is collapsed",
+    "counts": {
+      "train": {
+        "original": {
+          "world": 2499,
+          "sports": 2489,
+          "business": 2511,
+          "sci_tech": 2501,
+          "total": 10000,
+          "majority_share": 0.2511
+        }
+      },
+      "dev": {
+        "original": {
+          "world": 510,
+          "sports": 481,
+          "business": 499,
+          "sci_tech": 510,
+          "total": 2000,
+          "majority_share": 0.255
+        }
+      },
+      "test": {
+        "original": {
+          "world": 498,
+          "sports": 512,
+          "business": 524,
+          "sci_tech": 466,
+          "total": 2000,
+          "majority_share": 0.262
+        }
+      }
+    },
+    "lengths": {
+      "train": {
+        "original": {
+          "words": {
+            "median": 37.0,
+            "p90": 49.0,
+            "max": 145
+          },
+          "tokens": {
+            "median": 49.0,
+            "p90": 65.0,
+            "max": 196
+          },
+          "truncated_percent": {
+            "256": 0.0,
+            "384": 0.0
+          }
+        }
+      },
+      "dev": {
+        "original": {
+          "words": {
+            "median": 37.0,
+            "p90": 48.0,
+            "max": 101
+          },
+          "tokens": {
+            "median": 49.0,
+            "p90": 64.0,
+            "max": 169
+          },
+          "truncated_percent": {
+            "256": 0.0,
+            "384": 0.0
+          }
+        }
+      },
+      "test": {
+        "original": {
+          "words": {
+            "median": 37.0,
+            "p90": 48.0,
+            "max": 136
+          },
+          "tokens": {
+            "median": 49.0,
+            "p90": 64.0,
+            "max": 182
+          },
+          "truncated_percent": {
+            "256": 0.0,
+            "384": 0.0
+          }
+        }
+      }
+    },
+    "duplicates": {
+      "within": {
+        "train": 0,
+        "dev": 0,
+        "test": 0
+      },
+      "between": {
+        "train & dev": 0,
+        "train & test": 0,
+        "dev & test": 0
+      }
+    },
+    "assertions": [
+      "ag_news passed: subset sizes and labels as expected, train and dev share no row"
+    ]
   }
 }

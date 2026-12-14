@@ -135,3 +135,60 @@ def test_selected_documents_carry_both_versions() -> None:
     dataset = _fake_test_split(2)
     (entry,) = data.selected_documents(dataset, [101])
     assert entry == {"id": 101, "label": 1, "label_name": "positive", "revised_label": 0, "original": "review 101", "revised": "edited 101"}
+
+
+def test_clean_news_decodes_broken_entities() -> None:
+    """Return nothing; entities without "&", backslashes and links are removed, words are kept."""
+    raw = 'Web #39;s No. 1\\band quot;hitquot; AT&amp;T \\$1 &lt;A HREF="x"&gt;IBM&lt;/A&gt; #36;5'
+    assert data.clean_news(raw) == 'Web \'s No. 1 band "hit" AT&T $1 IBM $5'
+
+
+class _Rows:
+    """A stand-in for one official AG News split."""
+
+    def __init__(self, n: int, ids=None) -> None:
+        """Return nothing; hold n rows, or the selected ids."""
+        self.ids = list(range(n)) if ids is None else ids
+
+    def __len__(self) -> int:
+        """Return the number of rows."""
+        return len(self.ids)
+
+    def select(self, ids: list[int]) -> "_Rows":
+        """Return the chosen rows."""
+        return _Rows(0, ids)
+
+    def __getitem__(self, column: str) -> list:
+        """Return one column of the rows."""
+        return [f"story {i}" for i in self.ids] if column == "text" else [i % 4 for i in self.ids]
+
+
+def test_ag_news_subset_is_fixed_and_disjoint(monkeypatch) -> None:
+    """Return nothing; sizes are 10k/2k/2k, train and dev share no row, and a rerun repeats them."""
+    monkeypatch.setattr(data, "_ag_news_rows", lambda split, *a, **k: _Rows(120_000 if split == "train" else 7_600))
+    first = data.load_all_ag_news()
+    assert data.load_all_ag_news() == first
+    assert [len(first[(s, "original")][0]) for s in data.SPLITS] == [10_000, 2_000, 2_000]
+    assert "passed" in data.assert_ag_news(first)
+    broken = dict(first)
+    broken[("dev", "original")] = tuple(part[:2000] for part in first[("train", "original")])
+    with pytest.raises(AssertionError):
+        data.assert_ag_news(broken)
+
+
+def test_load_dataset_split_refuses_a_missing_version() -> None:
+    """Return nothing; AG News has no revised version and unknown datasets are refused."""
+    with pytest.raises(ValueError):
+        data.load_dataset_split("ag_news", "test", "revised")
+    with pytest.raises(ValueError):
+        data.load_dataset_split("imdb", "test")
+
+
+def test_ag_news_summary_keeps_every_other_key(monkeypatch, tmp_path) -> None:
+    """Return nothing; adding AG News leaves the sentiment keys and their text unchanged."""
+    monkeypatch.setattr(data.config, "RESULTS_DIR", tmp_path)
+    assert data.recorded_ag_news_summary() == {}
+    before = data.write_json({"seed": 13, "counts": {"a": 1}}, data.SUMMARY_FILE).read_text(encoding="utf-8")
+    path = data.record_ag_news_summary({"seed": 13})
+    assert path.read_text(encoding="utf-8").startswith(before[: before.rindex("\n}")])
+    assert data.recorded_ag_news_summary() == {"ag_news": {"seed": 13}}
