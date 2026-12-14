@@ -144,3 +144,24 @@ def test_summary_values_and_exclusions() -> None:
     row = summary.iloc[0]
     assert (row["model"], row["metric"], row["n_seeds"]) == ("distilbert", "accuracy", 3)
     assert row["mean"] == pytest.approx(0.8) and row["std_sample"] == pytest.approx(0.1)
+
+
+def test_four_classes_give_a_four_by_four_matrix(tmp_path: Path) -> None:
+    """Return nothing; per-class scores, matrix, figure and CSV names use the four AG News labels."""
+    labels = config.DATASETS["ag_news"].labels
+    result = evaluate.compute_metrics([0, 1, 2, 3, 3], [0, 1, 2, 3, 0], labels)
+    assert [len(row) for row in result["confusion_matrix"]] == [4] * 4
+    assert list(result["per_class"]) == list(labels.values())
+    assert result["accuracy"] == pytest.approx(0.8)
+    values = evaluate.metric_values(result, labels)
+    assert values["confusion_true_sci_tech_predicted_world"] == 1
+    path = evaluate.confusion_matrix_figure(
+        {"model": "m", "split": "dev", "version": "original", **result}, tmp_path / "c.png", labels
+    )
+    assert path.read_bytes().startswith(b"\x89PNG")
+
+
+def test_majority_baseline_uses_the_training_class() -> None:
+    """Return nothing; the class comes from the training labels, not from the labels being scored."""
+    baseline = evaluate.majority_baseline([1, 1, 0], [0, 0, 0, 1])
+    assert baseline["majority_class"] == 1 and baseline["accuracy"] == pytest.approx(0.25)
