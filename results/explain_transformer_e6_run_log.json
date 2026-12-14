@@ -1,0 +1,22 @@
+{
+  "model": "distilbert",
+  "model_path": "models/distilbert",
+  "seed": 13,
+  "baseline": "pad",
+  "n_steps": 50,
+  "internal_batch_size": 10,
+  "max_length": 384,
+  "device": "cpu",
+  "documents": "results/e6_documents.json: 20 test ids, original and revised text",
+  "summary": {
+    "n_documents": 40,
+    "max_abs_convergence_delta": 0.018236160278320312,
+    "max_abs_delta_over_logit_gap": 0.5108164238203443,
+    "n_truncated": 4,
+    "all_finite": true
+  },
+  "outputs": [
+    "results/explanations/e6_ig_distilbert_pad_steps50.json"
+  ],
+  "runtime_seconds": 922.5
+}

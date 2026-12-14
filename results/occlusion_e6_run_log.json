@@ -1,0 +1,15 @@
+{
+  "models": [
+    "linear_bigram",
+    "distilbert"
+  ],
+  "seed": 13,
+  "batch_size": 32,
+  "device": "cpu",
+  "documents": "results/e6_documents.json: 20 test ids, original and revised text",
+  "outputs": [
+    "results/explanations/e6_occlusion_linear_bigram.json",
+    "results/explanations/e6_occlusion_distilbert.json"
+  ],
+  "runtime_seconds": 1257.9
+}

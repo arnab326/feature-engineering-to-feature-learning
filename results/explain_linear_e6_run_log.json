@@ -1,0 +1,13 @@
+{
+  "model": "linear_bigram",
+  "model_path": "models/linear_bigram.joblib",
+  "seed": 13,
+  "top_n": 25,
+  "n_features": 151659,
+  "data_used": "results/e6_documents.json: 20 test ids, original and revised text",
+  "outputs": [
+    "results/explanations/linear_bigram_global_top25.json",
+    "results/figures/linear_bigram_global_top25.png",
+    "results/explanations/e6_linear_bigram.json"
+  ]
+}

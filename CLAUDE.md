@@ -219,8 +219,8 @@ A task is not finished until all of these are true:
 
 Keep this section up to date. Change it in the same commit as the work it describes.
 
-- **Milestone:** M2 complete — the deep model (E3), test-set evaluation (E4) and seeds (E5). E1–E5
-  are done; E6–E9 remain.
+- **Milestone:** M2 complete — the deep model (E3), test-set evaluation (E4) and seeds (E5). E1–E6
+  are done; E7–E9 remain.
 - **Done** (all 2026-12-14, all on `master`):
   - Data: repository skeleton, `.gitignore`, pinned `requirements.txt`, `src/config.py`, `src/data.py`
     with pairing and leakage assertions, `notebooks/01_data.ipynb`, `results/dataset_summary.json`
@@ -280,7 +280,17 @@ Keep this section up to date. Change it in the same commit as the work it descri
     It explains the original and revised text of each of the 20 documents with the seed-13 models
     and writes `results/explanations/e6_*.json` plus `*_e6_run_log.json`. Without the flag, every
     output is unchanged (checked byte for byte).
-- **Next:** with approval, run the three `--e6` commands once (this touches the test set), then E7.
+  - Run once with approval (2026-12-14): `results/explanations/e6_linear_bigram.json`,
+    `e6_ig_distilbert_pad_steps50.json`, `e6_occlusion_linear_bigram.json`,
+    `e6_occlusion_distilbert.json`, 40 entries each (20 ids × original/revised). Ids, versions and
+    word lists match across all four files. Linear exactness holds on all 40. IG and occlusion agree
+    on every DistilBERT prediction. Ids 9545 and 9609 are truncated at 384 tokens, so 86 words score
+    `null` in both DistilBERT files. For 2 of the 40 IG entries the review's and the baseline's
+    target logits are almost equal, so the convergence delta is a large fraction of a tiny total:
+    9609/original and 2465/revised (see `explain_transformer_e6_run_log.json`). Keep this in mind
+    for E7 and E9.
+- **Next:** E7, `src/overlap.py`: edit spans from the word diff of original vs revised,
+  Edit-Overlap@5 and @10 on the E6 files, and a chance baseline. Plan first.
 - **Blocked on:** nothing
 - **Open decision:** whether to keep the duplicated and unchanged reviews (kept for now)
 - **Deep model:** DistilBERT fine-tuning (step-down to frozen embeddings + logistic regression if no
