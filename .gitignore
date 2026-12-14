@@ -1,0 +1,16 @@
+# Rule 7 of CLAUDE.md: never committed
+/data/
+/models/
+.venv/
+.env
+*.pt
+*.bin
+*.safetensors
+*.joblib
+
+# caches and build output
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+node_modules/
+.next/

@@ -1,0 +1,259 @@
+{
+  "seed": 13,
+  "source_commit": "6f232a1d2a11462a30ce08fb4825b734ab30828e",
+  "tokenizer": "distilbert-base-uncased",
+  "counts": {
+    "train": {
+      "original": {
+        "negative": 851,
+        "positive": 856,
+        "total": 1707,
+        "majority_share": 0.5014645577035736
+      },
+      "revised": {
+        "negative": 856,
+        "positive": 851,
+        "total": 1707,
+        "majority_share": 0.5014645577035736
+      }
+    },
+    "dev": {
+      "original": {
+        "negative": 122,
+        "positive": 123,
+        "total": 245,
+        "majority_share": 0.5020408163265306
+      },
+      "revised": {
+        "negative": 123,
+        "positive": 122,
+        "total": 245,
+        "majority_share": 0.5020408163265306
+      }
+    },
+    "test": {
+      "original": {
+        "negative": 243,
+        "positive": 245,
+        "total": 488,
+        "majority_share": 0.5020491803278688
+      },
+      "revised": {
+        "negative": 245,
+        "positive": 243,
+        "total": 488,
+        "majority_share": 0.5020491803278688
+      }
+    }
+  },
+  "balance_note": "The largest majority-class share in any split is 50.2%, so always guessing one class would score about that; accuracy is a fair headline metric.",
+  "lengths": {
+    "train": {
+      "original": {
+        "words": {
+          "median": 150.0,
+          "p90": 260.0,
+          "max": 330
+        },
+        "tokens": {
+          "median": 189.0,
+          "p90": 334.0,
+          "max": 492
+        },
+        "truncated_percent": {
+          "256": 26.24487404803749,
+          "384": 3.3391915641476273
+        }
+      },
+      "revised": {
+        "words": {
+          "median": 149.0,
+          "p90": 260.0,
+          "max": 347
+        },
+        "tokens": {
+          "median": 189.0,
+          "p90": 332.0,
+          "max": 488
+        },
+        "truncated_percent": {
+          "256": 25.717633274751027,
+          "384": 3.104862331575864
+        }
+      }
+    },
+    "dev": {
+      "original": {
+        "words": {
+          "median": 159.0,
+          "p90": 266.6,
+          "max": 325
+        },
+        "tokens": {
+          "median": 204.0,
+          "p90": 351.79999999999995,
+          "max": 407
+        },
+        "truncated_percent": {
+          "256": 25.714285714285715,
+          "384": 4.081632653061225
+        }
+      },
+      "revised": {
+        "words": {
+          "median": 158.0,
+          "p90": 268.79999999999995,
+          "max": 324
+        },
+        "tokens": {
+          "median": 204.0,
+          "p90": 343.6,
+          "max": 406
+        },
+        "truncated_percent": {
+          "256": 25.714285714285715,
+          "384": 3.2653061224489797
+        }
+      }
+    },
+    "test": {
+      "original": {
+        "words": {
+          "median": 148.0,
+          "p90": 259.90000000000003,
+          "max": 326
+        },
+        "tokens": {
+          "median": 192.0,
+          "p90": 336.0,
+          "max": 430
+        },
+        "truncated_percent": {
+          "256": 24.59016393442623,
+          "384": 4.098360655737705
+        }
+      },
+      "revised": {
+        "words": {
+          "median": 146.0,
+          "p90": 257.0,
+          "max": 332
+        },
+        "tokens": {
+          "median": 192.0,
+          "p90": 328.3,
+          "max": 427
+        },
+        "truncated_percent": {
+          "256": 23.565573770491802,
+          "384": 3.6885245901639343
+        }
+      }
+    }
+  },
+  "duplicates": {
+    "within": {
+      "train/original": 0,
+      "train/revised": 0,
+      "dev/original": 0,
+      "dev/revised": 0,
+      "test/original": 0,
+      "test/revised": 0
+    },
+    "between": {
+      "dev/original & train/original": 1,
+      "test/original & test/revised": 1,
+      "train/original & train/revised": 3
+    },
+    "unchanged_revision_ids": {
+      "train": [
+        3146,
+        8822,
+        18031
+      ],
+      "dev": [],
+      "test": [
+        8893
+      ]
+    }
+  },
+  "inexact_original_ids": {
+    "train": [
+      4747,
+      16129,
+      18146
+    ],
+    "dev": [
+      6992
+    ],
+    "test": [
+      7823
+    ]
+  },
+  "assertions": [
+    "pairing passed: 2440 revisions, each with one opposite-label original",
+    "leakage passed: test ids match across versions, no id is in two splits"
+  ],
+  "genre_words_train": {
+    "original": {
+      "negative": {
+        "action": 44,
+        "animation": 14,
+        "comedy": 59,
+        "documentary": 18,
+        "drama": 15,
+        "fantasy": 9,
+        "horror": 104,
+        "musical": 13,
+        "romance": 1,
+        "sci-fi": 10,
+        "thriller": 16,
+        "western": 10
+      },
+      "positive": {
+        "action": 70,
+        "animation": 14,
+        "comedy": 87,
+        "documentary": 22,
+        "drama": 52,
+        "fantasy": 18,
+        "horror": 6,
+        "musical": 16,
+        "romance": 45,
+        "sci-fi": 11,
+        "thriller": 20,
+        "western": 14
+      }
+    },
+    "revised": {
+      "negative": {
+        "action": 70,
+        "animation": 14,
+        "comedy": 86,
+        "documentary": 22,
+        "drama": 51,
+        "fantasy": 18,
+        "horror": 8,
+        "musical": 16,
+        "romance": 43,
+        "sci-fi": 11,
+        "thriller": 19,
+        "western": 14
+      },
+      "positive": {
+        "action": 45,
+        "animation": 14,
+        "comedy": 61,
+        "documentary": 18,
+        "drama": 16,
+        "fantasy": 8,
+        "horror": 100,
+        "musical": 13,
+        "romance": 2,
+        "sci-fi": 10,
+        "thriller": 17,
+        "western": 10
+      }
+    }
+  }
+}

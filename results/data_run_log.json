@@ -1,0 +1,31 @@
+{
+  "seed": 13,
+  "source_commit": "6f232a1d2a11462a30ce08fb4825b734ab30828e",
+  "download": true,
+  "check": true,
+  "split_sizes": {
+    "train/original": 1707,
+    "train/revised": 1707,
+    "dev/original": 245,
+    "dev/revised": 245,
+    "test/original": 488,
+    "test/revised": 488
+  },
+  "assertions": [
+    "pairing passed: 2440 revisions, each with one opposite-label original",
+    "leakage passed: test ids match across versions, no id is in two splits"
+  ],
+  "inexact_original_ids": {
+    "train": [
+      4747,
+      16129,
+      18146
+    ],
+    "dev": [
+      6992
+    ],
+    "test": [
+      7823
+    ]
+  }
+}
