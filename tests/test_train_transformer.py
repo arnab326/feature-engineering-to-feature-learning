@@ -108,3 +108,68 @@ def test_other_seed_gets_its_own_name(
     a = AutoModelForSequenceClassification.from_pretrained(directory).state_dict()
     b = AutoModelForSequenceClassification.from_pretrained(tmp_path / "models" / "distilbert").state_dict()
     assert not all(torch.equal(a[k], b[k]) for k in a)
+
+
+def _fake_ag_news(split: str, data_dir: Path | None = None) -> tuple[list[str], list[int], list[int]]:
+    """Return eight miniature four-class documents."""
+    texts = [f"{a} {b} film" for a in ("good", "bad") for b in ("plot", "dull", "lively", "very")]
+    return texts, [0, 1, 2, 3, 0, 0, 2, 3], list(range(len(texts)))
+
+
+@pytest.fixture
+def ag_news(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Return nothing; replace the AG News loader with the miniature one."""
+    from src import data
+
+    monkeypatch.setattr(data, "load_ag_news", _fake_ag_news)
+
+
+@pytest.fixture
+def headless_model(tiny_model: str, tmp_path: Path) -> str:
+    """Return the tiny model without its two-class head, like the real base model."""
+    from transformers import AutoModel, AutoTokenizer
+
+    directory = tmp_path / "headless"
+    AutoModel.from_pretrained(tiny_model).save_pretrained(directory)
+    AutoTokenizer.from_pretrained(tiny_model).save_pretrained(directory)
+    return str(directory)
+
+
+def test_ag_news_length_follows_the_same_rule() -> None:
+    """Return nothing; the rule reads the ag_news part of the committed summary."""
+    length, percent = train_transformer.read_max_length(dataset="ag_news")
+    assert length == 256 and percent < train_transformer.MAX_TRUNCATED_PERCENT
+
+
+def test_ag_news_model_has_four_labels_and_its_own_files(headless_model: str, tmp_path: Path, ag_news: None) -> None:
+    """Return nothing; file names carry the dataset, the model four classes, the report a baseline."""
+    out = tmp_path / "results"
+    report = train_transformer.train(
+        headless_model, MAX_LENGTH, 1, models_dir=tmp_path / "models", results_dir=out, dataset="ag_news", limit=8
+    )
+    saved = json.loads((tmp_path / "models" / "distilbert" / "config.json").read_text())
+    assert {int(k): v for k, v in saved["id2label"].items()} == config.DATASETS["ag_news"].labels
+    assert report["config"]["experiment"] == "F3" and report["config"]["dataset"] == "ag_news"
+    assert report["majority_baseline"]["majority_class"] == 0
+    assert len(report["validation"]["confusion_matrix"]) == 4
+    assert (out / "metrics_ag_news_distilbert.json").exists()
+    assert (out / "train_transformer_run_log_ag_news.json").exists()
+    assert not (out / "metrics_distilbert.json").exists()
+
+
+def test_limit_writes_only_under_the_smoke_directory(
+    headless_model: str, tmp_path: Path, ag_news: None, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Return nothing; a smoke run leaves the real model and result locations alone."""
+    monkeypatch.setattr(config, "MODELS_DIR", tmp_path / "models")
+    report = train_transformer.train(headless_model, MAX_LENGTH, 1, dataset="ag_news", limit=4)
+    smoke = tmp_path / "models" / "smoke" / "ag_news"
+    assert report["config"]["limit"] == 4 and report["config"]["split_sizes"] == {"train": 4, "validation": 4}
+    assert (smoke / "distilbert" / "config.json").exists()
+    assert (smoke / "results" / "metrics_ag_news_distilbert.json").exists()
+    assert sorted(p.name for p in (tmp_path / "models").iterdir()) == ["smoke"]
+    with pytest.raises(ValueError):
+        train_transformer.train(headless_model, MAX_LENGTH, 1, dataset="ag_news", limit=0)
+
+    csv = evaluate.evaluate_all(splits=("dev",), dataset="ag_news", limit=4)
+    assert csv == smoke / "results" / "metrics_ag_news.csv"
