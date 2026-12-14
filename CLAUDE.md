@@ -259,8 +259,13 @@ Keep this section up to date. Change it in the same commit as the work it descri
     occurrences, bigram shares split half and half between their two words) and a test that
     contributions + intercept equal `decision_function` within 1e-6. Writes
     `results/explanations/linear_bigram_global_top25.json` and the matching figure.
-- **Next:** `src/explain_transformer.py` (LayerIntegratedGradients, n_steps 50, convergence delta,
-  subwords summed into words using offset mapping), then `src/occlusion.py`, then the 20-document
+  - Done: `src/explain_transformer.py`. LayerIntegratedGradients on the word-embedding layer,
+    toward the predicted class's logit, n_steps 50, run on CPU with a fixed internal batch size.
+    Subwords are summed into words using the offset mapping; attribution on [CLS], [SEP] and
+    punctuation is reported as `unassigned`, and a test checks that words + unassigned − logit
+    gap = convergence delta. The command line checks five validation reviews only, writing
+    `results/explanations/ig_distilbert_pad_steps50_dev_check.json`. Captum worked without problems.
+- **Next:** `src/occlusion.py`, then the 20-document
   selection in `src/data.py`: a seeded draw of 10 positive and 10 negative original test reviews
   that never looks at model output. Ask before running anything on those test documents. If Captum
   takes more than an hour, stop and switch both models to occlusion.
