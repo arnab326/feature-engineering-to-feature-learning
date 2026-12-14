@@ -221,7 +221,7 @@ Keep this section up to date. Change it in the same commit as the work it descri
 - **Done:** 2026-12-14 — repository skeleton, `.gitignore`, pinned `requirements.txt`, `src/config.py`;
   `src/data.py` with tests, `notebooks/01_data.ipynb`, `results/dataset_summary.json`. Dataset column
   names confirmed; pairing and leakage assertions pass; `pytest -q` passed. Committed as `e35afa9`
-  on `master`, not pushed.
+  on `master`.
 - **Data notes:** raw columns are `Sentiment`, `Text` (plus `batch_id` in the paired files), with
   CSV-style quoting. Five originals are not exact entries in the paired files; `train` batch 18146
   holds an unrelated text in place of its original. Some revisions are identical to their original
@@ -229,11 +229,21 @@ Keep this section up to date. Change it in the same commit as the work it descri
   nothing has been dropped.
 - **Also done:** 2026-12-14 — `src/train_linear.py` (E1, E2; C selected on validation macro-F1) and
   `src/evaluate.py` with tests. `results/metrics.csv` currently covers train and dev only; no model
-  has been evaluated on either test set.
-- **Next:** `src/train_transformer.py` (E3); it must save the seed as `model.config.seed` and the
-  tokeniser's `model_max_length`, which `src/evaluate.py` reads
-- **Before E5:** the linear solver does not depend on the seed, so decide how to report E2 across
-  seeds; `src/evaluate.py` also needs a naming scheme for per-seed models
+  has been evaluated on either test set. Committed as `4cccd4f`.
+- **Remote:** private GitHub repository `arnab326/feature-engineering-to-feature-learning`,
+  `master` pushed up to `4cccd4f`. Cloning it from Colab needs a read-only token.
+- **Also done:** 2026-12-14 — `src/train_transformer.py` (E3) with tests, and
+  `notebooks/03_colab_train.ipynb`. Plain PyTorch loop: lr 2e-5, batch 16, up to 3 epochs, best epoch
+  kept on validation macro-F1 with patience 1. `max_length` is the smallest length measured in
+  `results/dataset_summary.json` that truncates under 5% of train/original (gives 384); it is saved as
+  the tokeniser's `model_max_length`, and the seed as `model.config.seed`. Not trained yet: no E3
+  numbers exist.
+- **Next:** run `notebooks/03_colab_train.ipynb` on a Colab GPU, unzip `models/` and `results/` locally,
+  commit the `results/` files; then `python -m src.evaluate --all` on train and dev only
+- **Before E5:** E2 does not depend on the seed (no random step with `lbfgs`). Proposed, not yet
+  confirmed: run all three seeds anyway and report the zero spread with the reason. E5 also needs
+  the seed list in `src/config.py` (ask first) and a per-seed model naming scheme that
+  `src/evaluate.py` can read
 - **Blocked on:** nothing
 - **Open decision:** whether to keep the duplicated and unchanged reviews (kept for now)
 - **Deep model:** DistilBERT fine-tuning (step-down to frozen embeddings + logistic regression if no
