@@ -9,6 +9,7 @@ can be checked against the convergence delta.
 
 import argparse
 import math
+import os
 import time
 from pathlib import Path
 
@@ -16,7 +17,10 @@ import torch
 from captum.attr import LayerIntegratedGradients
 
 from src import config, data
-from src.explain_linear import E6_SOURCE, EXPLANATIONS_DIR, explain_selection, word_spans, write_selection_explanations
+from src.explain_linear import (
+    E6_SOURCE, EXPLANATIONS_DIR, add_scope_arguments, explain_sample, explain_selection, sample_documents,
+    sample_source, scope_tag, word_spans, write_sample_explanations, write_selection_explanations,
+)
 
 MODEL = "distilbert"  # E3 at the main seed
 N_STEPS = 50
@@ -25,9 +29,18 @@ INTERNAL_BATCH_SIZE = 10  # fixed so results do not depend on how steps are batc
 N_CHECK = 5  # validation reviews explained by the command-line sanity check
 
 
-def load_model(model_dir: Path):
-    """Return (model in eval mode on CPU, fast tokeniser) from a save_pretrained directory."""
-    return config.load_model_dir(model_dir)
+def check_device(device: str) -> str:
+    """Return device, after refusing a missing GPU and allowing deterministic CUDA kernels."""
+    if device.startswith("cuda"):
+        os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")  # required by use_deterministic_algorithms
+        if not torch.cuda.is_available():
+            raise ValueError("--device cuda was asked for, but torch sees no GPU")
+    return device
+
+
+def load_model(model_dir: Path, device: str = "cpu"):
+    """Return (model in eval mode on device, fast tokeniser) from a save_pretrained directory."""
+    return config.load_model_dir(model_dir, device)
 
 
 def baseline_ids(input_ids: torch.Tensor, special_mask: torch.Tensor, tokenizer, baseline: str) -> torch.Tensor:
@@ -68,8 +81,8 @@ def explain_document(
         text, truncation=True, max_length=max_length, return_offsets_mapping=True,
         return_special_tokens_mask=True, return_tensors="pt",
     )
-    input_ids, mask = encoded["input_ids"], encoded["attention_mask"]
-    reference = baseline_ids(input_ids, encoded["special_tokens_mask"], tokenizer, baseline)
+    input_ids, mask = encoded["input_ids"].to(model.device), encoded["attention_mask"].to(model.device)
+    reference = baseline_ids(input_ids, encoded["special_tokens_mask"].to(model.device), tokenizer, baseline)
 
     def forward(ids: torch.Tensor, attention: torch.Tensor) -> torch.Tensor:
         return model(input_ids=ids, attention_mask=attention.expand(ids.shape[0], -1)).logits
@@ -127,26 +140,32 @@ def check_summary(results: list[dict]) -> dict:
     }
 
 
-def run_log_name(e6: bool, n_steps: int) -> str:
+def run_log_name(e6: bool, n_steps: int, tag: str = "") -> str:
     """Return the run-log filename; a non-default n_steps gets its own, so E9 keeps the E6 log."""
     steps = "" if n_steps == N_STEPS else f"_steps{n_steps}"
-    return f"explain_transformer{'_e6' if e6 else ''}{steps}_run_log.json"
+    return f"explain_transformer{'_e6' if e6 else tag}{steps}_run_log.json"
 
 
 def main() -> None:
-    """Return nothing; explain N_CHECK validation reviews, or with --e6 the 20 E6 test documents, and write the run log."""
+    """Return nothing; explain N_CHECK validation documents, or with --e6 or --sample test ones, and write the run log."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", default=MODEL)
     parser.add_argument("--baseline", choices=BASELINES, default="pad")
     parser.add_argument("--n-steps", type=int, default=N_STEPS)
     parser.add_argument("--n-check", type=int, default=N_CHECK)
-    parser.add_argument("--e6", action="store_true", help="explain the 20 E6 test documents (touches the test set)")
+    parser.add_argument("--dataset", choices=tuple(config.DATASETS), default="sentiment")
+    add_scope_arguments(parser)
     args = parser.parse_args()
+    if args.e6 and args.dataset != "sentiment":
+        parser.error("--e6 documents are sentiment reviews")
+    check_device(args.device)
     start = time.perf_counter()
     config.set_seeds(config.SEED)
     torch.use_deterministic_algorithms(True)
-    model_dir = config.MODELS_DIR / args.model
-    model, tokenizer = load_model(model_dir)
+    model_dir = config.DATASETS[args.dataset].models_dir / args.model
+    model, tokenizer = load_model(model_dir, args.device)
+    checked = "dev/original" if args.dataset == "sentiment" else f"{args.dataset} dev"
+    documents = E6_SOURCE if args.e6 else sample_source(args.sample, args.dataset) if args.sample else f"first {args.n_check} of {checked}"
     run = {
         "model": args.model,
         "model_path": config.display_path(model_dir),
@@ -155,24 +174,30 @@ def main() -> None:
         "n_steps": args.n_steps,
         "internal_batch_size": INTERNAL_BATCH_SIZE,
         "max_length": _max_length(model, tokenizer),
-        "device": "cpu",
-        "documents": E6_SOURCE if args.e6 else f"first {args.n_check} of dev/original",
+        "device": args.device,
+        "documents": documents,
     }
+    if args.dataset != "sentiment":
+        run["dataset"] = args.dataset
     print("config:", run)
     explain = lambda text: explain_document(model, tokenizer, text, args.baseline, args.n_steps, args.model)
     name = f"ig_{args.model}_{args.baseline}_steps{args.n_steps}"
     if args.e6:
         results = explain_selection(explain, data.load_selection())
         path = write_selection_explanations(results, f"e6_{name}")
+    elif args.sample:
+        results = explain_sample(explain, sample_documents(args.sample, args.dataset))
+        path = write_sample_explanations(results, name, args.sample, args.dataset)
     else:
-        texts, _, _ = data.load_split("dev", "original")  # validation only: no test set is touched
+        texts, _, _ = data.load_dataset_split(args.dataset, "dev")  # validation only: no test set is touched
         results = [explain(t) for t in texts[: args.n_check]]
-        path = data.write_json({"summary": check_summary(results), "documents": results}, f"{EXPLANATIONS_DIR}/{name}_dev_check.json")
+        prefix = "" if args.dataset == "sentiment" else f"{args.dataset}_"
+        path = data.write_json({"summary": check_summary(results), "documents": results}, f"{EXPLANATIONS_DIR}/{prefix}{name}_dev_check.json")
     run["summary"] = check_summary(results)
     run["outputs"] = [path.relative_to(config.ROOT).as_posix()]
     run["runtime_seconds"] = round(time.perf_counter() - start, 1)
     print("summary:", run["summary"], f"in {run['runtime_seconds']}s")
-    data.write_json(run, run_log_name(args.e6, args.n_steps))
+    data.write_json(run, run_log_name(args.e6, args.n_steps, scope_tag(args.dataset, args.sample)))
 
 
 if __name__ == "__main__":

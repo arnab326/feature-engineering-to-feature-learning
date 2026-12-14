@@ -7,6 +7,7 @@ of one occurrence is split equally over its n words; splitting never changes the
 """
 
 import argparse
+import random
 import re
 import time
 from collections import Counter
@@ -152,12 +153,57 @@ def write_selection_explanations(entries: list[dict], name: str) -> Path:
     return data.write_json(content, f"{EXPLANATIONS_DIR}/{name}.json")
 
 
+def sample_documents(n: int, dataset: str = "sentiment") -> list[dict]:
+    """Return n test documents (original text) drawn uniformly with random.Random(SEED), sorted by id."""
+    texts, labels, ids = data.load_dataset_split(dataset, "test")
+    if not 0 < n <= len(ids):
+        raise ValueError(f"--sample must be between 1 and {len(ids)}, not {n}")
+    documents = {i: (text, label) for text, label, i in zip(texts, labels, ids)}
+    chosen = sorted(random.Random(config.SEED).sample(sorted(ids), n))
+    return [{"id": i, "label": documents[i][1], "original": documents[i][0]} for i in chosen]
+
+
+def sample_source(n: int, dataset: str = "sentiment") -> str:
+    """Return the sentence that says how the sampled documents were drawn."""
+    part = "test/original" if dataset == "sentiment" else f"{dataset} test"
+    return f"{n} {part} ids drawn with random.Random(SEED)"
+
+
+def explain_sample(explain: Callable[[str], dict], documents: list[dict]) -> list[dict]:
+    """Return one explanation per sampled document, tagged like the E6 entries."""
+    return [{"id": d["id"], "version": "original", "label": d["label"], **explain(d["original"])} for d in documents]
+
+
+def write_sample_explanations(entries: list[dict], name: str, n: int, dataset: str = "sentiment") -> Path:
+    """Return the path of sampled explanations written as results/explanations/sample<N>_*.json."""
+    content = {"source": sample_source(n, dataset), "ids": [e["id"] for e in entries], "documents": entries}
+    prefix = "" if dataset == "sentiment" else f"{dataset}_"
+    return data.write_json(content, f"{EXPLANATIONS_DIR}/sample{n}_{prefix}{name}.json")
+
+
+def scope_tag(dataset: str = "sentiment", sample: int | None = None) -> str:
+    """Return the filename part naming a non-default dataset and a sample; empty for phase 1 runs."""
+    tag = "" if dataset == "sentiment" else f"_{dataset}"
+    return tag if sample is None else f"{tag}_sample{sample}"
+
+
+def add_scope_arguments(parser: argparse.ArgumentParser) -> None:
+    """Return nothing; add --e6, --sample (one or the other) and --device."""
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument("--e6", action="store_true", help="explain the 20 E6 test documents (touches the test set)")
+    scope.add_argument("--sample", type=int, help="explain N test documents drawn with SEED (touches the test set)")
+    parser.add_argument("--device", default="cpu")
+
+
 def main() -> None:
-    """Return nothing; write the E2 global coefficient table, its figure and the run log."""
+    """Return nothing; write the E2 global coefficient table, its figure and the run log.
+
+    --device is accepted so the three explainers share their flags; scikit-learn runs on the CPU.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", default=MODEL)
     parser.add_argument("--top", type=int, default=TOP_N)
-    parser.add_argument("--e6", action="store_true", help="also explain the 20 E6 test documents (touches the test set)")
+    add_scope_arguments(parser)
     args = parser.parse_args()
     start = time.perf_counter()
     model_path = config.MODELS_DIR / f"{args.model}.joblib"
@@ -168,7 +214,7 @@ def main() -> None:
         "seed": int(pipeline.named_steps["clf"].random_state),
         "top_n": args.top,
         "n_features": len(pipeline.named_steps["tfidf"].vocabulary_),
-        "data_used": E6_SOURCE if args.e6 else "none: coefficients only",
+        "data_used": E6_SOURCE if args.e6 else sample_source(args.sample) if args.sample else "none: coefficients only",
     }
     print("config:", run)
     top = global_top_features(pipeline, args.top)
@@ -179,9 +225,12 @@ def main() -> None:
     if args.e6:
         entries = explain_selection(lambda text: explain_document(pipeline, text, args.model), data.load_selection())
         paths.append(write_selection_explanations(entries, f"e6_{args.model}"))
+    if args.sample:
+        entries = explain_sample(lambda text: explain_document(pipeline, text, args.model), sample_documents(args.sample))
+        paths.append(write_sample_explanations(entries, args.model, args.sample))
     run["outputs"] = [p.relative_to(config.ROOT).as_posix() for p in paths]
     print("wrote:", *run["outputs"], f"in {time.perf_counter() - start:.1f}s")
-    data.write_json(run, f"explain_linear{'_e6' if args.e6 else ''}_run_log.json")
+    data.write_json(run, f"explain_linear{'_e6' if args.e6 else scope_tag(sample=args.sample)}_run_log.json")
 
 
 if __name__ == "__main__":
