@@ -1,0 +1,59 @@
+{
+  "seed": 13,
+  "documents": "sentiment train/original, 1707 reviews; the fine-tuned model was trained on them",
+  "probe_split": {
+    "train": 1194,
+    "test": 513,
+    "stratified_on": "sentiment"
+  },
+  "variants": {
+    "pretrained": "distilbert-base-uncased@12040accade4e8a0f71eabdb258fecc2e7e948be",
+    "finetuned": "models/distilbert (E3, seed 13)"
+  },
+  "hidden_states": "7: embedding output + 6 transformer layers, mean-pooled over non-padding tokens",
+  "max_length": 384,
+  "properties": {
+    "length": "word pieces without special tokens, untruncated; thirds",
+    "depth": "mean dependency-tree depth over sentences, en_core_web_sm; thirds",
+    "sentiment": "the review's label"
+  },
+  "thirds": "cut at the 1/3 and 2/3 quantiles of probe-train only (ours)",
+  "probe": "StandardScaler + LogisticRegression(C=1.0, max_iter=5000); C is ours, not tuned",
+  "baselines": "majority class of probe-train scored on probe-test; control task = same probe on a seeded label permutation",
+  "device": "cpu",
+  "batch_size": 16,
+  "class_counts": {
+    "length": [
+      576,
+      567,
+      564
+    ],
+    "depth": [
+      569,
+      574,
+      564
+    ],
+    "sentiment": [
+      851,
+      856
+    ]
+  },
+  "thirds_cut_points": {
+    "length": [
+      161.0,
+      229.0
+    ],
+    "depth": [
+      5.4,
+      6.384615384615385
+    ]
+  },
+  "rows": 42,
+  "outputs": [
+    "results/probing.csv",
+    "results/figures/probing_length.png",
+    "results/figures/probing_depth.png",
+    "results/figures/probing_sentiment.png"
+  ],
+  "runtime_seconds": 30.6
+}
