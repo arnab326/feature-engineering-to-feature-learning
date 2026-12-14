@@ -259,8 +259,8 @@ Keep this section up to date. Change it in the same commit as the work it descri
   within one seed only, and writes `results/metrics_summary.csv` (mean and sample std, ddof=1, over
   SEEDS; models trained at every seed only). With seed-13 models only, train/dev rows and figures are
   reproduced exactly.
-- **Next:** E5 step 3 — `notebooks/03_colab_train.ipynb` trains E3 at seeds 21 and 42 (push first:
-  Colab clones from GitHub); then step 4 — E2 at seeds 21 and 42 locally, the Colab run, and
+- **E5 step 3 done:** 2026-12-14 — `notebooks/03_colab_train.ipynb` trains E3 at seeds 21 and 42.
+- **Next:** E5 step 4 — E2 at seeds 21 and 42 locally, the Colab run, and
   `python -m src.evaluate --all` (first test-set use for the four new seed models)
 - **Before E5:** E2 does not depend on the seed (no random step with `lbfgs`). Proposed, not yet
   confirmed: run all three seeds anyway and report the zero spread with the reason. E5 also needs
