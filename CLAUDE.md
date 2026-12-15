@@ -553,11 +553,12 @@ Keep this section up to date. Change it in the same commit as the work it descri
   measured". Hardware for E1/E2 is not in their run log. Not pushed, not deployed.
 - Site stage 5b and README (2026-12-15, `b5b0673`, `6ba98e8`, `3eeb94e`): sections 8–14 are built;
   only section 2, the animation, is a stub. `README.md` now covers phase 2, the site and the
-  runtimes. Drafted by Claude, for the author to confirm or replace: the hero's finding sentence
-  and the prose of sections 11 and 12. The Le Bail et al. (2026) reference has no title yet
-  (`[INSERT]`). Not pushed, not deployed.
-- **Next:** the author checks the drafted text, the RQ1–RQ3 wording and the concept names against
-  `results/concepts.json`; push and deploy; then the animation (5c), which needs the storyboard;
+  runtimes. Drafted by Claude: the hero's finding sentence (the author then asked Claude to settle
+  it; checked against `results/`) and the prose of sections 11 and 12, still to be confirmed. The
+  Le Bail et al. (2026) reference was filled in from its ACL Anthology page
+  (`2026.findings-eacl.129`). Not deployed.
+- **Next:** the author checks the drafted prose, the RQ1–RQ3 wording and the concept names against
+  `results/concepts.json`; deploy; then the animation (5c), which needs the storyboard;
   then the rest of the close-out (6). The hand annotation in `results/error_samples.md` is being
   skipped for now, so its cause column stays empty.
 - **Blocked on:** nothing
