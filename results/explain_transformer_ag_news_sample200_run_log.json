@@ -1,0 +1,23 @@
+{
+  "model": "distilbert",
+  "model_path": "models/ag_news/distilbert",
+  "seed": 13,
+  "baseline": "pad",
+  "n_steps": 50,
+  "internal_batch_size": 10,
+  "max_length": 256,
+  "device": "cpu",
+  "documents": "200 ag_news test ids drawn with random.Random(SEED)",
+  "dataset": "ag_news",
+  "summary": {
+    "n_documents": 200,
+    "max_abs_convergence_delta": 1.254319667816162,
+    "max_abs_delta_over_logit_gap": 0.22039418190976554,
+    "n_truncated": 0,
+    "all_finite": true
+  },
+  "outputs": [
+    "results/explanations/sample200_ag_news_ig_distilbert_pad_steps50.json"
+  ],
+  "runtime_seconds": 541.3
+}

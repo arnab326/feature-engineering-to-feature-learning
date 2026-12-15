@@ -1,0 +1,59 @@
+{
+  "model": "topk",
+  "dataset": "ag_news",
+  "adaptation": "simplified adaptation of Le Bail et al. (2026); every setting here is our choice",
+  "data_used": "train only",
+  "d": 768,
+  "scale": 1.6323986162417445,
+  "runs": [
+    {
+      "settings": {
+        "model": "topk",
+        "k": 10,
+        "m": 768,
+        "gamma": 0.1,
+        "recon_weight": 0.01,
+        "lambda_cls": 1.0,
+        "sparse_weight": 0.01,
+        "aux_weight": 0.03125,
+        "aux_k": 384,
+        "dead_after": 10000,
+        "lr": 5e-05,
+        "final_lr_ratio": 0.01,
+        "batch_size": 500,
+        "epochs": 1000,
+        "seed": 13
+      },
+      "cls_weight_used": 0.0,
+      "sparse_weight_used": 0.0,
+      "status": "stopped",
+      "stop_reason": "461 of 768 latents are dead, more than half",
+      "n_documents": 10000,
+      "dead_latents": 461,
+      "dead_fraction": 0.6002604166666666,
+      "dead_in_classification_latents": 14,
+      "mean_active_latents": 10.0,
+      "fraction_variance_unexplained": 0.05941366031765938,
+      "fraction_variance_unexplained_baseline": 1.0,
+      "label_agreement": null,
+      "label_agreement_baseline": null,
+      "first_epoch": {
+        "epoch": 1,
+        "total": 0.009065110376104713,
+        "recon": 0.9065110474824906,
+        "aux": 0.0,
+        "cls": 1.382794976234436,
+        "sparse": 4.461336421966553
+      },
+      "last_epoch": {
+        "epoch": 1000,
+        "total": 0.0007377226662356407,
+        "recon": 0.05952906627207995,
+        "aux": 0.45578241497278216,
+        "cls": 1.3674633622169494,
+        "sparse": 12.418699264526367
+      },
+      "weights": null
+    }
+  ]
+}

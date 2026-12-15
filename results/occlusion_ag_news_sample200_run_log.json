@@ -1,0 +1,14 @@
+{
+  "models": [
+    "distilbert"
+  ],
+  "seed": 13,
+  "batch_size": 32,
+  "device": "cpu",
+  "documents": "200 ag_news test ids drawn with random.Random(SEED)",
+  "dataset": "ag_news",
+  "outputs": [
+    "results/explanations/sample200_ag_news_occlusion_distilbert.json"
+  ],
+  "runtime_seconds": 200.0
+}

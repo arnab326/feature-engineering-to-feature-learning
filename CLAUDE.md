@@ -324,9 +324,8 @@ build and the GPU is silently lost. Install only what is missing.
 
 Keep this section up to date. Change it in the same commit as the work it describes.
 
-- **Milestone:** E1–E9, the approved error analysis, `src/export_demo.py`, F0–F3 and F5
-  are complete and on `master`. F4 is partly done (chi-square only).
-  `src/sae.py` (F6, F7) is written and not yet run. F8 and F9 are not started.
+- **Milestone:** E1–E9, the approved error analysis, `src/export_demo.py` and F0–F5 are complete.
+  F6 ran once and stopped on dead latents. F7–F9 are not run.
 - **Done** (all 2026-12-14 unless noted, all on `master`):
   - Data: repository skeleton, `.gitignore`, pinned `requirements.txt`, `src/config.py`, `src/data.py`
     with pairing and leakage assertions, `notebooks/01_data.ipynb`, `results/dataset_summary.json`
@@ -465,15 +464,18 @@ Keep this section up to date. Change it in the same commit as the work it descri
     label, so the quick-test subset is stratified. The control labels change with the set of
     properties run, so only the three-property run is kept. Hidden states are cached; a rerun takes
     about 30 seconds. spaCy and its `en_core_web_sm` model are in `requirements.txt`.
-  - F4, chi-square half (2026-12-15): `python -m src.select --dataset ag_news` on the 10,000
-    training documents only. Writes `results/chi2_selected_ag_news.json`, four figures and
-    `results/select_run_log_ag_news.json`; two runs gave an identical selection file. The
-    attribution half needs the AG News model and is not run.
-  - F6, F7, code only (2026-12-15): `src/sae.py`, `tests/test_sae.py` (synthetic vectors and the
-    tiny model). Caches `[CLS]` vectors and the classifier's predicted labels, then trains from the
-    cache. `--model topk` is the baseline; `--lambda-cls 0.1 1 10` is the sensitivity run. The
-    auxiliary dead-latent loss of Gao et al. (2024) is in both models (approved 2026-12-15). Every
-    setting is ours. Not run on AG News: the model is not on this machine.
+  - F4 (2026-12-15): chi-square on the 10,000 AG News training documents, then IG and occlusion on
+    200 sampled test documents and `src/rq4_overlap.py`, over 98 shared words. IG: Spearman ρ 0.52;
+    top-k overlap against chance 0.30 vs 0.10 (k = 10), 0.55 vs 0.20 (k = 20), 0.62 vs 0.51
+    (k = 50). Occlusion: ρ 0.06; 0.10 vs 0.10, 0.20 vs 0.20, 0.56 vs 0.51, so at chance at k = 10
+    and 20. No significance test; no E2 sanity check exists for AG News. A likely reason for the
+    occlusion result, not tested: the model's median predicted probability is 0.99 and 67% of
+    word deletions moved it by less than 0.001. The local copy of the model reproduced Colab's dev
+    accuracy (0.914).
+  - F6 (2026-12-15): `src/sae.py` (`4c5d092`). The TopK baseline at K = 10, M = 768 (ours) stopped
+    under the rule: 461 of 768 latents dead on the 10,000 training vectors, with the auxiliary
+    loss on. Fraction of variance unexplained 0.059 (baseline 1.0). No other setting was tried,
+    and F7 was not started. `results/sae_training_topk.json`.
   - Every re-evaluation reproduced the existing rows and figures unchanged. Weights are local only
     (`models/` is git-ignored); E3 was trained on GPU, so a rerun may not be bitwise identical.
   - Environment: `torch` was found uninstalled from `.venv` mid-session (cause unknown) and was
@@ -487,10 +489,9 @@ Keep this section up to date. Change it in the same commit as the work it descri
 - **Remote:** private GitHub repository `arnab326/feature-engineering-to-feature-learning`,
   `master` pushed up to `c46e208` (tag `phase2-lenses-complete`); later commits are local until
   pushed. The remote feature branches are gone. Cloning it from Colab needs a read-only token.
-- **Next:** download `ag_news_distilbert.zip` from the Drive used by Colab, unzip it into
-  `models/` (giving `models/ag_news/distilbert/`) and verify it locally; then the rest of F4, and
-  run F6 and F7 (on CPU: local `torch` has no CUDA). The cause column in `results/error_samples.md` is to be filled in by hand.
-- **Blocked on:** the AG News model is not on this machine (F4 attributions, F6 onwards)
+- **Next:** decide how to deal with the dead latents, then F6 again and F7 (on CPU: local `torch`
+  has no CUDA). The cause column in `results/error_samples.md` is to be filled in by hand.
+- **Blocked on:** the dead-latent decision (F6 onwards)
 - **Open decision:** whether to keep the duplicated and unchanged reviews (kept for now)
 - **Deep model:** DistilBERT fine-tuning; the step-down to frozen embeddings never fired and is no
   longer needed.

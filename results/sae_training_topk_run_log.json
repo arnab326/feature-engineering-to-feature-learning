@@ -1,0 +1,31 @@
+{
+  "dataset": "ag_news",
+  "device": "cpu",
+  "limit": null,
+  "our_choices": [
+    {
+      "model": "topk",
+      "k": 10,
+      "m": 768,
+      "gamma": 0.1,
+      "recon_weight": 0.01,
+      "lambda_cls": 1.0,
+      "sparse_weight": 0.01,
+      "aux_weight": 0.03125,
+      "aux_k": 384,
+      "dead_after": 10000,
+      "lr": 5e-05,
+      "final_lr_ratio": 0.01,
+      "batch_size": 500,
+      "epochs": 1000,
+      "seed": 13
+    }
+  ],
+  "scaling": "mean ||h|| over train = sqrt(d); the same factor on test",
+  "labels": "the fine-tuned classifier's predictions, never gold",
+  "split_sizes": {
+    "train": 10000,
+    "test": 2000
+  },
+  "runtime_seconds": 1501.5
+}
