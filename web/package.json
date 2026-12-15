@@ -1,0 +1,25 @@
+{
+  "name": "featurelens",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "predev": "node scripts/copy-results.mjs",
+    "dev": "next dev",
+    "prebuild": "node scripts/copy-results.mjs",
+    "build": "next build",
+    "test": "node --test \"lib/*.test.ts\""
+  },
+  "dependencies": {
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "tailwindcss": "4.3.5",
+    "typescript": "5.9.3"
+  }
+}

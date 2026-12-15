@@ -1,0 +1,4 @@
+out/
+next-env.d.ts
+public/results/
+*.tsbuildinfo
