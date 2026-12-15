@@ -533,7 +533,7 @@ Keep this section up to date. Change it in the same commit as the work it descri
   and one original is shared between train and dev (ids and counts in `results/dataset_summary.json`);
   nothing has been dropped.
 - **Remote:** private GitHub repository `arnab326/feature-engineering-to-feature-learning`, `master`
-  pushed up to `69093b0`; later commits are local until pushed. The tag `phase2-lenses-complete`
+  pushed up to the stage 4 export and the concept names (2026-12-15). The tag `phase2-lenses-complete`
   sits at `c46e208`, before F4 and F6–F9. The status commit `a4a4d5a` is titled "after track A" but
   holds all three tracks. The remote feature branches are gone. Cloning it from Colab needs a
   read-only token.
