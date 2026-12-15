@@ -1,0 +1,22 @@
+{
+  "dataset": "ag_news",
+  "split": "test",
+  "seed": 13,
+  "limit": null,
+  "runs": [
+    "classifsae_lambda1",
+    "classifsae_lambda0.1",
+    "classifsae_lambda10",
+    "topk"
+  ],
+  "encoder": "sentence-transformers/all-MiniLM-L6-v2@1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "top_words": 10,
+  "min_word_documents": 3,
+  "smoothing": 0.5,
+  "random_sets": 20,
+  "examples": 5,
+  "outputs": [
+    "results/concepts.json"
+  ],
+  "runtime_seconds": 44.9
+}

@@ -325,7 +325,7 @@ build and the GPU is silently lost. Install only what is missing.
 Keep this section up to date. Change it in the same commit as the work it describes.
 
 - **Milestone:** E1–E9, the approved error analysis, `src/export_demo.py` and F0–F5 are complete.
-  F6 and F7 are run at M = 384. F8 and F9 are not started.
+  F6–F9 are run (SAE at M = 384). F10 (optional) is not.
 - **Done** (all 2026-12-14 unless noted, all on `master`):
   - Data: repository skeleton, `.gitignore`, pinned `requirements.txt`, `src/config.py`, `src/data.py`
     with pairing and leakage assertions, `notebooks/01_data.ipynb`, `results/dataset_summary.json`
@@ -486,6 +486,17 @@ Keep this section up to date. Change it in the same commit as the work it descri
     and 1.000 (majority baseline 0.257). All on the training vectors it was fitted to, so the
     agreement is not a held-out figure. λ = 1, the default set before the runs, is the main one
     for F8; 0.1 and 10 are the sensitivity runs. `results/sae_training_classifsae.json`.
+  - F8, F9 (2026-12-15): `src/concepts.py`, run once on the 2,000 AG News test documents for all
+    four SAEs; `results/concepts.json`. Main run (λ = 1), 15 of 20 concepts ever active: RAcc
+    agreement with the model 0.981 (majority 0.267), accuracy 0.909 (full model 0.914); mean
+    conditional flip rate 0.035 (random active latent 0.014); ConceptSim 0.120 (random documents
+    0.050); F9 overlap 0.22 (chance 0.002, other classes 0.007). TopK: 20 of 20 active, agreement
+    0.981, flip 0.017 (0.008), ConceptSim 0.120 (0.050), F9 0.455 (chance 0.002, other classes
+    0.010). At λ = 0.1 agreement falls to 0.797 and accuracy to 0.739. To say in the report: the
+    concepts are mostly of one class, so the ConceptSim baseline (random documents of any class)
+    is weak; several TopK concepts have nearly the same words; and TopK's 20 are chosen by
+    activation, not designated, so the two are not like for like. Ours: a word needs 3
+    activating documents. Concept names are not yet written.
   - Every re-evaluation reproduced the existing rows and figures unchanged. Weights are local only
     (`models/` is git-ignored); E3 was trained on GPU, so a rerun may not be bitwise identical.
   - Environment: `torch` was found uninstalled from `.venv` mid-session (cause unknown) and was
@@ -499,9 +510,10 @@ Keep this section up to date. Change it in the same commit as the work it descri
 - **Remote:** private GitHub repository `arnab326/feature-engineering-to-feature-learning`,
   `master` pushed up to `c46e208` (tag `phase2-lenses-complete`); later commits are local until
   pushed. The remote feature branches are gone. Cloning it from Colab needs a read-only token.
-- **Next:** F8 and F9 in `src/concepts.py` (plan first). The cause column in
-  `results/error_samples.md` is to be filled in by hand. The animation (stage 5c) is deferred by
-  the user until everything else is done.
+- **Next:** read the concepts and write one sentence on each name (by hand); then stage 4
+  (export to the site) and the site. The cause column in `results/error_samples.md` is to be
+  filled in by hand. The animation (stage 5c) is deferred by the user until everything else is
+  done.
 - **Blocked on:** nothing
 - **Open decision:** whether to keep the duplicated and unchanged reviews (kept for now)
 - **Deep model:** DistilBERT fine-tuning; the step-down to frozen embeddings never fired and is no
