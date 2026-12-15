@@ -551,11 +551,15 @@ Keep this section up to date. Change it in the same commit as the work it descri
   points behind "weakly/moderately/strongly", and hero layout A. The hero's finding sentence is
   still `[INSERT]`, for the author. Spearman ρ has no chance baseline in the data and shows "not
   measured". Hardware for E1/E2 is not in their run log. Not pushed, not deployed.
-- **Next:** the author writes the finding sentence and checks the concept names against
-  `results/concepts.json`; then sections 8–14 (stage 5b; Edit-Overlap and faithfulness go in
-  section 11) and the close-out (6). The animation (5c) is deferred until everything else is done.
-  The hand annotation in `results/error_samples.md` is being skipped for now, so its cause column
-  stays empty.
+- Site stage 5b and README (2026-12-15, `b5b0673`, `6ba98e8`, `3eeb94e`): sections 8–14 are built;
+  only section 2, the animation, is a stub. `README.md` now covers phase 2, the site and the
+  runtimes. Drafted by Claude, for the author to confirm or replace: the hero's finding sentence
+  and the prose of sections 11 and 12. The Le Bail et al. (2026) reference has no title yet
+  (`[INSERT]`). Not pushed, not deployed.
+- **Next:** the author checks the drafted text, the RQ1–RQ3 wording and the concept names against
+  `results/concepts.json`; push and deploy; then the animation (5c), which needs the storyboard;
+  then the rest of the close-out (6). The hand annotation in `results/error_samples.md` is being
+  skipped for now, so its cause column stays empty.
 - **Blocked on:** nothing
 - **Open decision:** whether to keep the duplicated and unchanged reviews (kept for now)
 - **Deep model:** DistilBERT fine-tuning; the step-down to frozen embeddings never fired and is no
