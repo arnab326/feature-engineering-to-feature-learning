@@ -1,7 +1,8 @@
 const TITLE =
   "From Feature Engineering to Feature Learning: An Interpretability Study of Deep NLP Models";
-// The finding sentence is the author's to write.
-const FINDING = "[INSERT]";
+// Drafted by Claude from the results; the author is to confirm or replace it.
+const FINDING =
+  "On film reviews edited by people to flip the label, the engineered pipeline fell to the majority-class baseline and the fine-tuned model did not; and the words chi-square selected only partly matched the words the fine-tuned model’s output was most sensitive to.";
 
 const AUTHOR = "Arnab Mitra";
 const SUPERVISOR = "Dr. Nikita Dalal";
