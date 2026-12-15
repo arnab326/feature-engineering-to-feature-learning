@@ -21,7 +21,7 @@ export function Section({ id, summary, measured, children }: Props) {
         <details className="mt-6 text-small">
           <summary className="cursor-pointer py-2">How this was measured</summary>
           <p>{measured.formula}</p>
-          <a className="break-all text-quiet" href={`/results/${sources[measured.source]}`}>
+          <a className="wrap-anywhere text-quiet" href={`/results/${sources[measured.source]}`}>
             Source: results/{sources[measured.source]}
           </a>
         </details>

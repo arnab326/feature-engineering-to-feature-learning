@@ -1,5 +1,11 @@
 {
+  "metricsSummary": "metrics_summary.csv",
+  "metrics": "metrics.csv",
   "agNewsMetrics": "metrics_ag_news.csv",
   "rq4Sentiment": "rq4_overlap_sentiment.json",
-  "datasetSummary": "dataset_summary.json"
+  "rq4AgNews": "rq4_overlap_ag_news.json",
+  "datasetSummary": "dataset_summary.json",
+  "trainLinearLog": "train_linear_run_log.json",
+  "trainLog": "train_transformer_run_log.json",
+  "trainLogAgNews": "train_transformer_run_log_ag_news.json"
 }

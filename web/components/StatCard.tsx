@@ -14,7 +14,7 @@ type Props = {
   label: string;
   value: Maybe;
   format: Format;
-  beneath: Beneath;
+  beneath: Beneath | Beneath[];
   source: keyof typeof sources;
   lens?: Lens;
 };
@@ -39,8 +39,10 @@ export function StatCard({ label, value, format, beneath, source, lens }: Props)
       {lens && <LensMark lens={lens} />}
       <figcaption className="text-small text-quiet">{label}</figcaption>
       <p className="text-heading font-semibold tabular-nums">{formatValue(value, format)}</p>
-      <p className="text-small tabular-nums">{beneathText(beneath, format)}</p>
-      <a className="mt-2 text-small break-all text-quiet" href={`/results/${file}`}>
+      {[beneath].flat().map((line) => (
+        <p key={beneathText(line, format)} className="text-small tabular-nums">{beneathText(line, format)}</p>
+      ))}
+      <a className="mt-2 text-small wrap-anywhere text-quiet" href={`/results/${file}`}>
         Source: results/{file}
       </a>
     </figure>
