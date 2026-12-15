@@ -1,11 +1,15 @@
 {
   "seed": 13,
-  "git_commit": "a66da6a5f84f5c0933545dcba93eff64c31ee395",
-  "generated_at": "2026-12-15T07:21:04+05:30",
+  "git_commit": "91c837a87b1a3fef354d75e4f647bd1a805730f4",
+  "generated_at": "2026-12-15T07:35:36+05:30",
   "sources": [
     "results/dataset_summary.json",
     "results/metrics_summary.csv",
+    "results/metrics.csv",
     "results/metrics_ag_news.csv",
+    "results/train_linear_run_log.json",
+    "results/train_transformer_run_log.json",
+    "results/train_transformer_run_log_ag_news.json",
     "results/rq4_overlap_sentiment.json",
     "results/rq4_overlap_ag_news.json",
     "results/chi2_selected_sentiment.json",
@@ -53,14 +57,14 @@
     "web/public/data/meta.json"
   ],
   "bytes": {
-    "accuracy.json": 2954,
+    "accuracy.json": 4728,
     "rq4.json": 179457,
     "probing.json": 10628,
     "concepts.json": 169942,
     "audit.json": 31,
     "examples.json": 220217,
     "explanations.json": 6172,
-    "meta.json": 10251
+    "meta.json": 11430
   },
-  "runtime_seconds": 0.2
+  "runtime_seconds": 0.4
 }
