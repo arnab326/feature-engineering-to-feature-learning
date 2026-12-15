@@ -69,6 +69,14 @@ def results(tmp_path: Path) -> Path:
                 "explanations": {m: {**_entry(0, "original", "a snorfled film", m), "predicted": 0} for m in export_demo.METHODS}}
     (root / "explanations" / "invented_word.json").write_text(json.dumps(invented))
     (root / "dataset_summary.json").write_text(json.dumps(SUMMARY))
+    by_seed = [[m, "test", v, seed, metric, value] for m in ("linear_bigram", "linear_unigram") for v in ("original", "revised")
+               for seed in (21, 13) for metric, value in (("accuracy_ci95_low", 0.7), ("accuracy_ci95_high", 0.9))]
+    pd.DataFrame(by_seed, columns=["model", "split", "version", "seed", "metric", "value"]).to_csv(root / "metrics.csv", index=False)
+    run = {"experiment": "E3", "model": "distilbert", "seed": 13}
+    (root / "train_linear_run_log.json").write_text(json.dumps(
+        {"unigram": {**run, "experiment": "E1"}, "bigram": {**run, "experiment": "E2"}}))
+    (root / "train_transformer_run_log.json").write_text(json.dumps({**run, "device": "cuda", "base_model": "b"}))
+    (root / "train_transformer_run_log_ag_news.json").write_text(json.dumps({**run, "experiment": "F3"}))
     ag = [["F3", "distilbert", "test", "original", 13, m, v, b] for m, v, b in
           (("n", 8, None), ("accuracy", 0.9, 0.25), ("macro_f1", 0.8, 0.1),
            ("accuracy_ci95_low", 0.85, None), ("accuracy_ci95_high", 0.95, None))]
@@ -121,6 +129,19 @@ def test_every_accuracy_row_carries_its_baseline(results: Path) -> None:
     first, second = accuracy["ag_news"]
     assert (first["baseline_majority_class"], first["ci95_low"], first["n_documents"]) == (0.25, 0.85, 8)
     assert (second["baseline_majority_class"], second["ci95_low"]) == (0.1, None)
+
+
+def test_intervals_per_seed_and_training_runs(results: Path) -> None:
+    """Return nothing; accuracy rows carry each seed's interval in order, and a device a log lacks is null."""
+    files = _build(results, log_dates={"train_log": "2026-12-14T00:00:00+05:30"})
+    by_metric = {r["metric"]: r for r in files["accuracy"]["sentiment"] if r["model"] == "linear_bigram"}
+    assert [i["seed"] for i in by_metric["accuracy"]["seed_intervals"]] == [13, 21]
+    assert by_metric["accuracy"]["seed_intervals"][0]["ci95_high"] == 0.9
+    assert by_metric["macro_f1"]["seed_intervals"] == []
+    runs = {r["experiment"]: r for r in files["meta"]["runs"]}
+    assert list(runs) == ["E1", "E2", "E3", "F3"] and runs["E2"]["device"] is None
+    assert (runs["E3"]["device"], runs["E3"]["log_committed_at"]) == ("cuda", "2026-12-14T00:00:00+05:30")
+    assert runs["F3"]["log"] == "results/train_transformer_run_log_ag_news.json" and runs["F3"]["log_committed_at"] is None
 
 
 def test_concept_cards_only_for_card_runs_and_names_by_hand(results: Path, tmp_path: Path) -> None:

@@ -31,7 +31,11 @@ from src.overlap import edit_spans, words
 SOURCES = {
     "dataset": "dataset_summary.json",
     "metrics": "metrics_summary.csv",
+    "metrics_seeds": "metrics.csv",
     "metrics_ag_news": "metrics_ag_news.csv",
+    "train_linear_log": "train_linear_run_log.json",
+    "train_log": "train_transformer_run_log.json",
+    "train_log_ag_news": "train_transformer_run_log_ag_news.json",
     "rq4_sentiment": "rq4_overlap_sentiment.json",
     "rq4_ag_news": "rq4_overlap_ag_news.json",
     "chi2_sentiment": "chi2_selected_sentiment.json",
@@ -87,16 +91,28 @@ def sentiment_baselines(counts: dict) -> dict[str, dict]:
     return {version: majority_baseline(train, labels(part), config.LABELS) for version, part in counts["test"].items()}
 
 
-def sentiment_accuracy(path: Path, dataset_path: Path) -> list[dict]:
-    """Return the across-seed mean and sample std of accuracy and macro-F1 on both test sets, with baselines."""
+def seed_intervals(table: pd.DataFrame, model: str, version: str) -> list[dict]:
+    """Return each seed's 95% interval for one model's test accuracy, in seed order."""
+    rows = table[(table["split"] == "test") & (table["model"] == model) & (table["version"] == version)]
+    bounds = rows.pivot(index="seed", columns="metric", values="value").sort_index()
+    return [{"seed": int(seed), "ci95_low": float(row["accuracy_ci95_low"]), "ci95_high": float(row["accuracy_ci95_high"])}
+            for seed, row in bounds.iterrows()]
+
+
+def sentiment_accuracy(path: Path, dataset_path: Path, seeds_path: Path) -> list[dict]:
+    """Return the across-seed mean and sample std of accuracy and macro-F1 on both test sets, with baselines
+    and, for accuracy, each seed's interval."""
     table = pd.read_csv(path)
     rows = table[(table["split"] == "test") & table["metric"].isin(METRICS)]
     if rows.empty:
         raise ValueError(f"{path}: no test rows for {METRICS}")
     records = _records(rows[["experiment", "model", "version", "metric", "n_seeds", "seeds", "mean", "std_sample"]])
     baselines = sentiment_baselines(_read_json(dataset_path)["counts"])
+    by_seed = pd.read_csv(seeds_path)
     for record in records:
         record["baseline_majority_class"] = baselines[record["version"]][record["metric"]]
+        record["seed_intervals"] = (seed_intervals(by_seed, record["model"], record["version"])
+                                    if record["metric"] == "accuracy" else [])
     return records
 
 
@@ -118,6 +134,18 @@ def ag_news_accuracy(path: Path) -> list[dict]:
             record["ci95_high"] = float(rows.loc["accuracy_ci95_high", "value"])
         records.append(record)
     return records
+
+
+def training_runs(paths: dict[str, Path], log_dates: dict[str, str]) -> list[dict]:
+    """Return where and when each model was trained, from its run log; null where the log does not say."""
+    linear = _read_json(paths["train_linear_log"])
+    logs = [("train_linear_log", "sentiment", linear["unigram"]), ("train_linear_log", "sentiment", linear["bigram"]),
+            ("train_log", "sentiment", _read_json(paths["train_log"])),
+            ("train_log_ag_news", "ag_news", _read_json(paths["train_log_ag_news"]))]
+    return [{"experiment": log["experiment"], "dataset": dataset, "model": log["model"], "seed": log["seed"],
+             "base_model": log.get("base_model"), "device": log.get("device"),
+             "log": f"results/{paths[key].name}", "log_committed_at": log_dates.get(key)}
+            for key, dataset, log in logs]
 
 
 def rq4_section(paths: dict[str, Path]) -> dict:
@@ -249,13 +277,14 @@ def invented_word_section(path: Path) -> dict:
 
 
 def build_files(results_dir: Path, commit: str, committed_at: str,
-                concept_names: Path = CONCEPT_NAMES) -> dict[str, dict]:
+                concept_names: Path = CONCEPT_NAMES,
+                log_dates: dict[str, str] | None = None) -> dict[str, dict]:
     """Return {file name without .json: content} built from results_dir, meta stamped with the given commit."""
     paths = check_sources(results_dir)
     summary = _read_json(paths["dataset"])
     ag_news = summary.pop("ag_news")
     sections = {
-        "accuracy": {"sentiment": sentiment_accuracy(paths["metrics"], paths["dataset"]),
+        "accuracy": {"sentiment": sentiment_accuracy(paths["metrics"], paths["dataset"], paths["metrics_seeds"]),
                      "ag_news": ag_news_accuracy(paths["metrics_ag_news"])},
         "rq4": rq4_section(paths),
         "probing": probing_section(paths["probing"], paths["probing_log"]),
@@ -276,6 +305,7 @@ def build_files(results_dir: Path, commit: str, committed_at: str,
         "seed": config.SEED,
         "labels": {name: {str(k): v for k, v in entry.labels.items()} for name, entry in config.DATASETS.items()},
         "datasets": {"sentiment": summary, "ag_news": ag_news},
+        "runs": training_runs(paths, log_dates or {}),
         "files": {name: files[name]["status"] for name in FILES},
     }
     return files
@@ -324,7 +354,9 @@ def main() -> None:
            "sources": [f"results/{name}" for name in SOURCES.values()], "examples_per_label": N_PER_LABEL,
            "card_runs": list(CARD_RUNS)}
     print("config:", run)
-    files = build_files(config.RESULTS_DIR, commit, committed_at)
+    log_dates = {key: _git("log", "-1", "--format=%cI", "--", f"results/{SOURCES[key]}")
+                 for key in SOURCES if key.startswith("train")}
+    files = build_files(config.RESULTS_DIR, commit, committed_at, log_dates=log_dates)
     paths = write_files(files, config.WEB_DATA_DIR)
     run["example_ids"] = [e["id"] for e in files["examples"]["examples"]]
     run["file_status"] = files["meta"]["files"]

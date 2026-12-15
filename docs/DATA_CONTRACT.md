@@ -24,6 +24,7 @@ The website reads these files and types no number of its own. They are written o
 | `seed` | the project seed |
 | `labels.sentiment`, `labels.ag_news` | label number (as a string) → class name |
 | `files.<name>` | the `status` of each other file |
+| `runs[]` | one per trained model: `experiment`, `dataset`, `model`, `seed` (13 only), `base_model`, `device`, `log` (the run log read), `log_committed_at` (date that log was last committed, not the time of the run); `null` where the log does not say |
 | `datasets.sentiment` | `results/dataset_summary.json` without its AG News part, fields below |
 | `datasets.ag_news` | the AG News part of that file, fields below |
 
@@ -47,6 +48,7 @@ per class, `total`, `majority_share`), `balance_note`, `lengths` (split → vers
 | `n_seeds`, `seeds` | how many seeds, and which (a space-separated string) |
 | `mean`, `std_sample` | across seeds; `std_sample` is `null` with one seed |
 | `baseline_majority_class` | the score of always predicting the commonest training class |
+| `seed_intervals[]` | accuracy only, empty for macro-F1: `seed`, `ci95_low`, `ci95_high`, the 95% interval of that seed's test accuracy |
 
 `ag_news` is a list, one row per metric, on the AG News test subset, one seed.
 
