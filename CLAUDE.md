@@ -327,7 +327,9 @@ Keep this section up to date. Change it in the same commit as the work it descri
 
 - **Milestone:** E1–E9, the approved error analysis and F0–F9 are complete (SAE at M = 384); F10
   (optional) is skipped. Stage 4's export and the website (stages 5a, 5b) are done and deployed. The
-  animation (5c) is not being built for now. The close-out (6) is partly done.
+  animation (5c) is not being built for now. The close-out (6) is partly done: the README and the
+  report materials are drafted (uncommitted) and the full audit has run; none of its findings is
+  fixed yet.
 - **Done** (all 2026-12-14 unless noted, all on `master`):
   - Data: repository skeleton, `.gitignore`, pinned `requirements.txt`, `src/config.py`, `src/data.py`
     with pairing and leakage assertions, `notebooks/01_data.ipynb`, `results/dataset_summary.json`
@@ -407,7 +409,7 @@ Keep this section up to date. Change it in the same commit as the work it descri
     delta_200, delta_ratio_50, delta_ratio_200`). Spearman is the Pearson correlation of average
     ranks with numpy (pandas 3's own Spearman calls scipy, which is not pinned); it matched scipy to
     1e-16. Jaccard@10 uses `overlap.top_k`. Two runs were byte-identical. 200 steps took 1791 s on
-    CPU, the 50-step rerun 536 s.
+    CPU, the 50-step rerun 536 s (not in any run log: that log was restored to the E6 record).
   - Error analysis (2026-12-15, approved outside E1–E9 and as the rule 5 exception):
     `src/error_analysis.py`. `--predict` ran once on test/original (E2 and E3, seed 13, CPU, 77 s)
     and wrote `results/test_predictions.csv` (`id, label, model, predicted, confidence`); it is
@@ -569,6 +571,48 @@ Keep this section up to date. Change it in the same commit as the work it descri
     (`models/` is git-ignored); E3 was trained on GPU, so a rerun may not be bitwise identical.
   - Environment: `torch` was found uninstalled from `.venv` mid-session (cause unknown) and was
     reinstalled at the pinned 2.15.0; `pytest -q` passed afterwards.
+  - README rewrite (2026-12-15, uncommitted): exactly the seven headings the author set; no result
+    value, a link to `results/` instead. Versions come from `requirements.txt` and runtimes from the
+    run logs; `[INSERT]` stands for the AG News licence (empty in the cached dataset info), the
+    Colab OS, the Node.js version and the nine runs whose log has no runtime. Added beyond the
+    section 6 commands because the outputs need them: `--sample 200` (sampled attributions,
+    `src.rq4_overlap`), `--m 384` (`src.sae`), `src.evaluate --all --dataset ag_news`,
+    `src.data --check --dataset ag_news`. Removed with the old headings: method notes, limitations,
+    references, layout and the licence note. Anomaly: it fails
+    `tests/test_readme.py::test_no_decimal_values_in_prose` (version pins, runtimes, "Apache-2.0" and
+    "λ 0.1" sit in prose), so `pytest -q` stands at 221 passed, 1 failed.
+  - Report materials (2026-12-15, uncommitted): `report/materials/build.py` writes
+    `claims_to_files.md` (711 rows), `figures_index.md` (59), `hypotheses_outcomes.csv` (H1–H4),
+    seven `results_tables/*.md` and `reproducibility_appendix.md`; no prose. Decisions: besides
+    `results/` it reads `requirements.txt` and `git rev-parse HEAD`, and takes Python and OS from the
+    machine that ran it; `metrics_ag_news.csv` is included though not on the author's list; the
+    hypotheses are all `[INSERT]` (not in this file or `PROMPTS.md`, and Plan v2 is not in the
+    repository); figure descriptions come from the plotting code, not from looking at the images.
+    Anomalies: its majority baseline is each split's own majority share, not the train-majority
+    class that `src/evaluate.py` and the export score, so E2 on test/revised shows a baseline of
+    0.5020 where it should be 0.4980, and AG News dev 0.2550 where it should be 0.2495; it defines
+    its own paths and label tuples, prints no configuration, writes no run log, and its derived
+    numbers (means over documents, macro-F1 baselines) are in no `results/` file.
+  - Close-out audit (2026-12-15, report only, nothing changed). Clean: TF-IDF, chi-square, the probe
+    scaler and thirds and the SAE scale are fitted on train only, and TopK's 20 concepts are chosen
+    on train; no test or revised-test result chose anything beyond the rule 5 exception; seeds, label
+    maps and paths are defined only in `src/config.py` within `src/`; no twelve- or thirteen-layer
+    text, no novelty claim or banned wording; no data, weights or token ever tracked; every test
+    asserts and none on a real result; every `src` script prints its configuration and writes a run
+    log; every results file has a script that writes it. Findings, most severe first:
+    `results/metrics.csv` and `metrics_summary.csv` carry no baseline for sentiment
+    (`evaluate.py:327-331` adds it only for other datasets; the site computes it in the export);
+    the RQ4 Spearman ρ has no chance baseline and no top-k overlap has a significance test; the
+    report-materials baseline above; the README test. Then: the fine-tuned probe is scored on
+    reviews it was fine-tuned on (said in the run log, not in `probing.csv`); `stability.csv` and
+    `full_reconstruction_agreement` have no baseline; values of ours not labelled as such in
+    `rq4_overlap.py:31-33`, `probe.py:51`, `concepts.py:46`, `faithfulness.py:30`, `data.py:36` and
+    `evaluate.py:25`; `select.py:162` hands the training split to its own leakage check, so the
+    check cannot fail; the site's "falls to the majority-class baseline" (`Robustness.tsx:9`) for E2
+    on test/revised, which predicts both classes about equally (242 negative, 246 positive), so it
+    is at chance rather than predicting one class. Low: literal `results/` paths in notebooks 04 and
+    05, the 0.1 cut in `web/lib/findings.ts` not marked as ours, and `CLG_REPORTS/` and `report/`
+    untracked but not ignored.
   - From here on, nothing may be chosen, tuned or selected using test or revised-test results.
 - **Data notes:** raw columns are `Sentiment`, `Text` (plus `batch_id` in the paired files), with
   CSV-style quoting. Five originals are not exact entries in the paired files; `train` batch 18146
@@ -580,10 +624,14 @@ Keep this section up to date. Change it in the same commit as the work it descri
   `phase2-lenses-complete` sits at `c46e208`, before F4 and F6–F9. The status commit `a4a4d5a` is
   titled "after track A" but holds all three tracks. The remote feature branches are gone. Cloning
   it from Colab needs a read-only token.
-- **Next:** the author checks the drafted prose, the finding sentence, the RQ1–RQ3 wording and the
-  concept names against `results/concepts.json`, and redeploys after any change; then the rest of
-  the close-out (6), whose audit so far covered tracked data and model files, secrets, banned
-  wording and the layer count, not leakage or hard-coded values. The animation (5c) only if there is
+- **Next:** fix the audit findings in order, one module per task, asking first where a rule says
+  to: the sentiment baseline in `src/evaluate.py` (rerunning `evaluate --all` reads the test sets;
+  writing it from the class counts does not), a permutation baseline for the RQ4 ρ, the
+  report-materials baseline and conventions, the README test so `pytest -q` passes; then commit
+  the README and `report/`, and decide whether `CLG_REPORTS/` is ignored. The author supplies
+  H1–H4 from Plan v2. Then the author checks the drafted prose, the finding sentence, the RQ1–RQ3
+  wording and the concept names against `results/concepts.json`, and redeploys after any change.
+  The animation (5c) only if there is
   budget left; its storyboard is in the author's Plan v2 document, not in this repository. The hand
   annotation in `results/error_samples.md` is being skipped for now, so its cause column stays
   empty.
