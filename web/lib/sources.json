@@ -7,5 +7,7 @@
   "datasetSummary": "dataset_summary.json",
   "trainLinearLog": "train_linear_run_log.json",
   "trainLog": "train_transformer_run_log.json",
-  "trainLogAgNews": "train_transformer_run_log_ag_news.json"
+  "trainLogAgNews": "train_transformer_run_log_ag_news.json",
+  "probing": "probing.csv",
+  "concepts": "concepts.json"
 }
