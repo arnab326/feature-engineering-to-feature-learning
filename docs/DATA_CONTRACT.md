@@ -120,7 +120,7 @@ One concept record:
 
 | Field | Meaning |
 |---|---|
-| `name` | hand-written name from `docs/concept_names.json`; `null` until written |
+| `name` | from `docs/concept_names.json`, written by Claude from the enriched words and five activating examples, not by the author; `null` when never active. A label, not a measurement |
 | `id` | latent number |
 | `n_active` | documents where it is active; 0 means its metrics are `null` |
 | `dominant_class`, `dominant_class_share` | class predicted most often among those documents, and its share; `dominant_class_share` is absent when never active |

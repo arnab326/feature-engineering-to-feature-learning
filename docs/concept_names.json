@@ -1,0 +1,41 @@
+{
+  "classifsae_lambda1": {
+    "0": "Diplomacy, nuclear programmes and world leaders",
+    "1": "Software firms, spam and internet services",
+    "3": "Computers and devices, with some space words",
+    "4": "The economy, oil prices and currencies",
+    "5": "Company news: accounts, retailers and regulators",
+    "6": "Mixed: environment, health and science",
+    "7": "International tennis, football, cricket and Olympics",
+    "8": "Mixed: airlines and drug companies",
+    "10": "No clear theme (mostly common words)",
+    "12": "Company results, forecasts and retailers",
+    "13": "Elections, parties and summits",
+    "14": "Online security, piracy and internet law",
+    "15": "Armed conflict and violent deaths",
+    "16": "American team sports",
+    "18": "Space and climate science"
+  },
+  "topk": {
+    "314": "General sport (one of several near-duplicates)",
+    "165": "General sport (one of several near-duplicates)",
+    "240": "General sport (one of several near-duplicates)",
+    "312": "General sport (one of several near-duplicates)",
+    "78": "Computers, operating systems and devices",
+    "197": "War and conflict (one of several near-duplicates)",
+    "106": "Technology companies, products and earnings",
+    "340": "Company deals and market news",
+    "1": "Computers, software and technology firms",
+    "162": "War and conflict (one of several near-duplicates)",
+    "310": "Mixed: retail chains, oil and stock futures",
+    "87": "War and conflict (one of several near-duplicates)",
+    "206": "The economy, oil prices and inflation",
+    "213": "Browsers, spam and the internet",
+    "355": "Peace talks and elections",
+    "233": "North American professional sport",
+    "159": "Science: climate, space and fossils",
+    "68": "No clear theme (crackdowns, scams and court cases)",
+    "290": "US college sport",
+    "163": "Currencies, central banks and economic data"
+  }
+}

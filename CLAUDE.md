@@ -509,12 +509,16 @@ Keep this section up to date. Change it in the same commit as the work it descri
     revision and any activation above zero as active (they cluster). F9's own-class share beat the
     other-classes share in 10 of 15 main-run concepts, tied in 5, lost in none (TopK 16, 3, 1); no
     significance test. Main-run concept 10 is active in 6 documents and its words include "a", "as"
-    and "on"; it stays in. Concept names are not yet written.
+    and "on"; it stays in. Concept names were not assigned by this run.
+  - Concept names (2026-12-15): `docs/concept_names.json`, 15 main-run and 20 TopK names. Written by
+    Claude at the author's request from each concept's enriched words and five activating examples,
+    not by the author and not measured; say so wherever they appear. Unclear and near-duplicate
+    concepts are named as such, and never-active ones stay `null`.
   - Stage 4 export (2026-12-15): `src/export_demo.py` now writes eight files to `web/public/data/`
     (meta, accuracy, rq4, probing, concepts, audit, examples, explanations) instead of `demo.json`;
     every field is in `docs/DATA_CONTRACT.md`. `explanations.json` (E7, E8) is an addition to the
-    seven names in `PROMPTS.md`. Concept cards are exported for λ = 1 and TopK; names are `null`
-    until written in `docs/concept_names.json` (`{"<run>": {"<concept id>": "<name>"}}`). Sentiment
+    seven names in `PROMPTS.md`. Concept cards are exported for λ = 1 and TopK; names come
+    from `docs/concept_names.json` (`{"<run>": {"<concept id>": "<name>"}}`). Sentiment
     majority baselines are computed from the class counts. F10 was skipped (no tweet model exists,
     so it needed a new fine-tune, SAE and dependency), and `audit.json` says `not_measured`. A bug
     that cut the first path `git status` listed was fixed.
@@ -533,8 +537,7 @@ Keep this section up to date. Change it in the same commit as the work it descri
   sits at `c46e208`, before F4 and F6–F9. The status commit `a4a4d5a` is titled "after track A" but
   holds all three tracks. The remote feature branches are gone. Cloning it from Colab needs a
   read-only token.
-- **Next:** read the concepts and write one sentence on each name (by hand); then rerun the export,
-  the site (5a, 5b) and the close-out (6). The animation (5c) is
+- **Next:** the author checks the concept names against `concepts.json`; then the site (5a, 5b) and the close-out (6). The animation (5c) is
   deferred until everything else is done. The hand annotation in `results/error_samples.md` is being
   skipped for now, so its cause column stays empty.
 - **Blocked on:** nothing

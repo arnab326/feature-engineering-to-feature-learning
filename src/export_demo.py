@@ -6,8 +6,8 @@ results/ that a script in this repository wrote, or is computed here from such f
 documents, and the majority-class baseline from the class counts); the website types no number by
 hand (rule 9). Before reading anything, every required source is checked to exist, and all missing
 ones are named in one error. No default is ever substituted. The one exception is the optional
-audit (F10): without results/audit.json, audit.json says "not_measured". Concept names are written
-by hand in docs/concept_names.json; a concept without one has name null.
+audit (F10): without results/audit.json, audit.json says "not_measured". Concept names are read
+from docs/concept_names.json; a concept without one has name null.
 
 git_commit and generated_at are HEAD's hash and commit time, and the export refuses to run while
 the working tree has other uncommitted changes, so the hash names the results that were read.
@@ -47,7 +47,7 @@ SOURCES = {
     "invented_word": "explanations/invented_word.json",
 }
 AUDIT_SOURCE = "audit.json"  # optional: F10
-CONCEPT_NAMES = config.ROOT / "docs" / "concept_names.json"  # optional, hand-written
+CONCEPT_NAMES = config.ROOT / "docs" / "concept_names.json"  # optional
 FILES = ("accuracy", "rq4", "probing", "concepts", "audit", "examples", "explanations")
 METHODS = {"linear_bigram": "contribution", "distilbert": "integrated_gradients"}
 METRICS = ("accuracy", "macro_f1")
@@ -143,7 +143,7 @@ def probing_section(path: Path, log_path: Path) -> dict:
 
 
 def load_concept_names(path: Path) -> dict[str, dict[str, str]]:
-    """Return the hand-written {run: {concept id: name}}, or nothing when the file does not exist."""
+    """Return {run: {concept id: name}}, or nothing when the file does not exist."""
     return _read_json(path) if path.is_file() else {}
 
 
