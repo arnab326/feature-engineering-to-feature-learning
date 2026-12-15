@@ -181,19 +181,19 @@ extension rather than this submission.
 
 ### Phase 2 — approved 2026-12-15
 
-| ID | Experiment | Depends on |
-|---|---|---|
-| F0 | Multi-dataset foundation: dataset registry in `config.py`, `--dataset` on the loaders, `load_transformer(dataset)`, env-var data/model paths | — |
-| F1 | Chi-square selection, top 50 per class, **binary term presence**, training split only | F0 |
-| F2 | RQ4: Spearman ρ and top-k overlap, chi-square vs attributions, with chance baseline | F1, E6 |
-| F3 | AG News fine-tune and evaluation (10k train / 2k test subset, project seed) | F0 |
-| F4 | Chi-square and attributions on AG News | F1, F3 |
-| F5 | Probing: 7 hidden states × 3 properties × {pretrained, fine-tuned}, with majority and control baselines | F0 |
-| F6 | TopK SAE baseline on cached `[CLS]` states | F3 |
-| F7 | ClassifSAE, plus a λ sensitivity run at three values | F6 |
-| F8 | Concept metrics: RAcc, conditional flip rate, ConceptSim, enriched words | F7 |
-| F9 | **Chi-square overlap per concept — the contribution** | F8, F4 |
-| F10 | Real-world shortcut audit on tweet_eval/offensive *(optional, cut first)* | F7 |
+| ID | Experiment | Depends on | Status |
+|---|---|---|---|
+| F0 | Multi-dataset foundation: dataset registry in `config.py`, `--dataset` on the loaders, `load_transformer(dataset)`, env-var data/model paths | — | done, `daf1391`, `17ec715` |
+| F1 | Chi-square selection, top 50 per class, **binary term presence**, training split only | F0 | done, `5bf264b` |
+| F2 | RQ4: Spearman ρ and top-k overlap, chi-square vs attributions, with chance baseline | F1, E6 | done, `59ec5df`, `d76a04d` |
+| F3 | AG News fine-tune and evaluation (10k train / 2k test subset, project seed) | F0 | done, `85f40cc` |
+| F4 | Chi-square and attributions on AG News | F1, F3 | done, `e0c8eeb`, `aac4724` |
+| F5 | Probing: 7 hidden states × 3 properties × {pretrained, fine-tuned}, with majority and control baselines | F0 | done, `d44461a` |
+| F6 | TopK SAE baseline on cached `[CLS]` states | F3 | done at M = 384, `b92b513` |
+| F7 | ClassifSAE, plus a λ sensitivity run at three values | F6 | done at M = 384, `0273238` |
+| F8 | Concept metrics: RAcc, conditional flip rate, ConceptSim, enriched words | F7 | done, `69093b0` |
+| F9 | **Chi-square overlap per concept — the contribution** | F8, F4 | done, `69093b0` |
+| F10 | Real-world shortcut audit on tweet_eval/offensive *(optional, cut first)* | F7 | not started |
 
 **Stop after F9.** Anything further goes in "future work".
 
@@ -464,39 +464,50 @@ Keep this section up to date. Change it in the same commit as the work it descri
     label, so the quick-test subset is stratified. The control labels change with the set of
     properties run, so only the three-property run is kept. Hidden states are cached; a rerun takes
     about 30 seconds. spaCy and its `en_core_web_sm` model are in `requirements.txt`.
-  - F4 (2026-12-15): chi-square on the 10,000 AG News training documents, then IG and occlusion on
-    200 sampled test documents and `src/rq4_overlap.py`, over 98 shared words. IG: Spearman ρ 0.52;
-    top-k overlap against chance 0.30 vs 0.10 (k = 10), 0.55 vs 0.20 (k = 20), 0.62 vs 0.51
-    (k = 50). Occlusion: ρ 0.06; 0.10 vs 0.10, 0.20 vs 0.20, 0.56 vs 0.51, so at chance at k = 10
-    and 20. No significance test; no E2 sanity check exists for AG News. A likely reason for the
-    occlusion result, not tested: the model's median predicted probability is 0.99 and 67% of
-    word deletions moved it by less than 0.001. The local copy of the model reproduced Colab's dev
-    accuracy (0.914).
-  - F6 (2026-12-15): `src/sae.py` (`4c5d092`). The TopK baseline at K = 10, M = 768 (ours) stopped
-    under the rule: 461 of 768 latents dead on the 10,000 training vectors, with the auxiliary
-    loss on. Fraction of variance unexplained 0.059 (baseline 1.0). No other setting was tried,
-    and F7 was not started (that results file is in `aac4724`).
-    With one approved change, M = 384 (`--m 384`; the code default is still 768), the baseline
-    passed: 2 of 384 latents dead (1 of the first 20), variance unexplained 0.055 (baseline 1.0),
-    on train only. M was changed because of the dead count, and the report should say so.
-    `results/sae_training_topk.json` now holds this run.
-  - F7 (2026-12-15): ClassifSAE at M = 384, λ = 0.1, 1 and 10; all three passed. Dead latents 74,
-    55 and 81 of 384 (3, 4 and 5 of the first 20); variance unexplained 0.071, 0.069 and 0.066
-    (baseline 1.0); agreement of the 20-latent head with the model's predicted label 0.994, 0.999
-    and 1.000 (majority baseline 0.257). All on the training vectors it was fitted to, so the
-    agreement is not a held-out figure. λ = 1, the default set before the runs, is the main one
-    for F8; 0.1 and 10 are the sensitivity runs. `results/sae_training_classifsae.json`.
-  - F8, F9 (2026-12-15): `src/concepts.py`, run once on the 2,000 AG News test documents for all
-    four SAEs; `results/concepts.json`. Main run (λ = 1), 15 of 20 concepts ever active: RAcc
-    agreement with the model 0.981 (majority 0.267), accuracy 0.909 (full model 0.914); mean
-    conditional flip rate 0.035 (random active latent 0.014); ConceptSim 0.120 (random documents
-    0.050); F9 overlap 0.22 (chance 0.002, other classes 0.007). TopK: 20 of 20 active, agreement
-    0.981, flip 0.017 (0.008), ConceptSim 0.120 (0.050), F9 0.455 (chance 0.002, other classes
-    0.010). At λ = 0.1 agreement falls to 0.797 and accuracy to 0.739. To say in the report: the
-    concepts are mostly of one class, so the ConceptSim baseline (random documents of any class)
-    is weak; several TopK concepts have nearly the same words; and TopK's 20 are chosen by
-    activation, not designated, so the two are not like for like. Ours: a word needs 3
-    activating documents. Concept names are not yet written.
+  - F4 (2026-12-15; `e0c8eeb`, `aac4724`): chi-square on the 10,000 AG News training documents (two
+    runs identical), then IG and occlusion on 200 sampled test documents and `src/rq4_overlap.py`,
+    over 98 shared words. IG: Spearman ρ 0.52; top-k overlap against chance 0.30 vs 0.10 (k = 10),
+    0.55 vs 0.20 (k = 20), 0.62 vs 0.51 (k = 50). Occlusion: ρ 0.06; 0.10 vs 0.10, 0.20 vs 0.20,
+    0.56 vs 0.51, so at chance at k = 10 and 20. No significance test; no E2 sanity check exists for
+    AG News. A likely reason for the occlusion result, not tested: the model's median predicted
+    probability is 0.99 and 67% of word deletions moved it by less than 0.001. The local copy of the
+    model reproduced Colab's dev accuracy (0.914).
+  - F6, F7, code (2026-12-15, `4c5d092`): `src/sae.py`, `tests/test_sae.py`. Caches `[CLS]`
+    vectors and the classifier's predicted labels (never gold), then trains from the cache, on
+    CPU because local `torch` has no CUDA. `--model topk` is the baseline. The auxiliary
+    dead-latent loss of Gao et al. (2024) is in both models (approved). Every setting is ours:
+    K, M, γ = 0.1, loss weights, lr 5e-5, batch 500, 1,000 epochs; sparsity is averaged over the
+    batch where the paper sums. A final batch of one document is skipped (no spread to divide
+    by). The tiny test model gives near-identical vectors, so the `main` tests fake them.
+  - F6 (2026-12-15): the TopK baseline at K = 10, M = 768 (ours) stopped under the rule: 461 of 768
+    latents dead on the 10,000 training vectors, with the auxiliary loss on. Fraction of variance
+    unexplained 0.059 (baseline 1.0). No other setting was tried, and F7 was not started (that
+    results file is in `aac4724`). With one approved change, M = 384 (`--m 384`; the code default is
+    still 768), the baseline passed (`b92b513`): 2 of 384 latents dead (1 of the first 20), variance
+    unexplained 0.055 (baseline 1.0), on train only. M was changed because of the dead count, and
+    the report should say so. `results/sae_training_topk.json` now holds this run.
+  - F7 (2026-12-15, `0273238`): ClassifSAE at M = 384, λ = 0.1, 1 and 10; all three passed. Dead
+    latents 74, 55 and 81 of 384 (3, 4 and 5 of the first 20); variance unexplained 0.071, 0.069 and
+    0.066 (baseline 1.0); agreement of the 20-latent head with the model's predicted label 0.994,
+    0.999 and 1.000 (majority baseline 0.257). All on the training vectors it was fitted to, so the
+    agreement is not a held-out figure. λ = 1, the default set before the runs, is the main one for
+    F8; 0.1 and 10 are the sensitivity runs. `results/sae_training_classifsae.json`.
+  - F8, F9 (2026-12-15, `69093b0`): `src/concepts.py`, `tests/test_concepts.py`, run once (approved)
+    on the 2,000 AG News test documents for all four SAEs; `results/concepts.json`. Main run (λ =
+    1), 15 of 20 concepts ever active: RAcc agreement with the model 0.981 (majority 0.267),
+    accuracy 0.909 (full model 0.914); mean conditional flip rate 0.035 (random active latent
+    0.014); ConceptSim 0.120 (random documents 0.050); F9 overlap 0.22 (chance 0.002, other classes
+    0.007). TopK: 20 of 20 active, agreement 0.981, flip 0.017 (0.008), ConceptSim 0.120 (0.050), F9
+    0.455 (chance 0.002, other classes 0.010). At λ = 0.1 agreement falls to 0.797 and accuracy to
+    0.739. To say in the report: the concepts are mostly of one class, so the ConceptSim baseline
+    (random documents of any class) is weak; several TopK concepts have nearly the same words; and
+    TopK's 20 are chosen by activation, not designated, so the two are not like for like. Ours: a
+    word needs 3 activating documents, set before any run; RAcc goes through the model's own
+    classification layer; ConceptSim is Le Bail et al.'s Eq. 5 with `all-MiniLM-L6-v2` at a pinned
+    revision and any activation above zero as active (they cluster). F9's own-class share beat the
+    other-classes share in 10 of 15 main-run concepts, tied in 5, lost in none (TopK 16, 3, 1); no
+    significance test. Main-run concept 10 is active in 6 documents and its words include "a", "as"
+    and "on"; it stays in. Concept names are not yet written.
   - Every re-evaluation reproduced the existing rows and figures unchanged. Weights are local only
     (`models/` is git-ignored); E3 was trained on GPU, so a rerun may not be bitwise identical.
   - Environment: `torch` was found uninstalled from `.venv` mid-session (cause unknown) and was
@@ -507,13 +518,15 @@ Keep this section up to date. Change it in the same commit as the work it descri
   holds an unrelated text in place of its original. Some revisions are identical to their original
   and one original is shared between train and dev (ids and counts in `results/dataset_summary.json`);
   nothing has been dropped.
-- **Remote:** private GitHub repository `arnab326/feature-engineering-to-feature-learning`,
-  `master` pushed up to `c46e208` (tag `phase2-lenses-complete`); later commits are local until
-  pushed. The remote feature branches are gone. Cloning it from Colab needs a read-only token.
-- **Next:** read the concepts and write one sentence on each name (by hand); then stage 4
-  (export to the site) and the site. The cause column in `results/error_samples.md` is to be
-  filled in by hand. The animation (stage 5c) is deferred by the user until everything else is
-  done.
+- **Remote:** private GitHub repository `arnab326/feature-engineering-to-feature-learning`, `master`
+  pushed up to `69093b0`; later commits are local until pushed. The tag `phase2-lenses-complete`
+  sits at `c46e208`, before F4 and F6–F9. The status commit `a4a4d5a` is titled "after track A" but
+  holds all three tracks. The remote feature branches are gone. Cloning it from Colab needs a
+  read-only token.
+- **Next:** read the concepts and write one sentence on each name (by hand); then stage 4 of
+  `PROMPTS.md` (export to the site), the site (5a, 5b) and the close-out (6). The animation (5c) is
+  deferred until everything else is done. The hand annotation in `results/error_samples.md` is being
+  skipped for now, so its cause column stays empty.
 - **Blocked on:** nothing
 - **Open decision:** whether to keep the duplicated and unchanged reviews (kept for now)
 - **Deep model:** DistilBERT fine-tuning; the step-down to frozen embeddings never fired and is no
