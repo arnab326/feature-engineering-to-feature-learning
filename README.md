@@ -308,7 +308,9 @@ allow files outside it. The animation in section 2 is not built.
 - Gao, L. et al. (2024). Scaling and Evaluating Sparse Autoencoders. *arXiv* `2406.04093`.
 - Reimers, N. and Gurevych, I. (2019). Sentence-BERT: Sentence Embeddings using Siamese
   BERT-Networks. *EMNLP*.
-- Le Bail et al. (2026). [INSERT]
+- Le Bail, M., Dentan, J., Buscaldi, D. and Vanier, S. (2026). Unveiling Decision-Making in LLMs
+  for Text Classification: Extraction of influential and interpretable concepts with Sparse
+  Autoencoders. *Findings of the ACL: EACL*, 2477–2504.
 
 ## Licence
 

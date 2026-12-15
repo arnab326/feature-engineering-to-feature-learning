@@ -1,8 +1,9 @@
 const TITLE =
   "From Feature Engineering to Feature Learning: An Interpretability Study of Deep NLP Models";
-// Drafted by Claude from the results; the author is to confirm or replace it.
+// Drafted by Claude and checked against results/ (metrics_summary.csv, rq4_overlap_sentiment.json);
+// the author asked Claude to settle it. The second half was measured on unedited reviews.
 const FINDING =
-  "On film reviews edited by people to flip the label, the engineered pipeline fell to the majority-class baseline and the fine-tuned model did not; and the words chi-square selected only partly matched the words the fine-tuned model’s output was most sensitive to.";
+  "When people edited film reviews to flip their label, the engineered pipeline’s accuracy fell to the majority-class baseline and the fine-tuned model’s did not. On unedited reviews, the words chi-square selected from the training data only partly matched the words the fine-tuned model’s output was most sensitive to.";
 
 const AUTHOR = "Arnab Mitra";
 const SUPERVISOR = "Dr. Nikita Dalal";

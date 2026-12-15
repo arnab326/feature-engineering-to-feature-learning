@@ -6,7 +6,7 @@ const REFERENCES = [
   "Kaushik, D., Hovy, E. and Lipton, Z. C. (2020). Learning the Difference that Makes a Difference with Counterfactually-Augmented Data. ICLR.",
   "Kaushik, D., Setlur, A., Hovy, E. and Lipton, Z. C. (2021). Explaining the Efficacy of Counterfactually Augmented Data. ICLR.",
   "Kokhlikyan, N. et al. (2020). Captum: A unified and generic model interpretability library for PyTorch. arXiv 2009.07896.",
-  "Le Bail et al. (2026). [INSERT]",
+  "Le Bail, M., Dentan, J., Buscaldi, D. and Vanier, S. (2026). Unveiling Decision-Making in LLMs for Text Classification: Extraction of influential and interpretable concepts with Sparse Autoencoders. Findings of the ACL: EACL, 2477–2504.",
   "Maas, A. L., Daly, R. E., Pham, P. T., Huang, D., Ng, A. Y. and Potts, C. (2011). Learning Word Vectors for Sentiment Analysis. ACL.",
   "Reimers, N. and Gurevych, I. (2019). Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks. EMNLP.",
   "Sanh, V., Debut, L., Chaumond, J. and Wolf, T. (2019). DistilBERT, a distilled version of BERT: smaller, faster, cheaper and lighter. arXiv 1910.01108.",
