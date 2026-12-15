@@ -565,6 +565,9 @@ Keep this section up to date. Change it in the same commit as the work it descri
   tokens are left. The "Watch the explainer" button, the section and its two stub files are gone,
   so the site shows thirteen sections and the numbers above from 3 upwards are one higher than in
   the site's menu. To restore them, revert that commit. This replaces "section 2 is a stub" above.
+- Deployed (2026-12-15): <https://featurelens-livid.vercel.app>, public, project `featurelens` on the
+  author's Vercel account, uploaded as the built `web/out` with the Vercel CLI. It is not linked to
+  GitHub, so a push does not redeploy it. This replaces "Not deployed" above.
 - **Blocked on:** nothing
 - **Open decision:** whether to keep the duplicated and unchanged reviews (kept for now)
 - **Deep model:** DistilBERT fine-tuning; the step-down to frozen embeddings never fired and is no
