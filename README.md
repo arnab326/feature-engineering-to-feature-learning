@@ -77,7 +77,7 @@ its runtime) next to its outputs. Re-running overwrites; filenames never carry a
 | E9 | `python -m src.explain_transformer --e6 --n-steps 200`, then `python -m src.stability` | `results/explanations/e6_ig_distilbert_pad_steps200.json`, `results/stability.csv` | **test** |
 | Error analysis | `python -m src.error_analysis --predict`, then `python -m src.error_analysis` | `results/test_predictions.csv`, `results/error_cells.csv`, `results/error_samples.md` | **test** |
 | Invented-word example | `python -m src.explain_example` | `results/explanations/invented_word.json` | |
-| Demo data | `python -m src.export_demo` (needs a clean working tree) | `web/public/data/demo.json` | |
+| Website data | `python -m src.export_demo` (needs a clean working tree) | `web/public/data/*.json`, described in `docs/DATA_CONTRACT.md` | |
 
 Without `--e6`, the three explanation modules explain five validation reviews only, as a check.
 E3 was trained on Colab (`notebooks/03_colab_train.ipynb`); cloning the private repository there
@@ -151,8 +151,8 @@ the output actually depends on); E7 measures the first kind of agreement and E8 
   produced twice and found byte-identical. The E6 test-set explanations were produced once; their
   validation checks were byte-identical on repeat, and the 50-step Integrated Gradients file was
   recomputed for E9 and reproduced byte for byte.
-- `web/public/data/demo.json` records the commit it was exported from and that commit's time, and
-  the export refuses to run with uncommitted changes.
+- `meta.json` in `web/public/data/` records the commit the data was exported from and that commit's time,
+  and the export refuses to run with uncommitted changes.
 
 ## Limitations
 
@@ -195,11 +195,11 @@ in, `python -m src.error_analysis` refuses to overwrite the file.
 │   ├── stability.py           # E9
 │   ├── error_analysis.py      # where E2 and E3 disagree
 │   ├── explain_example.py     # the invented-word example
-│   └── export_demo.py         # results/ -> web/public/data/demo.json
+│   └── export_demo.py         # results/ -> web/public/data/*.json
 ├── notebooks/                 # 01_data.ipynb, 03_colab_train.ipynb
 ├── tests/                     # pytest; nothing is downloaded
 ├── results/                   # committed CSV, JSON and PNG outputs
-├── web/public/data/demo.json  # the website's data
+├── web/public/data/           # the website's data
 ├── data/raw/                  # git-ignored
 └── models/                    # git-ignored
 ```

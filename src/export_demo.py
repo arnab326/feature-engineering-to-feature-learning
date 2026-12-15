@@ -1,12 +1,17 @@
-"""Build web/public/data/demo.json for the website from results/ only.
+"""Build the website's data files in web/public/data/ from results/ only.
 
-Every number in the file comes from a file under results/ that a script in this repository wrote;
-the website types no number by hand (rule 9). Before reading anything, every source file is
-checked to exist, and all missing ones are named in one error. No default is ever substituted.
-Means over documents are computed here from the per-document CSVs. git_commit and generated_at
-are HEAD's hash and commit time, and the export refuses to run while the working tree has other
-uncommitted changes, so the hash names the results that were read. Committing demo.json then
-makes a newer commit; the file's source note says so.
+One JSON file per part of the site: meta, accuracy, rq4, probing, concepts, audit, examples and
+explanations; docs/DATA_CONTRACT.md describes every field. Every number comes from a file under
+results/ that a script in this repository wrote, or is computed here from such files (means over
+documents, and the majority-class baseline from the class counts); the website types no number by
+hand (rule 9). Before reading anything, every required source is checked to exist, and all missing
+ones are named in one error. No default is ever substituted. The one exception is the optional
+audit (F10): without results/audit.json, audit.json says "not_measured". Concept names are written
+by hand in docs/concept_names.json; a concept without one has name null.
+
+git_commit and generated_at are HEAD's hash and commit time, and the export refuses to run while
+the working tree has other uncommitted changes, so the hash names the results that were read.
+Committing the data files then makes a newer commit; meta.json's source note says so.
 """
 
 import argparse
@@ -20,21 +25,34 @@ from pathlib import Path
 import pandas as pd
 
 from src import config, data
+from src.evaluate import majority_baseline
 from src.overlap import edit_spans, words
 
 SOURCES = {
+    "dataset": "dataset_summary.json",
     "metrics": "metrics_summary.csv",
+    "metrics_ag_news": "metrics_ag_news.csv",
+    "rq4_sentiment": "rq4_overlap_sentiment.json",
+    "rq4_ag_news": "rq4_overlap_ag_news.json",
+    "chi2_sentiment": "chi2_selected_sentiment.json",
+    "chi2_ag_news": "chi2_selected_ag_news.json",
+    "probing": "probing.csv",
+    "probing_log": "probing_run_log.json",
+    "concepts": "concepts.json",
     "overlap": "overlap.csv",
     "faithfulness": "faithfulness.csv",
     "documents": "e6_documents.json",
     "linear_bigram": "explanations/e6_linear_bigram.json",
     "distilbert": "explanations/e6_ig_distilbert_pad_steps50.json",
     "invented_word": "explanations/invented_word.json",
-    "dataset": "dataset_summary.json",
 }
+AUDIT_SOURCE = "audit.json"  # optional: F10
+CONCEPT_NAMES = config.ROOT / "docs" / "concept_names.json"  # optional, hand-written
+FILES = ("accuracy", "rq4", "probing", "concepts", "audit", "examples", "explanations")
 METHODS = {"linear_bigram": "contribution", "distilbert": "integrated_gradients"}
 METRICS = ("accuracy", "macro_f1")
 K_LABELS = ("1", "5", "10", "20%")
+CARD_RUNS = ("classifsae_lambda1", "topk")  # the runs whose 20 concepts are exported in full
 N_PER_LABEL = 3
 RUN_LOG = "export_demo_run_log.json"
 
@@ -54,13 +72,110 @@ def _records(table: pd.DataFrame) -> list[dict]:
             for row in json.loads(table.to_json(orient="records"))]
 
 
-def metrics_section(path: Path) -> list[dict]:
-    """Return the across-seed mean and sample std of accuracy and macro-F1 on both test sets."""
+def _read_json(path: Path) -> dict:
+    """Return the parsed content of one JSON file."""
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def sentiment_baselines(counts: dict) -> dict[str, dict]:
+    """Return, per test version, the scores of always predicting the commonest train/original class."""
+    def labels(part: dict) -> list[int]:
+        """Return one label per document, rebuilt from the class counts."""
+        return [label for label, name in config.LABELS.items() for _ in range(part[name])]
+
+    train = labels(counts["train"]["original"])
+    return {version: majority_baseline(train, labels(part), config.LABELS) for version, part in counts["test"].items()}
+
+
+def sentiment_accuracy(path: Path, dataset_path: Path) -> list[dict]:
+    """Return the across-seed mean and sample std of accuracy and macro-F1 on both test sets, with baselines."""
     table = pd.read_csv(path)
     rows = table[(table["split"] == "test") & table["metric"].isin(METRICS)]
     if rows.empty:
         raise ValueError(f"{path}: no test rows for {METRICS}")
-    return _records(rows[["experiment", "model", "version", "metric", "n_seeds", "seeds", "mean", "std_sample"]])
+    records = _records(rows[["experiment", "model", "version", "metric", "n_seeds", "seeds", "mean", "std_sample"]])
+    baselines = sentiment_baselines(_read_json(dataset_path)["counts"])
+    for record in records:
+        record["baseline_majority_class"] = baselines[record["version"]][record["metric"]]
+    return records
+
+
+def ag_news_accuracy(path: Path) -> list[dict]:
+    """Return AG News test accuracy and macro-F1 with their majority-class baselines and accuracy's interval."""
+    table = pd.read_csv(path)
+    rows = table[table["split"] == "test"].set_index("metric")
+    if not set(METRICS) <= set(rows.index):
+        raise ValueError(f"{path}: no test rows for {METRICS}")
+    records = []
+    for metric in METRICS:
+        row = rows.loc[metric]
+        record = {"experiment": row["experiment"], "model": row["model"], "version": row["version"],
+                  "seed": int(row["seed"]), "metric": metric, "value": float(row["value"]),
+                  "baseline_majority_class": float(row["baseline"]), "ci95_low": None, "ci95_high": None,
+                  "n_documents": int(rows.loc["n", "value"])}
+        if metric == "accuracy":
+            record["ci95_low"] = float(rows.loc["accuracy_ci95_low", "value"])
+            record["ci95_high"] = float(rows.loc["accuracy_ci95_high", "value"])
+        records.append(record)
+    return records
+
+
+def rq4_section(paths: dict[str, Path]) -> dict:
+    """Return, per dataset, the chi-square words and their comparison with the attributions, chance included."""
+    datasets = {}
+    for dataset in config.DATASETS:
+        compared = _read_json(paths[f"rq4_{dataset}"])
+        selected = _read_json(paths[f"chi2_{dataset}"])
+        datasets[dataset] = {
+            **{k: compared[k] for k in ("headline", "entries_used", "min_documents", "ks", "chance",
+                                        "validity_check", "methods")},
+            "chi2": {k: selected[k] for k in ("statistic", "ranking", "n_documents", "vocabulary_size",
+                                              "top_per_class", "terms")},
+        }
+    return {"datasets": datasets}
+
+
+def probing_section(path: Path, log_path: Path) -> dict:
+    """Return every probe's accuracy with its majority and control baselines, and how it was set up."""
+    log = _read_json(log_path)
+    setup = ("documents", "probe_split", "variants", "hidden_states", "properties", "thirds", "probe", "baselines")
+    return {"setup": {k: log[k] for k in setup}, "rows": _records(pd.read_csv(path))}
+
+
+def load_concept_names(path: Path) -> dict[str, dict[str, str]]:
+    """Return the hand-written {run: {concept id: name}}, or nothing when the file does not exist."""
+    return _read_json(path) if path.is_file() else {}
+
+
+def concepts_section(path: Path, names: dict[str, dict[str, str]]) -> dict:
+    """Return every SAE's RAcc and means, with the concepts of CARD_RUNS in full."""
+    content = _read_json(path)
+    runs = {run["name"]: run for run in content["saes"]}
+    missing = [name for name in CARD_RUNS if name not in runs]
+    if missing:
+        raise ValueError(f"{path}: no run called {missing}")
+    for name, named in names.items():
+        known = {str(i) for i in runs[name]["concept_ids"]} if name in CARD_RUNS else set()
+        if not set(named) <= known:
+            raise ValueError(f"concept names given for concepts that are not exported: {name} {sorted(set(named) - known)}")
+    exported = []
+    for name, run in runs.items():
+        record = {k: run[k] for k in ("name", "main", "settings", "racc", "full_reconstruction_agreement", "summary")}
+        record["concepts"] = None
+        if name in CARD_RUNS:
+            record["concepts"] = [{"name": names.get(name, {}).get(str(c["id"])), **c} for c in run["concepts"]]
+        exported.append(record)
+    setup = ("dataset", "split", "seed", "n_documents", "encoder", "top_words", "min_word_documents",
+             "activation_rule", "concept_sim_source")
+    return {**{k: content[k] for k in setup}, "saes": exported}
+
+
+def audit_section(results_dir: Path) -> dict:
+    """Return F10's results, or the statement that it was not measured."""
+    path = results_dir / AUDIT_SOURCE
+    if not path.is_file():
+        return {"status": "not_measured"}
+    return {"status": "measured", "results": _read_json(path)}
 
 
 def overlap_section(path: Path) -> list[dict]:
@@ -133,39 +248,54 @@ def invented_word_section(path: Path) -> dict:
     return {**{k: source[k] for k in keys}, "models": models}
 
 
-def sentiment_summary(path: Path) -> dict:
-    """Return the dataset summary without the AG News section, which the site does not show yet."""
-    return {k: v for k, v in json.loads(path.read_text(encoding="utf-8")).items() if k != "ag_news"}
-
-
-def build_demo(results_dir: Path, commit: str, committed_at: str) -> dict:
-    """Return the demo content built from results_dir alone, stamped with the given commit."""
+def build_files(results_dir: Path, commit: str, committed_at: str,
+                concept_names: Path = CONCEPT_NAMES) -> dict[str, dict]:
+    """Return {file name without .json: content} built from results_dir, meta stamped with the given commit."""
     paths = check_sources(results_dir)
-    return {
+    summary = _read_json(paths["dataset"])
+    ag_news = summary.pop("ag_news")
+    sections = {
+        "accuracy": {"sentiment": sentiment_accuracy(paths["metrics"], paths["dataset"]),
+                     "ag_news": ag_news_accuracy(paths["metrics_ag_news"])},
+        "rq4": rq4_section(paths),
+        "probing": probing_section(paths["probing"], paths["probing_log"]),
+        "concepts": concepts_section(paths["concepts"], load_concept_names(concept_names)),
+        "audit": audit_section(results_dir),
+        "examples": {"examples": examples_section(paths),
+                     "invented_word": invented_word_section(paths["invented_word"])},
+        "explanations": {"edit_overlap": overlap_section(paths["overlap"]),
+                         "faithfulness": faithfulness_section(paths["faithfulness"])},
+    }
+    files = {name: {"status": "measured", **content} for name, content in sections.items()}
+    files["meta"] = {
+        "status": "measured",
         "source": f"generated by python -m src.export_demo from results/ at commit {commit}; "
-                  "the commit that adds this file is newer",
+                  "the commit that adds these files is newer",
         "generated_at": committed_at,
         "git_commit": commit,
-        "labels": {str(k): v for k, v in config.LABELS.items()},
-        "metrics_summary": metrics_section(paths["metrics"]),
-        "overlap": overlap_section(paths["overlap"]),
-        "faithfulness": faithfulness_section(paths["faithfulness"]),
-        "examples": examples_section(paths),
-        "invented_word": invented_word_section(paths["invented_word"]),
-        "dataset_summary": sentiment_summary(paths["dataset"]),
+        "seed": config.SEED,
+        "labels": {name: {str(k): v for k, v in entry.labels.items()} for name, entry in config.DATASETS.items()},
+        "datasets": {"sentiment": summary, "ag_news": ag_news},
+        "files": {name: files[name]["status"] for name in FILES},
     }
+    return files
 
 
-def write_demo(demo: dict, path: Path) -> Path:
-    """Return path after writing demo as JSON; NaN or infinity raises instead of being written."""
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(demo, indent=2, allow_nan=False) + "\n", encoding="utf-8", newline="\n")
-    return path
+def write_files(files: dict[str, dict], directory: Path) -> list[Path]:
+    """Return the paths after writing each content as <name>.json; NaN or infinity raises before any write."""
+    texts = {name: json.dumps(content, indent=2, allow_nan=False) + "\n" for name, content in files.items()}
+    directory.mkdir(parents=True, exist_ok=True)
+    paths = []
+    for name, text in texts.items():
+        path = directory / f"{name}.json"
+        path.write_text(text, encoding="utf-8", newline="\n")
+        paths.append(path)
+    return paths
 
 
 def _git(*args: str) -> str:
-    """Return the stripped output of a git command run at the repository root."""
-    return subprocess.run(["git", *args], cwd=config.ROOT, check=True, capture_output=True, text=True).stdout.strip()
+    """Return the output of a git command run at the repository root, trailing space removed."""
+    return subprocess.run(["git", *args], cwd=config.ROOT, check=True, capture_output=True, text=True).stdout.rstrip()
 
 
 def head_commit() -> tuple[str, str]:
@@ -180,26 +310,30 @@ def uncommitted_changes(ignored: tuple[str, ...]) -> list[str]:
 
 
 def main() -> None:
-    """Return nothing; write web/public/data/demo.json from results/ and a run log."""
+    """Return nothing; write the data files of web/public/data/ from results/ and a run log."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.parse_args()
     start = time.perf_counter()
-    output = config.DEMO_JSON.relative_to(config.ROOT).as_posix()
-    changes = uncommitted_changes((output, f"results/{RUN_LOG}"))
+    folder = config.WEB_DATA_DIR.relative_to(config.ROOT).as_posix()
+    outputs = tuple(f"{folder}/{name}.json" for name in ("meta", *FILES))
+    changes = uncommitted_changes((*outputs, f"results/{RUN_LOG}"))
     if changes:
         raise RuntimeError(f"commit or discard these changes first, so git_commit names what was read: {changes}")
     commit, committed_at = head_commit()
     run = {"seed": config.SEED, "git_commit": commit, "generated_at": committed_at,
-           "sources": [f"results/{name}" for name in SOURCES.values()], "examples_per_label": N_PER_LABEL}
+           "sources": [f"results/{name}" for name in SOURCES.values()], "examples_per_label": N_PER_LABEL,
+           "card_runs": list(CARD_RUNS)}
     print("config:", run)
-    demo = build_demo(config.RESULTS_DIR, commit, committed_at)
-    path = write_demo(demo, config.DEMO_JSON)
-    run["example_ids"] = [e["id"] for e in demo["examples"]]
-    run["outputs"] = [path.relative_to(config.ROOT).as_posix()]
-    run["bytes"] = path.stat().st_size
+    files = build_files(config.RESULTS_DIR, commit, committed_at)
+    paths = write_files(files, config.WEB_DATA_DIR)
+    run["example_ids"] = [e["id"] for e in files["examples"]["examples"]]
+    run["file_status"] = files["meta"]["files"]
+    run["outputs"] = [path.relative_to(config.ROOT).as_posix() for path in paths]
+    run["bytes"] = {path.name: path.stat().st_size for path in paths}
     run["runtime_seconds"] = round(time.perf_counter() - start, 1)
     print("examples:", run["example_ids"])
-    print("wrote:", *run["outputs"], f"({run['bytes']} bytes) in {run['runtime_seconds']}s")
+    print("status:", run["file_status"])
+    print("wrote:", *run["outputs"], f"in {run['runtime_seconds']}s")
     data.write_json(run, RUN_LOG)
 
 

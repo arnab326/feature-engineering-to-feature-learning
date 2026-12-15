@@ -21,7 +21,7 @@ DATA_DIR: Path = _root_override("FL_DATA_DIR", ROOT / "data")
 RAW_DATA_DIR: Path = DATA_DIR / "raw"
 MODELS_DIR: Path = _root_override("FL_MODELS_DIR", ROOT / "models")
 RESULTS_DIR: Path = ROOT / "results"
-DEMO_JSON: Path = ROOT / "web" / "public" / "data" / "demo.json"
+WEB_DATA_DIR: Path = ROOT / "web" / "public" / "data"
 
 
 @dataclass(frozen=True)
