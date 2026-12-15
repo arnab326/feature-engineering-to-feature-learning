@@ -1,6 +1,5 @@
 import { PageShell } from "@/components/PageShell";
 import { Accuracy } from "@/components/sections/Accuracy";
-import { AnimationSection } from "@/components/sections/AnimationSection";
 import { Audit } from "@/components/sections/Audit";
 import { ChiSquare } from "@/components/sections/ChiSquare";
 import { Concepts } from "@/components/sections/Concepts";
@@ -18,7 +17,6 @@ export default function Page() {
   return (
     <PageShell>
       <Hero />
-      <AnimationSection />
       <Questions />
       <Setup />
       <Accuracy />

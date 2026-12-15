@@ -561,6 +561,10 @@ Keep this section up to date. Change it in the same commit as the work it descri
   `results/concepts.json`; deploy; then the animation (5c), which needs the storyboard;
   then the rest of the close-out (6). The hand annotation in `results/error_samples.md` is being
   skipped for now, so its cause column stays empty.
+- Animation removed from the site (2026-12-15): the author is not building it now and may if
+  tokens are left. The "Watch the explainer" button, the section and its two stub files are gone,
+  so the site shows thirteen sections and the numbers above from 3 upwards are one higher than in
+  the site's menu. To restore them, revert that commit. This replaces "section 2 is a stub" above.
 - **Blocked on:** nothing
 - **Open decision:** whether to keep the duplicated and unchanged reviews (kept for now)
 - **Deep model:** DistilBERT fine-tuning; the step-down to frozen embeddings never fired and is no

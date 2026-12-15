@@ -24,8 +24,7 @@ export function Hero() {
       </p>
       <p className="w-full border-y border-rule py-6 text-subheading">{FINDING}</p>
       <div className="flex flex-wrap justify-center gap-3">
-        <a href="#animation" className={`${button} bg-ink text-surface`}>Watch the explainer</a>
-        <a href="#accuracy" className={button}>See the evidence</a>
+        <a href="#accuracy" className={`${button} bg-ink text-surface`}>See the evidence</a>
       </div>
     </header>
   );

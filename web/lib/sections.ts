@@ -1,7 +1,6 @@
-/** The fourteen sections in page order. The nav and every section heading read from here. */
+/** The sections in page order. The nav and every section heading read from here. */
 export const SECTIONS = [
   { id: "top", title: "FeatureLens" },
-  { id: "animation", title: "The explainer" },
   { id: "questions", title: "The questions" },
   { id: "setup", title: "Setup" },
   { id: "accuracy", title: "Accuracy" },

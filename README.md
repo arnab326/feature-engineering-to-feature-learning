@@ -286,7 +286,7 @@ npm run dev      # or: npm run build, which writes static files to web/out/
 The site is a static export with hand-written SVG charts. It reads only `web/public/data/`. The
 build copies the `results/` files listed in `web/lib/sources.json` into the site, so deploying it
 publishes those files. It has not been deployed. On Vercel, set the root directory to `web` and
-allow files outside it. The animation in section 2 is not built.
+allow files outside it. The animation is not built, so the site has no section for it.
 
 ## References
 
