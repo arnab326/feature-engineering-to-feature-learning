@@ -6,7 +6,7 @@
     {
       "model": "topk",
       "k": 10,
-      "m": 768,
+      "m": 384,
       "gamma": 0.1,
       "recon_weight": 0.01,
       "lambda_cls": 1.0,
@@ -27,5 +27,5 @@
     "train": 10000,
     "test": 2000
   },
-  "runtime_seconds": 1501.5
+  "runtime_seconds": 541.3
 }

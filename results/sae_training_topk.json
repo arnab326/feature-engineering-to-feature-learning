@@ -10,7 +10,7 @@
       "settings": {
         "model": "topk",
         "k": 10,
-        "m": 768,
+        "m": 384,
         "gamma": 0.1,
         "recon_weight": 0.01,
         "lambda_cls": 1.0,
@@ -26,34 +26,34 @@
       },
       "cls_weight_used": 0.0,
       "sparse_weight_used": 0.0,
-      "status": "stopped",
-      "stop_reason": "461 of 768 latents are dead, more than half",
+      "status": "ok",
+      "stop_reason": null,
       "n_documents": 10000,
-      "dead_latents": 461,
-      "dead_fraction": 0.6002604166666666,
-      "dead_in_classification_latents": 14,
+      "dead_latents": 2,
+      "dead_fraction": 0.005208333333333333,
+      "dead_in_classification_latents": 1,
       "mean_active_latents": 10.0,
-      "fraction_variance_unexplained": 0.05941366031765938,
+      "fraction_variance_unexplained": 0.055096518248319626,
       "fraction_variance_unexplained_baseline": 1.0,
       "label_agreement": null,
       "label_agreement_baseline": null,
       "first_epoch": {
         "epoch": 1,
-        "total": 0.009065110376104713,
-        "recon": 0.9065110474824906,
+        "total": 0.009122188948094846,
+        "recon": 0.9122189164161683,
         "aux": 0.0,
-        "cls": 1.382794976234436,
-        "sparse": 4.461336421966553
+        "cls": 1.4253648281097413,
+        "sparse": 5.409077405929565
       },
       "last_epoch": {
         "epoch": 1000,
-        "total": 0.0007377226662356407,
-        "recon": 0.05952906627207995,
-        "aux": 0.45578241497278216,
-        "cls": 1.3674633622169494,
-        "sparse": 12.418699264526367
+        "total": 0.0008635065954877063,
+        "recon": 0.05519849099218845,
+        "aux": 0.9968694299459457,
+        "cls": 1.3020408868789672,
+        "sparse": 13.113248157501221
       },
-      "weights": null
+      "weights": "models/ag_news/sae/topk.pt"
     }
   ]
 }

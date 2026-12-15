@@ -325,7 +325,7 @@ build and the GPU is silently lost. Install only what is missing.
 Keep this section up to date. Change it in the same commit as the work it describes.
 
 - **Milestone:** E1–E9, the approved error analysis, `src/export_demo.py` and F0–F5 are complete.
-  F6 ran once and stopped on dead latents. F7–F9 are not run.
+  F6 passed at M = 384. F7–F9 are not run.
 - **Done** (all 2026-12-14 unless noted, all on `master`):
   - Data: repository skeleton, `.gitignore`, pinned `requirements.txt`, `src/config.py`, `src/data.py`
     with pairing and leakage assertions, `notebooks/01_data.ipynb`, `results/dataset_summary.json`
@@ -475,7 +475,11 @@ Keep this section up to date. Change it in the same commit as the work it descri
   - F6 (2026-12-15): `src/sae.py` (`4c5d092`). The TopK baseline at K = 10, M = 768 (ours) stopped
     under the rule: 461 of 768 latents dead on the 10,000 training vectors, with the auxiliary
     loss on. Fraction of variance unexplained 0.059 (baseline 1.0). No other setting was tried,
-    and F7 was not started. `results/sae_training_topk.json`.
+    and F7 was not started (that results file is in `aac4724`).
+    With one approved change, M = 384 (`--m 384`; the code default is still 768), the baseline
+    passed: 2 of 384 latents dead (1 of the first 20), variance unexplained 0.055 (baseline 1.0),
+    on train only. M was changed because of the dead count, and the report should say so.
+    `results/sae_training_topk.json` now holds this run.
   - Every re-evaluation reproduced the existing rows and figures unchanged. Weights are local only
     (`models/` is git-ignored); E3 was trained on GPU, so a rerun may not be bitwise identical.
   - Environment: `torch` was found uninstalled from `.venv` mid-session (cause unknown) and was
@@ -489,9 +493,9 @@ Keep this section up to date. Change it in the same commit as the work it descri
 - **Remote:** private GitHub repository `arnab326/feature-engineering-to-feature-learning`,
   `master` pushed up to `c46e208` (tag `phase2-lenses-complete`); later commits are local until
   pushed. The remote feature branches are gone. Cloning it from Colab needs a read-only token.
-- **Next:** decide how to deal with the dead latents, then F6 again and F7 (on CPU: local `torch`
-  has no CUDA). The cause column in `results/error_samples.md` is to be filled in by hand.
-- **Blocked on:** the dead-latent decision (F6 onwards)
+- **Next:** F7 at M = 384 (`python -m src.sae --model classifsae --m 384 --lambda-cls 0.1 1 10`),
+  then F8 and F9. The cause column in `results/error_samples.md` is to be filled in by hand.
+- **Blocked on:** nothing
 - **Open decision:** whether to keep the duplicated and unchanged reviews (kept for now)
 - **Deep model:** DistilBERT fine-tuning; the step-down to frozen embeddings never fired and is no
   longer needed.
