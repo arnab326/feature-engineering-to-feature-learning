@@ -542,10 +542,20 @@ Keep this section up to date. Change it in the same commit as the work it descri
   sits at `c46e208`, before F4 and F6–F9. The status commit `a4a4d5a` is titled "after track A" but
   holds all three tracks. The remote feature branches are gone. Cloning it from Colab needs a
   read-only token.
-- **Next:** the author checks the concept names against `results/concepts.json`; then the site
-  (stage 5a, then 5b) reading `web/public/data/`, and the close-out (6). The animation (5c) is
-  deferred until everything else is done. The hand annotation in `results/error_samples.md` is being
-  skipped for now, so its cause column stays empty.
+- Site stage 5a (2026-12-15, `71ecd73`–`fd93c3b`): `web/`, a Next.js static export (Tailwind,
+  hand-rolled SVG, no charting library). Design system, all fourteen section files and sections
+  1 and 3–7; 2 (animation) and 8–14 are stubs. `npm test` and `npm run build` in `web/`. The build
+  copies the `results/` files listed in `web/lib/sources.json` into the site, so deploying publishes
+  them. The export now also carries per-seed accuracy intervals and `meta.runs` (`91c837a`,
+  `e612926`). Ours, and to check against the report: the wording of RQ1–RQ3, the 0.3 and 0.6 cut
+  points behind "weakly/moderately/strongly", and hero layout A. The hero's finding sentence is
+  still `[INSERT]`, for the author. Spearman ρ has no chance baseline in the data and shows "not
+  measured". Hardware for E1/E2 is not in their run log. Not pushed, not deployed.
+- **Next:** the author writes the finding sentence and checks the concept names against
+  `results/concepts.json`; then sections 8–14 (stage 5b; Edit-Overlap and faithfulness go in
+  section 11) and the close-out (6). The animation (5c) is deferred until everything else is done.
+  The hand annotation in `results/error_samples.md` is being skipped for now, so its cause column
+  stays empty.
 - **Blocked on:** nothing
 - **Open decision:** whether to keep the duplicated and unchanged reviews (kept for now)
 - **Deep model:** DistilBERT fine-tuning; the step-down to frozen embeddings never fired and is no
