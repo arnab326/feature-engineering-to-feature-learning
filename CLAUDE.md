@@ -325,7 +325,7 @@ build and the GPU is silently lost. Install only what is missing.
 Keep this section up to date. Change it in the same commit as the work it describes.
 
 - **Milestone:** E1–E9, the approved error analysis, `src/export_demo.py` and F0–F5 are complete.
-  F6 passed at M = 384. F7–F9 are not run.
+  F6 and F7 are run at M = 384. F8 and F9 are not started.
 - **Done** (all 2026-12-14 unless noted, all on `master`):
   - Data: repository skeleton, `.gitignore`, pinned `requirements.txt`, `src/config.py`, `src/data.py`
     with pairing and leakage assertions, `notebooks/01_data.ipynb`, `results/dataset_summary.json`
@@ -480,6 +480,12 @@ Keep this section up to date. Change it in the same commit as the work it descri
     passed: 2 of 384 latents dead (1 of the first 20), variance unexplained 0.055 (baseline 1.0),
     on train only. M was changed because of the dead count, and the report should say so.
     `results/sae_training_topk.json` now holds this run.
+  - F7 (2026-12-15): ClassifSAE at M = 384, λ = 0.1, 1 and 10; all three passed. Dead latents 74,
+    55 and 81 of 384 (3, 4 and 5 of the first 20); variance unexplained 0.071, 0.069 and 0.066
+    (baseline 1.0); agreement of the 20-latent head with the model's predicted label 0.994, 0.999
+    and 1.000 (majority baseline 0.257). All on the training vectors it was fitted to, so the
+    agreement is not a held-out figure. λ = 1, the default set before the runs, is the main one
+    for F8; 0.1 and 10 are the sensitivity runs. `results/sae_training_classifsae.json`.
   - Every re-evaluation reproduced the existing rows and figures unchanged. Weights are local only
     (`models/` is git-ignored); E3 was trained on GPU, so a rerun may not be bitwise identical.
   - Environment: `torch` was found uninstalled from `.venv` mid-session (cause unknown) and was
@@ -493,8 +499,9 @@ Keep this section up to date. Change it in the same commit as the work it descri
 - **Remote:** private GitHub repository `arnab326/feature-engineering-to-feature-learning`,
   `master` pushed up to `c46e208` (tag `phase2-lenses-complete`); later commits are local until
   pushed. The remote feature branches are gone. Cloning it from Colab needs a read-only token.
-- **Next:** F7 at M = 384 (`python -m src.sae --model classifsae --m 384 --lambda-cls 0.1 1 10`),
-  then F8 and F9. The cause column in `results/error_samples.md` is to be filled in by hand.
+- **Next:** F8 and F9 in `src/concepts.py` (plan first). The cause column in
+  `results/error_samples.md` is to be filled in by hand. The animation (stage 5c) is deferred by
+  the user until everything else is done.
 - **Blocked on:** nothing
 - **Open decision:** whether to keep the duplicated and unchanged reviews (kept for now)
 - **Deep model:** DistilBERT fine-tuning; the step-down to frozen embeddings never fired and is no
