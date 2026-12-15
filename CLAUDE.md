@@ -614,6 +614,11 @@ Keep this section up to date. Change it in the same commit as the work it descri
     05, the 0.1 cut in `web/lib/findings.ts` not marked as ours, and `CLG_REPORTS/` and `report/`
     untracked but not ignored.
   - From here on, nothing may be chosen, tuned or selected using test or revised-test results.
+  - Submission documents (2026-12-15, uncommitted): in `CLG_REPORTS/FeatureLens_Submission/`, a
+    50-page report (docx, PDF), a 19-slide deck on the HBTU template, a delivery guide, a one-page
+    next-semester plan and a viva question bank, built from `results/` and the 18 papers. Author
+    Arnab Mitra, supervisor Dr. Nikita Dalal. The next-semester plan is a proposal by Claude. The
+    build scripts were temporary; edit the docx and pptx directly.
 - **Data notes:** raw columns are `Sentiment`, `Text` (plus `batch_id` in the paired files), with
   CSV-style quoting. Five originals are not exact entries in the paired files; `train` batch 18146
   holds an unrelated text in place of its original. Some revisions are identical to their original
@@ -664,3 +669,28 @@ it and waits.
 Worktrees share one virtual environment and one copy of the data and models through the
 `FL_DATA_DIR` and `FL_MODELS_DIR` environment variables, read in `src/config.py` and defaulting to
 the repository's own `data/` and `models/`. Never re-download a dataset into a worktree.
+
+---
+
+## 13. Log book
+
+One row per block of work, oldest first. Add a row in the same change as the work it records.
+Dates and times are commit times from `git log`, not hours worked; rows marked "uncommitted" carry
+the session date. Details and results are in section 11.
+
+| Date (time) | Work done | Commits |
+|---|---|---|
+| 2026-12-14 (18:26–18:47) | Project skeleton, data loading with pairing and leakage checks; E1, E2; E3 training code | `e35afa9`–`3861d64` |
+| 2026-12-14 (19:24–20:03) | E3 trained on Colab; E4 on the original and revised test sets | `95e772e`–`cab8d65` |
+| 2026-12-14 (20:08–22:36) | E5: seeds 13, 21 and 42 | `c13e8cd`–`4c8fd9f` |
+| 2026-12-14 (23:03–23:59) | E6: three explanation methods on 20 fixed test reviews | `24a5bc9`–`662f9b8` |
+| 2026-12-15 (00:06–01:39) | E7 Edit-Overlap, E8 faithfulness, E9 stability, error analysis | `d73a030`–`deb5e7b` |
+| 2026-12-15 (01:45–01:56) | First demo export and README | `b96da81`–`baefd0b` |
+| 2026-12-15 (02:12–02:28) | Phase 2 plan; F0 multi-dataset foundation | `7cee937`–`b699559` |
+| 2026-12-15 (03:18–05:21) | Parallel tracks: F1, F2 (chi-square), F3 (AG News), F5 (probing); merged | `5bf264b`–`e63e72d` |
+| 2026-12-15 (05:25–06:28) | F4 on AG News; F6 TopK autoencoder (passed at 384 latents) | `e0c8eeb`–`b92b513` |
+| 2026-12-15 (07:01–07:13) | F7 ClassifSAE; F8, F9 concept metrics and chi-square overlap | `0273238`–`c31054d` |
+| 2026-12-15 (07:18–07:25) | Website data export and concept names | `f5aa63f`–`2edebb6` |
+| 2026-12-15 (07:34–08:10) | Website built and deployed; animation removed; F10 not run | `71ecd73`–`ca2cdb4` |
+| 2026-12-15 (08:32) | README rewrite, report materials generator, close-out audit | `4c8cbc5`–`8ce87d2` |
+| 2026-12-15 (uncommitted) | 50-page report, 19-slide deck, delivery guide, next-semester plan and viva bank in `CLG_REPORTS/FeatureLens_Submission/` (not committed) | — |
