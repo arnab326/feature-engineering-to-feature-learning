@@ -325,8 +325,9 @@ build and the GPU is silently lost. Install only what is missing.
 
 Keep this section up to date. Change it in the same commit as the work it describes.
 
-- **Milestone:** E1–E9, the approved error analysis, `src/export_demo.py` and F0–F5 are complete.
-  F6–F9 are run (SAE at M = 384). F10 (optional) is skipped. Stage 4's export is done.
+- **Milestone:** E1–E9, the approved error analysis and F0–F9 are complete (SAE at M = 384); F10
+  (optional) is skipped. Stage 4's export and the website (stages 5a, 5b) are done and deployed. The
+  animation (5c) is not being built for now. The close-out (6) is partly done.
 - **Done** (all 2026-12-14 unless noted, all on `master`):
   - Data: repository skeleton, `.gitignore`, pinned `requirements.txt`, `src/config.py`, `src/data.py`
     with pairing and leakage assertions, `notebooks/01_data.ipynb`, `results/dataset_summary.json`
@@ -527,6 +528,43 @@ Keep this section up to date. Change it in the same commit as the work it descri
     five never-active main-run concepts stay `null`. Worth remembering: several TopK concepts are
     near-duplicates (four general sport, three war and conflict) and are named as such; main-run
     concept 10 and TopK concept 68 have no clear theme; main-run 6 and 8 are mixed.
+  - Site foundation (stage 5a, 2026-12-15, `71ecd73`–`fd93c3b`): `web/`, a Next.js static export
+    (TypeScript, Tailwind, hand-rolled SVG, no charting library); `npm test` and `npm run build`
+    run in `web/`. Design system (tokens in `app/globals.css`, `StatCard`, `Section`, `SectionNav`,
+    banner), then sections 1 and 3–7. Decisions, delegated by the author and so ours: engineered is
+    orange with a square, learned is blue with a circle, and links and focus rings use neither;
+    hero layout A; the wording of RQ1–RQ3 (only RQ4 is defined here); the 0.3 and 0.6 cut points
+    behind "weakly/moderately/strongly"; E7 and E8 go in the explanations section; setup numbers are
+    in a plain table, not `StatCard`s; `StatCard` takes several lines beneath, so an interval and a
+    baseline sit together. The build copies the `results/` files listed in `web/lib/sources.json`
+    into the site, so deploying publishes them. Spearman ρ has no chance baseline in the data and
+    shows "not measured"; the E1/E2 run log records no hardware.
+  - Export extension (2026-12-15, `91c837a`, data `e612926`): `accuracy.json` carries each seed's
+    95% interval and `meta.json` a `runs` list (device, base model, date the run log was last
+    committed, which is not the time of the run). The site may read only `web/public/data/`, and
+    neither was there.
+  - Sections 8 and 9 (2026-12-15, `d5fa657`–`6ba98e8`): probing panels with an
+    accuracy/selectivity switch; ClassifSAE against TopK, plus a chi-square row we added; a concept
+    explorer with card A (words first, metrics on request). The dominant-class share is shown beside
+    the class's share of the test set, which compares predicted with true labels; the card says so.
+    Never-active concepts are listed in one line.
+  - Sections 10–14 and README (2026-12-15, `3eeb94e`–`bb58617`): the audit shows "not measured";
+    `README.md` covers phase 2, the site and the runtimes. Drafted by Claude: the finding sentence
+    (the author then asked Claude to settle it; checked against `results/`) and the prose of the
+    explanations and limitations sections, which the author had meant to write and has not yet
+    confirmed. The Le Bail et al. (2026) reference comes from its ACL Anthology page
+    (`2026.findings-eacl.129`). Anomalies: the site's first reproduction commands left out
+    `--m 384` for `src.sae` (the code default, 768, is the run that failed) and `--sample 200` for
+    the sampled attributions and `src.rq4_overlap`; the first finding sentence read as if the
+    chi-square comparison used the revised reviews, and it used the original ones.
+  - Animation removed (2026-12-15, `3c4f590`): the "Watch the explainer" button, the section and
+    its two stub files are gone, so the site has thirteen sections and those after the first are
+    numbered one lower than in the stage prompts. Reverting that commit restores them.
+  - Deployed (2026-12-15, address recorded in `d33fe04`):
+    <https://featurelens-livid.vercel.app>, public, project `featurelens` on the author's Vercel
+    account. The built `web/out` was uploaded with the Vercel CLI, so the project is not linked to
+    GitHub and a push does not redeploy it. The installed CLI (32.4.1) could not log in from the
+    session; `npx vercel@latest login` could.
   - Every re-evaluation reproduced the existing rows and figures unchanged. Weights are local only
     (`models/` is git-ignored); E3 was trained on GPU, so a rerun may not be bitwise identical.
   - Environment: `torch` was found uninstalled from `.venv` mid-session (cause unknown) and was
@@ -538,36 +576,17 @@ Keep this section up to date. Change it in the same commit as the work it descri
   and one original is shared between train and dev (ids and counts in `results/dataset_summary.json`);
   nothing has been dropped.
 - **Remote:** private GitHub repository `arnab326/feature-engineering-to-feature-learning`, `master`
-  pushed up to the stage 4 export and the concept names (2026-12-15). The tag `phase2-lenses-complete`
-  sits at `c46e208`, before F4 and F6–F9. The status commit `a4a4d5a` is titled "after track A" but
-  holds all three tracks. The remote feature branches are gone. Cloning it from Colab needs a
-  read-only token.
-- Site stage 5a (2026-12-15, `71ecd73`–`fd93c3b`): `web/`, a Next.js static export (Tailwind,
-  hand-rolled SVG, no charting library). Design system, all fourteen section files and sections
-  1 and 3–7; 2 (animation) and 8–14 are stubs. `npm test` and `npm run build` in `web/`. The build
-  copies the `results/` files listed in `web/lib/sources.json` into the site, so deploying publishes
-  them. The export now also carries per-seed accuracy intervals and `meta.runs` (`91c837a`,
-  `e612926`). Ours, and to check against the report: the wording of RQ1–RQ3, the 0.3 and 0.6 cut
-  points behind "weakly/moderately/strongly", and hero layout A. The hero's finding sentence is
-  still `[INSERT]`, for the author. Spearman ρ has no chance baseline in the data and shows "not
-  measured". Hardware for E1/E2 is not in their run log. Not pushed, not deployed.
-- Site stage 5b and README (2026-12-15, `b5b0673`, `6ba98e8`, `3eeb94e`): sections 8–14 are built;
-  only section 2, the animation, is a stub. `README.md` now covers phase 2, the site and the
-  runtimes. Drafted by Claude: the hero's finding sentence (the author then asked Claude to settle
-  it; checked against `results/`) and the prose of sections 11 and 12, still to be confirmed. The
-  Le Bail et al. (2026) reference was filled in from its ACL Anthology page
-  (`2026.findings-eacl.129`). Not deployed.
-- **Next:** the author checks the drafted prose, the RQ1–RQ3 wording and the concept names against
-  `results/concepts.json`; deploy; then the animation (5c), which needs the storyboard;
-  then the rest of the close-out (6). The hand annotation in `results/error_samples.md` is being
-  skipped for now, so its cause column stays empty.
-- Animation removed from the site (2026-12-15): the author is not building it now and may if
-  tokens are left. The "Watch the explainer" button, the section and its two stub files are gone,
-  so the site shows thirteen sections and the numbers above from 3 upwards are one higher than in
-  the site's menu. To restore them, revert that commit. This replaces "section 2 is a stub" above.
-- Deployed (2026-12-15): <https://featurelens-livid.vercel.app>, public, project `featurelens` on the
-  author's Vercel account, uploaded as the built `web/out` with the Vercel CLI. It is not linked to
-  GitHub, so a push does not redeploy it. This replaces "Not deployed" above.
+  pushed up to the deployed site's address, `d33fe04` (2026-12-15). The tag
+  `phase2-lenses-complete` sits at `c46e208`, before F4 and F6–F9. The status commit `a4a4d5a` is
+  titled "after track A" but holds all three tracks. The remote feature branches are gone. Cloning
+  it from Colab needs a read-only token.
+- **Next:** the author checks the drafted prose, the finding sentence, the RQ1–RQ3 wording and the
+  concept names against `results/concepts.json`, and redeploys after any change; then the rest of
+  the close-out (6), whose audit so far covered tracked data and model files, secrets, banned
+  wording and the layer count, not leakage or hard-coded values. The animation (5c) only if there is
+  budget left; its storyboard is in the author's Plan v2 document, not in this repository. The hand
+  annotation in `results/error_samples.md` is being skipped for now, so its cause column stays
+  empty.
 - **Blocked on:** nothing
 - **Open decision:** whether to keep the duplicated and unchanged reviews (kept for now)
 - **Deep model:** DistilBERT fine-tuning; the step-down to frozen embeddings never fired and is no
