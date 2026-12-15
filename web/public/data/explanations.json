@@ -1,0 +1,263 @@
+{
+  "status": "measured",
+  "edit_overlap": [
+    {
+      "model": "linear_bigram",
+      "method": "contribution",
+      "k": 5,
+      "overlap": 0.36,
+      "chance": 0.1147594399,
+      "n_documents": 20
+    },
+    {
+      "model": "linear_bigram",
+      "method": "contribution",
+      "k": 10,
+      "overlap": 0.3626190476,
+      "chance": 0.126031469,
+      "n_documents": 20
+    },
+    {
+      "model": "distilbert",
+      "method": "integrated_gradients",
+      "k": 5,
+      "overlap": 0.38,
+      "chance": 0.1149528127,
+      "n_documents": 20
+    },
+    {
+      "model": "distilbert",
+      "method": "integrated_gradients",
+      "k": 10,
+      "overlap": 0.3086507937,
+      "chance": 0.1262463276,
+      "n_documents": 20
+    },
+    {
+      "model": "linear_bigram",
+      "method": "occlusion",
+      "k": 5,
+      "overlap": 0.32,
+      "chance": 0.1147594399,
+      "n_documents": 20
+    },
+    {
+      "model": "linear_bigram",
+      "method": "occlusion",
+      "k": 10,
+      "overlap": 0.2754761905,
+      "chance": 0.126031469,
+      "n_documents": 20
+    },
+    {
+      "model": "distilbert",
+      "method": "occlusion",
+      "k": 5,
+      "overlap": 0.37,
+      "chance": 0.1149528127,
+      "n_documents": 20
+    },
+    {
+      "model": "distilbert",
+      "method": "occlusion",
+      "k": 10,
+      "overlap": 0.296984127,
+      "chance": 0.1262463276,
+      "n_documents": 20
+    }
+  ],
+  "faithfulness": [
+    {
+      "model": "linear_bigram",
+      "method": "contribution",
+      "k_label": "1",
+      "comprehensiveness": 0.0359979933,
+      "sufficiency": -0.181807895,
+      "n_documents": 20
+    },
+    {
+      "model": "linear_bigram",
+      "method": "contribution",
+      "k_label": "5",
+      "comprehensiveness": 0.1369496897,
+      "sufficiency": -0.2089033386,
+      "n_documents": 20
+    },
+    {
+      "model": "linear_bigram",
+      "method": "contribution",
+      "k_label": "10",
+      "comprehensiveness": 0.2258881294,
+      "sufficiency": -0.2151076436,
+      "n_documents": 20
+    },
+    {
+      "model": "linear_bigram",
+      "method": "contribution",
+      "k_label": "20%",
+      "comprehensiveness": 0.5058531972,
+      "sufficiency": -0.2175963427,
+      "n_documents": 20
+    },
+    {
+      "model": "distilbert",
+      "method": "integrated_gradients",
+      "k_label": "1",
+      "comprehensiveness": 0.0427681178,
+      "sufficiency": 0.2029203787,
+      "n_documents": 20
+    },
+    {
+      "model": "distilbert",
+      "method": "integrated_gradients",
+      "k_label": "5",
+      "comprehensiveness": 0.1230593175,
+      "sufficiency": 0.0551185012,
+      "n_documents": 20
+    },
+    {
+      "model": "distilbert",
+      "method": "integrated_gradients",
+      "k_label": "10",
+      "comprehensiveness": 0.2032386377,
+      "sufficiency": 0.0071252584,
+      "n_documents": 20
+    },
+    {
+      "model": "distilbert",
+      "method": "integrated_gradients",
+      "k_label": "20%",
+      "comprehensiveness": 0.3426466852,
+      "sufficiency": -0.0174585938,
+      "n_documents": 20
+    },
+    {
+      "model": "linear_bigram",
+      "method": "occlusion",
+      "k_label": "1",
+      "comprehensiveness": 0.0368601183,
+      "sufficiency": -0.1858551917,
+      "n_documents": 20
+    },
+    {
+      "model": "linear_bigram",
+      "method": "occlusion",
+      "k_label": "5",
+      "comprehensiveness": 0.1373215891,
+      "sufficiency": -0.2000715542,
+      "n_documents": 20
+    },
+    {
+      "model": "linear_bigram",
+      "method": "occlusion",
+      "k_label": "10",
+      "comprehensiveness": 0.2260578311,
+      "sufficiency": -0.2140434822,
+      "n_documents": 20
+    },
+    {
+      "model": "linear_bigram",
+      "method": "occlusion",
+      "k_label": "20%",
+      "comprehensiveness": 0.4847877163,
+      "sufficiency": -0.2177055295,
+      "n_documents": 20
+    },
+    {
+      "model": "distilbert",
+      "method": "occlusion",
+      "k_label": "1",
+      "comprehensiveness": 0.0828677028,
+      "sufficiency": 0.202612333,
+      "n_documents": 20
+    },
+    {
+      "model": "distilbert",
+      "method": "occlusion",
+      "k_label": "5",
+      "comprehensiveness": 0.2429839954,
+      "sufficiency": 0.0145725891,
+      "n_documents": 20
+    },
+    {
+      "model": "distilbert",
+      "method": "occlusion",
+      "k_label": "10",
+      "comprehensiveness": 0.3671050742,
+      "sufficiency": -0.0348922908,
+      "n_documents": 20
+    },
+    {
+      "model": "distilbert",
+      "method": "occlusion",
+      "k_label": "20%",
+      "comprehensiveness": 0.5594240949,
+      "sufficiency": -0.0734107465,
+      "n_documents": 20
+    },
+    {
+      "model": "linear_bigram",
+      "method": "random",
+      "k_label": "1",
+      "comprehensiveness": -0.0001646488,
+      "sufficiency": 0.2395950355,
+      "n_documents": 20
+    },
+    {
+      "model": "linear_bigram",
+      "method": "random",
+      "k_label": "5",
+      "comprehensiveness": 0.0036298514,
+      "sufficiency": 0.2027798047,
+      "n_documents": 20
+    },
+    {
+      "model": "linear_bigram",
+      "method": "random",
+      "k_label": "10",
+      "comprehensiveness": 0.0061124353,
+      "sufficiency": 0.1944592235,
+      "n_documents": 20
+    },
+    {
+      "model": "linear_bigram",
+      "method": "random",
+      "k_label": "20%",
+      "comprehensiveness": 0.0201228463,
+      "sufficiency": 0.1375374094,
+      "n_documents": 20
+    },
+    {
+      "model": "distilbert",
+      "method": "random",
+      "k_label": "1",
+      "comprehensiveness": 0.0016366702,
+      "sufficiency": 0.3691411632,
+      "n_documents": 20
+    },
+    {
+      "model": "distilbert",
+      "method": "random",
+      "k_label": "5",
+      "comprehensiveness": 0.0046387224,
+      "sufficiency": 0.3274450714,
+      "n_documents": 20
+    },
+    {
+      "model": "distilbert",
+      "method": "random",
+      "k_label": "10",
+      "comprehensiveness": 0.0024770165,
+      "sufficiency": 0.2957946941,
+      "n_documents": 20
+    },
+    {
+      "model": "distilbert",
+      "method": "random",
+      "k_label": "20%",
+      "comprehensiveness": 0.0359186161,
+      "sufficiency": 0.1909547348,
+      "n_documents": 20
+    }
+  ]
+}

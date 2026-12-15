@@ -1,0 +1,4314 @@
+{
+  "status": "measured",
+  "dataset": "ag_news",
+  "split": "test",
+  "seed": 13,
+  "n_documents": 2000,
+  "encoder": "sentence-transformers/all-MiniLM-L6-v2@1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "top_words": 10,
+  "min_word_documents": 3,
+  "activation_rule": "activation above zero",
+  "concept_sim_source": "Le Bail et al. (2026), Eq. 5",
+  "saes": [
+    {
+      "name": "classifsae_lambda1",
+      "main": true,
+      "settings": {
+        "model": "classifsae",
+        "k": 10,
+        "m": 384,
+        "gamma": 0.1,
+        "recon_weight": 0.01,
+        "lambda_cls": 1.0,
+        "sparse_weight": 0.01,
+        "aux_weight": 0.03125,
+        "aux_k": 384,
+        "dead_after": 10000,
+        "lr": 5e-05,
+        "final_lr_ratio": 0.01,
+        "batch_size": 500,
+        "epochs": 1000,
+        "seed": 13
+      },
+      "racc": {
+        "agreement_with_model": 0.981,
+        "agreement_with_model_baseline_majority": 0.2665,
+        "accuracy": 0.909,
+        "accuracy_baseline_full_model": 0.914
+      },
+      "full_reconstruction_agreement": 0.9865,
+      "summary": {
+        "n_concepts": 20,
+        "n_never_active": 5,
+        "flip_rate": 0.03462317929826981,
+        "flip_rate_n": 15,
+        "flip_rate_baseline_random_latent": 0.013964045805023442,
+        "flip_rate_baseline_random_latent_n": 15,
+        "concept_sim": 0.12044378070246935,
+        "concept_sim_n": 15,
+        "concept_sim_baseline_random_documents": 0.049622916270274896,
+        "concept_sim_baseline_random_documents_n": 15,
+        "chi2_overlap": 0.22000000000000003,
+        "chi2_overlap_n": 15,
+        "chi2_overlap_baseline_chance": 0.00202420954617222,
+        "chi2_overlap_baseline_chance_n": 15,
+        "chi2_overlap_baseline_other_classes": 0.006666666666666666,
+        "chi2_overlap_baseline_other_classes_n": 15
+      },
+      "concepts": [
+        {
+          "name": null,
+          "id": 0,
+          "n_active": 261,
+          "dominant_class": "world",
+          "flip_rate": 0.007662835249042145,
+          "flip_rate_baseline_random_latent": 0.0,
+          "n_flipped": 2,
+          "n_baseline_documents": 261,
+          "concept_sim": 0.11767418133979558,
+          "concept_sim_baseline_random_documents": 0.04949572159188485,
+          "enriched_words": [
+            {
+              "word": "arafat",
+              "log_odds": 5.577153964713576,
+              "active_documents": 18,
+              "other_documents": 0
+            },
+            {
+              "word": "yasser",
+              "log_odds": 5.577153964713576,
+              "active_documents": 18,
+              "other_documents": 0
+            },
+            {
+              "word": "blair",
+              "log_odds": 5.317238242569726,
+              "active_documents": 14,
+              "other_documents": 0
+            },
+            {
+              "word": "democracy",
+              "log_odds": 4.874380725043022,
+              "active_documents": 9,
+              "other_documents": 0
+            },
+            {
+              "word": "iran",
+              "log_odds": 4.759202515616974,
+              "active_documents": 8,
+              "other_documents": 0
+            },
+            {
+              "word": "cooperation",
+              "log_odds": 4.312119602779543,
+              "active_documents": 5,
+              "other_documents": 0
+            },
+            {
+              "word": "labour",
+              "log_odds": 4.312119602779543,
+              "active_documents": 5,
+              "other_documents": 0
+            },
+            {
+              "word": "pyongyang",
+              "log_odds": 4.312119602779543,
+              "active_documents": 5,
+              "other_documents": 0
+            },
+            {
+              "word": "summit",
+              "log_odds": 4.312119602779543,
+              "active_documents": 5,
+              "other_documents": 0
+            },
+            {
+              "word": "islamabad",
+              "log_odds": 4.107557851824425,
+              "active_documents": 4,
+              "other_documents": 0
+            }
+          ],
+          "chi2_overlap": 0.3,
+          "chi2_overlap_baseline_chance": 0.0020242095461722198,
+          "chi2_overlap_baseline_other_classes": 0.0,
+          "dominant_class_share": 0.9770114942528736,
+          "examples": [
+            {
+              "id": 3479,
+              "activation": 7.210339069366455,
+              "predicted": 0,
+              "gold": 0,
+              "text": "Chirac 's tour of China magnifies partnership Dialogue between China and France, two countries which highly value cultural diversity and pluralism in international politics, is no doubt conducive to world peace."
+            },
+            {
+              "id": 4637,
+              "activation": 7.206489562988281,
+              "predicted": 0,
+              "gold": 0,
+              "text": "In Asia, Powell defends N. Korea policy SEOUL -- Secretary of State Colin L. Powell yesterday sought to fend off complaints from key partners in the effort to end North Korea's nuclear programs that the Bush administration has not been sufficiently creative or willing to compromise in the negotiations."
+            },
+            {
+              "id": 4538,
+              "activation": 7.028669357299805,
+              "predicted": 0,
+              "gold": 0,
+              "text": "Unprecedented Peril Forces Tough Calls Like the \"war on terrorism,\" which it often intersected, President Bush's efforts against nuclear proliferation has followed many paths."
+            },
+            {
+              "id": 3388,
+              "activation": 6.8039069175720215,
+              "predicted": 0,
+              "gold": 0,
+              "text": "US Cautious On Progress Toward Enriching Uranium The United States is responding carefully to Iran 's announcement that it has taken a major step toward enriching uranium, a key ingredient in nuclear weapons."
+            },
+            {
+              "id": 7179,
+              "activation": 6.723110198974609,
+              "predicted": 0,
+              "gold": 0,
+              "text": "No Peace Until S.Korea Explains Atomic Tests-North SEOUL (Reuters) - North Korea will not dismantle its nuclear programs or improve ties with South Korea until questions about the South's nuclear experiments are clearly answered, Pyongyang said on Sunday."
+            }
+          ]
+        },
+        {
+          "name": null,
+          "id": 1,
+          "n_active": 289,
+          "dominant_class": "sci_tech",
+          "flip_rate": 0.01730103806228374,
+          "flip_rate_baseline_random_latent": 0.020761245674740483,
+          "n_flipped": 5,
+          "n_baseline_documents": 289,
+          "concept_sim": 0.1429547585775711,
+          "concept_sim_baseline_random_documents": 0.04929421902497302,
+          "enriched_words": [
+            {
+              "word": "yahoo",
+              "log_odds": 4.951201614532051,
+              "active_documents": 11,
+              "other_documents": 0
+            },
+            {
+              "word": "spam",
+              "log_odds": 4.509497108485955,
+              "active_documents": 7,
+              "other_documents": 0
+            },
+            {
+              "word": "voip",
+              "log_odds": 4.509497108485955,
+              "active_documents": 7,
+              "other_documents": 0
+            },
+            {
+              "word": "hewlett",
+              "log_odds": 4.36286269226397,
+              "active_documents": 6,
+              "other_documents": 0
+            },
+            {
+              "word": "msft",
+              "log_odds": 4.36286269226397,
+              "active_documents": 6,
+              "other_documents": 0
+            },
+            {
+              "word": "packard",
+              "log_odds": 4.36286269226397,
+              "active_documents": 6,
+              "other_documents": 0
+            },
+            {
+              "word": "application",
+              "log_odds": 4.192287477202225,
+              "active_documents": 5,
+              "other_documents": 0
+            },
+            {
+              "word": "newsfactor",
+              "log_odds": 4.192287477202225,
+              "active_documents": 5,
+              "other_documents": 0
+            },
+            {
+              "word": "ballmer",
+              "log_odds": 3.9881080062103953,
+              "active_documents": 4,
+              "other_documents": 0
+            },
+            {
+              "word": "define",
+              "log_odds": 3.9881080062103953,
+              "active_documents": 4,
+              "other_documents": 0
+            }
+          ],
+          "chi2_overlap": 0.0,
+          "chi2_overlap_baseline_chance": 0.0020242095461722198,
+          "chi2_overlap_baseline_other_classes": 0.0,
+          "dominant_class_share": 0.8477508650519031,
+          "examples": [
+            {
+              "id": 5435,
+              "activation": 9.945300102233887,
+              "predicted": 3,
+              "gold": 3,
+              "text": "Patron Saint of the Nerds St. Expedite might not even be a true saint, but that doesn't stop programmers and job seekers from asking for his help. Michelle Delio reports from New Orleans."
+            },
+            {
+              "id": 7366,
+              "activation": 9.880064964294434,
+              "predicted": 3,
+              "gold": 3,
+              "text": "Judge Rejects Md. Anti-Spam Statute A Montgomery County judge has ruled that Maryland's anti-spam law is unconstitutional because it seeks to regulate business transactions beyond the state's borders."
+            },
+            {
+              "id": 435,
+              "activation": 9.695068359375,
+              "predicted": 3,
+              "gold": 3,
+              "text": "Does Nick Carr matter? Strategybusiness concludes that a controversial new book on the strategic value of information technology is flawed--but correct."
+            },
+            {
+              "id": 1888,
+              "activation": 9.492889404296875,
+              "predicted": 3,
+              "gold": 3,
+              "text": "BEA's new product chief regroups The first new face after a company shake-up says BEA products will use the advanced research left by departed technology gurus."
+            },
+            {
+              "id": 5139,
+              "activation": 9.324652671813965,
+              "predicted": 3,
+              "gold": 3,
+              "text": "Convicted spammer gets nine years in slammer A brother and sister have been convicted of three felony charges of sending thousands of junk e-mails; one of them was sentenced to nine years in prison, the other was fined $7,500."
+            }
+          ]
+        },
+        {
+          "name": null,
+          "id": 2,
+          "n_active": 0,
+          "dominant_class": null,
+          "flip_rate": null,
+          "flip_rate_baseline_random_latent": null,
+          "n_flipped": 0,
+          "n_baseline_documents": 0,
+          "concept_sim": null,
+          "concept_sim_baseline_random_documents": null,
+          "enriched_words": [],
+          "chi2_overlap": null,
+          "chi2_overlap_baseline_chance": 0.0020242095461722198,
+          "chi2_overlap_baseline_other_classes": null,
+          "examples": []
+        },
+        {
+          "name": null,
+          "id": 3,
+          "n_active": 354,
+          "dominant_class": "sci_tech",
+          "flip_rate": 0.03672316384180791,
+          "flip_rate_baseline_random_latent": 0.002824858757062147,
+          "n_flipped": 13,
+          "n_baseline_documents": 354,
+          "concept_sim": 0.12424675521500371,
+          "concept_sim_baseline_random_documents": 0.049238804013405135,
+          "enriched_words": [
+            {
+              "word": "linux",
+              "log_odds": 5.406429731490829,
+              "active_documents": 22,
+              "other_documents": 0
+            },
+            {
+              "word": "server",
+              "log_odds": 5.078390570930569,
+              "active_documents": 16,
+              "other_documents": 0
+            },
+            {
+              "word": "nasa",
+              "log_odds": 5.0129203593028135,
+              "active_documents": 15,
+              "other_documents": 0
+            },
+            {
+              "word": "computers",
+              "log_odds": 4.943287806213325,
+              "active_documents": 14,
+              "other_documents": 0
+            },
+            {
+              "word": "browser",
+              "log_odds": 4.8688962888099026,
+              "active_documents": 13,
+              "other_documents": 0
+            },
+            {
+              "word": "ipod",
+              "log_odds": 4.702714206083163,
+              "active_documents": 11,
+              "other_documents": 0
+            },
+            {
+              "word": "dell",
+              "log_odds": 4.608835449086127,
+              "active_documents": 10,
+              "other_documents": 0
+            },
+            {
+              "word": "servers",
+              "log_odds": 4.608835449086127,
+              "active_documents": 10,
+              "other_documents": 0
+            },
+            {
+              "word": "space",
+              "log_odds": 4.599362261972381,
+              "active_documents": 29,
+              "other_documents": 1
+            },
+            {
+              "word": "ibm",
+              "log_odds": 4.441436558497049,
+              "active_documents": 25,
+              "other_documents": 1
+            }
+          ],
+          "chi2_overlap": 0.7,
+          "chi2_overlap_baseline_chance": 0.0020242095461722198,
+          "chi2_overlap_baseline_other_classes": 0.0,
+          "dominant_class_share": 0.9661016949152542,
+          "examples": [
+            {
+              "id": 7194,
+              "activation": 10.450140953063965,
+              "predicted": 3,
+              "gold": 3,
+              "text": "Sony takes on Nintendo in portable game console market with PSP (AFP) AFP - Sony launched a frontal assault on Nintendo's domination of the portable game console market by kicking off Japan sales of its new PlayStation Portable (PSP), drawing huge lines in Tokyo."
+            },
+            {
+              "id": 6686,
+              "activation": 10.442521095275879,
+              "predicted": 3,
+              "gold": 3,
+              "text": "New Rainbow Six Franchise for Spring 2005 SAN FRANCISCO, CA - November 30, 2004 -Ubisoft, one of the world 's largest video game publishers, today announced its plans to launch the next installment in the Tom Clancy 's Rainbow SixR franchise for the Sony PlayStationR2 computer entertainment system"
+            },
+            {
+              "id": 2294,
+              "activation": 10.207935333251953,
+              "predicted": 3,
+              "gold": 3,
+              "text": "REVIEW: New IMac G5 Short on Extras (AP) AP - For six years, iMacs have set the standard for the PC industry with eye-popping designs, clever utilization of space and leaps forward in usability. Lately, though, Apple Computer Inc. seems to be making more waves with iPod music players than its venerable consumer PCs."
+            },
+            {
+              "id": 4742,
+              "activation": 10.14513874053955,
+              "predicted": 3,
+              "gold": 3,
+              "text": "Game on as Sony puts 100 tag on PSP system SONY is going head-to-head with Nintendo in the battle for the handheld games console market. The company will price its long-awaited PlayStation Portable (PSP) at about 100 for its launch in Japan, when"
+            },
+            {
+              "id": 2692,
+              "activation": 9.970223426818848,
+              "predicted": 3,
+              "gold": 3,
+              "text": "Russia Next to get Windows XP Starter Edition The Windows XP Starter Edition Pilot program has expanded to add a fourth country, Russia, which now becomes the fourth market to join Thailand, Malaysia and Indonesia."
+            }
+          ]
+        },
+        {
+          "name": null,
+          "id": 4,
+          "n_active": 261,
+          "dominant_class": "business",
+          "flip_rate": 0.06130268199233716,
+          "flip_rate_baseline_random_latent": 0.0,
+          "n_flipped": 16,
+          "n_baseline_documents": 261,
+          "concept_sim": 0.127022033787391,
+          "concept_sim_baseline_random_documents": 0.05046785243888733,
+          "enriched_words": [
+            {
+              "word": "economy",
+              "log_odds": 5.317238242569726,
+              "active_documents": 14,
+              "other_documents": 0
+            },
+            {
+              "word": "currency",
+              "log_odds": 4.6301023597036295,
+              "active_documents": 7,
+              "other_documents": 0
+            },
+            {
+              "word": "opec",
+              "log_odds": 4.6301023597036295,
+              "active_documents": 7,
+              "other_documents": 0
+            },
+            {
+              "word": "yukos",
+              "log_odds": 4.6301023597036295,
+              "active_documents": 7,
+              "other_documents": 0
+            },
+            {
+              "word": "steel",
+              "log_odds": 4.483079942409773,
+              "active_documents": 6,
+              "other_documents": 0
+            },
+            {
+              "word": "boosted",
+              "log_odds": 4.312119602779543,
+              "active_documents": 5,
+              "other_documents": 0
+            },
+            {
+              "word": "treasury",
+              "log_odds": 4.312119602779543,
+              "active_documents": 5,
+              "other_documents": 0
+            },
+            {
+              "word": "oil",
+              "log_odds": 4.225838200886592,
+              "active_documents": 53,
+              "other_documents": 6
+            },
+            {
+              "word": "economists",
+              "log_odds": 4.107557851824425,
+              "active_documents": 4,
+              "other_documents": 0
+            },
+            {
+              "word": "gdp",
+              "log_odds": 4.107557851824425,
+              "active_documents": 4,
+              "other_documents": 0
+            }
+          ],
+          "chi2_overlap": 0.2,
+          "chi2_overlap_baseline_chance": 0.0020242095461722198,
+          "chi2_overlap_baseline_other_classes": 0.0,
+          "dominant_class_share": 0.9578544061302682,
+          "examples": [
+            {
+              "id": 6583,
+              "activation": 16.94794464111328,
+              "predicted": 2,
+              "gold": 2,
+              "text": "Philippines GDP grows 6.3 on strong exports The Philippine economy continued to grow robustly in the third quarter despite rising consumer prices, with the gross domestic product expanding by 6.3 per cent from a year ago"
+            },
+            {
+              "id": 1123,
+              "activation": 16.734333038330078,
+              "predicted": 2,
+              "gold": 2,
+              "text": "Indian inflation peaks on imports Indian inflation hits its highest level in more than three years, boosted by increasing energy and food costs."
+            },
+            {
+              "id": 4941,
+              "activation": 16.481470108032227,
+              "predicted": 2,
+              "gold": 2,
+              "text": "Singapore 's unemployment rate eases to 3.4 as economy expands SINGAPORE : Singapore 's unemployment rate has fallen to its lowest level in five years on the back of strong economic growth in the first half of the year, the government said Monday."
+            },
+            {
+              "id": 4133,
+              "activation": 16.2847957611084,
+              "predicted": 2,
+              "gold": 2,
+              "text": "Oil Eases Again as Fuel Costs Hit Economy (Reuters) Reuters - Oil prices ended lower on Tuesday on signs that high energy costs are slowing the economic growth that has fueled this year's sharp increase in world oil consumption."
+            },
+            {
+              "id": 3084,
+              "activation": 15.711806297302246,
+              "predicted": 2,
+              "gold": 2,
+              "text": "150,000 new jobs expected The economy probably added 150,000 jobs in September and the unemployment rate held steady at 5.4, a three-year low, according to a survey of economists."
+            }
+          ]
+        },
+        {
+          "name": null,
+          "id": 5,
+          "n_active": 285,
+          "dominant_class": "business",
+          "flip_rate": 0.03508771929824561,
+          "flip_rate_baseline_random_latent": 0.014035087719298246,
+          "n_flipped": 10,
+          "n_baseline_documents": 285,
+          "concept_sim": 0.13273875535546817,
+          "concept_sim_baseline_random_documents": 0.04935349082673614,
+          "enriched_words": [
+            {
+              "word": "accounting",
+              "log_odds": 4.654852273168232,
+              "active_documents": 8,
+              "other_documents": 0
+            },
+            {
+              "word": "kmart",
+              "log_odds": 4.5260920040333765,
+              "active_documents": 7,
+              "other_documents": 0
+            },
+            {
+              "word": "mart",
+              "log_odds": 4.208781410134124,
+              "active_documents": 5,
+              "other_documents": 0
+            },
+            {
+              "word": "mutual",
+              "log_odds": 4.208781410134124,
+              "active_documents": 5,
+              "other_documents": 0
+            },
+            {
+              "word": "rental",
+              "log_odds": 4.208781410134124,
+              "active_documents": 5,
+              "other_documents": 0
+            },
+            {
+              "word": "wal",
+              "log_odds": 4.208781410134124,
+              "active_documents": 5,
+              "other_documents": 0
+            },
+            {
+              "word": "delayed",
+              "log_odds": 4.00455199205498,
+              "active_documents": 4,
+              "other_documents": 0
+            },
+            {
+              "word": "initial",
+              "log_odds": 4.00455199205498,
+              "active_documents": 4,
+              "other_documents": 0
+            },
+            {
+              "word": "sears",
+              "log_odds": 4.00455199205498,
+              "active_documents": 4,
+              "other_documents": 0
+            },
+            {
+              "word": "regulators",
+              "log_odds": 3.9558386862410297,
+              "active_documents": 12,
+              "other_documents": 1
+            }
+          ],
+          "chi2_overlap": 0.0,
+          "chi2_overlap_baseline_chance": 0.0020242095461722198,
+          "chi2_overlap_baseline_other_classes": 0.0,
+          "dominant_class_share": 0.9614035087719298,
+          "examples": [
+            {
+              "id": 1419,
+              "activation": 7.547379970550537,
+              "predicted": 2,
+              "gold": 2,
+              "text": "Quattrone gets 18 months in prison Frank Quattrone, who rose to investment banking stardom during the dot.com boom, was sentenced to 18 months in a federal prison camp in Lompoc, Calif."
+            },
+            {
+              "id": 619,
+              "activation": 7.29136323928833,
+              "predicted": 2,
+              "gold": 2,
+              "text": "An insurer sees the light Snoopy has left the building. Well, almost. MetLife Inc. , the insurance giant that employs Charlie Brown's dog in ads, is close to completing a deal to sell its State Street Research and Management investment arm to BlackRock Inc. for about $400 million. Everyone involved will be better off for it."
+            },
+            {
+              "id": 5374,
+              "activation": 7.055781364440918,
+              "predicted": 2,
+              "gold": 2,
+              "text": "AOL Plans Revamp, Shake Up Management - Reports The America Online unit of Time Warner Inc. (TWX.N: Quote, Profile, Research) is reorganizing itself into four operational units to improve decision making, the Wall Street Journal and the Washington Post reported on Tuesday."
+            },
+            {
+              "id": 2795,
+              "activation": 6.95076322555542,
+              "predicted": 2,
+              "gold": 2,
+              "text": "Cendant to Buy Orbitz for $1.25 Billion CHICAGO (Reuters) - Travel and real estate heavyweight Cendant Corp. on Wednesday said it will buy travel Web site Orbitz Inc. for about $1.25 billion, making it the second-largest competitor in the online travel industry."
+            },
+            {
+              "id": 2440,
+              "activation": 6.867824554443359,
+              "predicted": 2,
+              "gold": 2,
+              "text": "Morningstar Faces Possible SEC Lawsuit NEW YORK (Reuters) - U.S. securities regulators may file suit against Morningstar Inc., a provider of mutual fund and stock research, over incorrect data it published about a mutual fund, the company said on Friday."
+            }
+          ]
+        },
+        {
+          "name": null,
+          "id": 6,
+          "n_active": 224,
+          "dominant_class": "sci_tech",
+          "flip_rate": 0.044642857142857144,
+          "flip_rate_baseline_random_latent": 0.03125,
+          "n_flipped": 10,
+          "n_baseline_documents": 224,
+          "concept_sim": 0.07234068322067488,
+          "concept_sim_baseline_random_documents": 0.0498113558708558,
+          "enriched_words": [
+            {
+              "word": "warming",
+              "log_odds": 4.808251766034553,
+              "active_documents": 7,
+              "other_documents": 0
+            },
+            {
+              "word": "copyright",
+              "log_odds": 4.283727297910401,
+              "active_documents": 4,
+              "other_documents": 0
+            },
+            {
+              "word": "ebay",
+              "log_odds": 4.283727297910401,
+              "active_documents": 4,
+              "other_documents": 0
+            },
+            {
+              "word": "environmental",
+              "log_odds": 4.283727297910401,
+              "active_documents": 4,
+              "other_documents": 0
+            },
+            {
+              "word": "fossil",
+              "log_odds": 4.283727297910401,
+              "active_documents": 4,
+              "other_documents": 0
+            },
+            {
+              "word": "ancient",
+              "log_odds": 4.027887975031206,
+              "active_documents": 3,
+              "other_documents": 0
+            },
+            {
+              "word": "birthday",
+              "log_odds": 4.027887975031206,
+              "active_documents": 3,
+              "other_documents": 0
+            },
+            {
+              "word": "brain",
+              "log_odds": 4.027887975031206,
+              "active_documents": 3,
+              "other_documents": 0
+            },
+            {
+              "word": "denial",
+              "log_odds": 4.027887975031206,
+              "active_documents": 3,
+              "other_documents": 0
+            },
+            {
+              "word": "frequency",
+              "log_odds": 4.027887975031206,
+              "active_documents": 3,
+              "other_documents": 0
+            }
+          ],
+          "chi2_overlap": 0.0,
+          "chi2_overlap_baseline_chance": 0.0020242095461722198,
+          "chi2_overlap_baseline_other_classes": 0.0,
+          "dominant_class_share": 0.9017857142857143,
+          "examples": [
+            {
+              "id": 312,
+              "activation": 13.446843147277832,
+              "predicted": 3,
+              "gold": 3,
+              "text": "Dogs in Training to Sniff Out Cancer Experts have trained unwanted dogs into supersniffers that can detect drugs or bombs. Now they're focusing on a new threat \u2014prostate cancer."
+            },
+            {
+              "id": 2336,
+              "activation": 12.818439483642578,
+              "predicted": 3,
+              "gold": 3,
+              "text": "Americans Have Dirty Paws New report gives them a 'C' for hand hygiene HealthDayNews -- Americans are doing a crummy job of keeping their hands clean. They got a \"C\" in hand hygiene in the 2004 Clean Hands Report Card produced by the Soap and Detergent Association..."
+            },
+            {
+              "id": 375,
+              "activation": 12.736469268798828,
+              "predicted": 3,
+              "gold": 3,
+              "text": "Agency reports climate change major problem Rising sea levels, disappearing glaciers in the Alps and more deadly heat waves are coming for Europeans because of global warming, Europes environmental agency warned Wednesday."
+            },
+            {
+              "id": 2248,
+              "activation": 12.437239646911621,
+              "predicted": 3,
+              "gold": 3,
+              "text": "Plan Would Turn Restore Wash. Estuary NISQUALLY NATIONAL WILDLIFE REFUGE, Wash. - A 15-year plan would restore salt marshes and mudflats for migrating salmon at the Nisqually National Wildlife Refuge, more than 100 years after the farmland was drained and diked."
+            },
+            {
+              "id": 3109,
+              "activation": 12.105331420898438,
+              "predicted": 3,
+              "gold": 3,
+              "text": "Coping With the Common Cold By Karen Pallarito, HealthDay Reporter HealthDayNews -- Determined this cold season to nip your sneezing, runny nose and scratchy throat in the bud before those nasty respiratory symptoms sideline you? There's a broad array of cold remedies you might want to try, ranging from over-the-counter preparations to basic ingredients tucked away in your kitchen pantry. So what'll it be? A combination pain reliever and nasal decongestant? Vitamin C and echinacea? Tea with honey? A brimming bowl of chicken soup? It turns out the best advice for dealing with the misery of a cold is the same principle mothers often apply when trying to coax their unruly toddlers to take a nap: Whatever works..."
+            }
+          ]
+        },
+        {
+          "name": null,
+          "id": 7,
+          "n_active": 288,
+          "dominant_class": "sports",
+          "flip_rate": 0.04861111111111111,
+          "flip_rate_baseline_random_latent": 0.006944444444444444,
+          "n_flipped": 14,
+          "n_baseline_documents": 288,
+          "concept_sim": 0.1273754393493053,
+          "concept_sim_baseline_random_documents": 0.04957178880557831,
+          "enriched_words": [
+            {
+              "word": "madrid",
+              "log_odds": 5.334578517499562,
+              "active_documents": 16,
+              "other_documents": 0
+            },
+            {
+              "word": "arsenal",
+              "log_odds": 5.1229588075477395,
+              "active_documents": 13,
+              "other_documents": 0
+            },
+            {
+              "word": "masters",
+              "log_odds": 5.1229588075477395,
+              "active_documents": 13,
+              "other_documents": 0
+            },
+            {
+              "word": "olympics",
+              "log_odds": 5.042374574042191,
+              "active_documents": 12,
+              "other_documents": 0
+            },
+            {
+              "word": "cup",
+              "log_odds": 4.826961575943259,
+              "active_documents": 28,
+              "other_documents": 1
+            },
+            {
+              "word": "olympic",
+              "log_odds": 4.787412071029624,
+              "active_documents": 27,
+              "other_documents": 1
+            },
+            {
+              "word": "cricket",
+              "log_odds": 4.757146256707666,
+              "active_documents": 9,
+              "other_documents": 0
+            },
+            {
+              "word": "striker",
+              "log_odds": 4.757146256707666,
+              "active_documents": 9,
+              "other_documents": 0
+            },
+            {
+              "word": "tennis",
+              "log_odds": 4.757146256707666,
+              "active_documents": 9,
+              "other_documents": 0
+            },
+            {
+              "word": "english",
+              "log_odds": 4.642349189229845,
+              "active_documents": 8,
+              "other_documents": 0
+            }
+          ],
+          "chi2_overlap": 0.3,
+          "chi2_overlap_baseline_chance": 0.0020242095461722198,
+          "chi2_overlap_baseline_other_classes": 0.0,
+          "dominant_class_share": 0.9618055555555556,
+          "examples": [
+            {
+              "id": 1259,
+              "activation": 18.581619262695312,
+              "predicted": 1,
+              "gold": 1,
+              "text": "Button defends F1 decision Britain 's Jenson Button has justified his decision to leave BAR for Williams as the dispute over his future moves towards a conclusion."
+            },
+            {
+              "id": 1145,
+              "activation": 18.046056747436523,
+              "predicted": 1,
+              "gold": 1,
+              "text": "Federer back in Open 's fourth round with masterful performance For most tennis players, having about the same number of clean winners as unforced errors translates into a pretty good performance."
+            },
+            {
+              "id": 2075,
+              "activation": 17.826602935791016,
+              "predicted": 1,
+              "gold": 1,
+              "text": "Safin stops Youzhny for China Open title Marat Safin won the China Open yestereday, beating fellow Russian Mikhail Youzhny, 7-6 (4), 7-5, to claim his first title in two years."
+            },
+            {
+              "id": 4384,
+              "activation": 17.601837158203125,
+              "predicted": 1,
+              "gold": 1,
+              "text": "Agassi bites the dust as Russian Safin sets up final clash with ... MADRID: Marat Safin defeated Andre Agassi 6-3, 7-6 yesterday to book a place in the Madrid Masters final against Argentina 's David Nalbandian."
+            },
+            {
+              "id": 4091,
+              "activation": 17.513031005859375,
+              "predicted": 1,
+              "gold": 1,
+              "text": "Haas, Dent win openers at Madrid Masters Tommy Haas of Germany and Taylor Dent of the United States advanced to the second round of the Madrid Masters after easy wins Tuesday."
+            }
+          ]
+        },
+        {
+          "name": null,
+          "id": 8,
+          "n_active": 302,
+          "dominant_class": "business",
+          "flip_rate": 0.026490066225165563,
+          "flip_rate_baseline_random_latent": 0.009933774834437087,
+          "n_flipped": 8,
+          "n_baseline_documents": 302,
+          "concept_sim": 0.11080594208605016,
+          "concept_sim_baseline_random_documents": 0.04994648883181331,
+          "enriched_words": [
+            {
+              "word": "airways",
+              "log_odds": 4.984773036176874,
+              "active_documents": 12,
+              "other_documents": 0
+            },
+            {
+              "word": "airline",
+              "log_odds": 4.585435128565214,
+              "active_documents": 8,
+              "other_documents": 0
+            },
+            {
+              "word": "arthritis",
+              "log_odds": 4.585435128565214,
+              "active_documents": 8,
+              "other_documents": 0
+            },
+            {
+              "word": "vioxx",
+              "log_odds": 4.585435128565214,
+              "active_documents": 8,
+              "other_documents": 0
+            },
+            {
+              "word": "airport",
+              "log_odds": 4.139981835413325,
+              "active_documents": 5,
+              "other_documents": 0
+            },
+            {
+              "word": "merck",
+              "log_odds": 4.139981835413325,
+              "active_documents": 5,
+              "other_documents": 0
+            },
+            {
+              "word": "airlines",
+              "log_odds": 3.9659811397560207,
+              "active_documents": 13,
+              "other_documents": 1
+            },
+            {
+              "word": "daimlerchrysler",
+              "log_odds": 3.935955432104201,
+              "active_documents": 4,
+              "other_documents": 0
+            },
+            {
+              "word": "drinks",
+              "log_odds": 3.935955432104201,
+              "active_documents": 4,
+              "other_documents": 0
+            },
+            {
+              "word": "painkiller",
+              "log_odds": 3.935955432104201,
+              "active_documents": 4,
+              "other_documents": 0
+            }
+          ],
+          "chi2_overlap": 0.1,
+          "chi2_overlap_baseline_chance": 0.0020242095461722198,
+          "chi2_overlap_baseline_other_classes": 0.0,
+          "dominant_class_share": 0.9370860927152318,
+          "examples": [
+            {
+              "id": 2148,
+              "activation": 11.170741081237793,
+              "predicted": 2,
+              "gold": 2,
+              "text": "Trans-Tasman war hots up AIR New Zealand and Qantas Airways face the prospect of intensifying competition on its trans-Tasman route from other airlines now that a proposed alliance between the pair has been blocked, according to analysts."
+            },
+            {
+              "id": 1395,
+              "activation": 9.668919563293457,
+              "predicted": 2,
+              "gold": 2,
+              "text": "British Airways to shed Qantas londonBritish Airways Plc, Europe 's second-biggest airline, will sell its 18 per cent stake in Qantas Airways Ltd. worth 427 million or about $980 million (Canadian) to cut debt ahead of possible acquisitions in Europe."
+            },
+            {
+              "id": 3134,
+              "activation": 9.587952613830566,
+              "predicted": 2,
+              "gold": 2,
+              "text": "Air Canada shares Shares of the new Air Canada pushed higher as they began trading today, gaining more than 25 percent from their issue price of $20."
+            },
+            {
+              "id": 1341,
+              "activation": 9.459456443786621,
+              "predicted": 2,
+              "gold": 2,
+              "text": "The Discreet Charm of the Very Bourgeois Toy Store? F.A.O. Schwarz may be shuttered and dark, but its catalog is somersaulting back in the direction of well-heeled children and the adults who indulge them."
+            },
+            {
+              "id": 1752,
+              "activation": 9.41628646850586,
+              "predicted": 2,
+              "gold": 2,
+              "text": "5000 rally against James Hardie MORE than 5000 building workers and asbestos victims have rallied outside a general meeting for embattled building products company James Hardie in central Sydney today."
+            }
+          ]
+        },
+        {
+          "name": null,
+          "id": 9,
+          "n_active": 0,
+          "dominant_class": null,
+          "flip_rate": null,
+          "flip_rate_baseline_random_latent": null,
+          "n_flipped": 0,
+          "n_baseline_documents": 0,
+          "concept_sim": null,
+          "concept_sim_baseline_random_documents": null,
+          "enriched_words": [],
+          "chi2_overlap": null,
+          "chi2_overlap_baseline_chance": 0.0020242095461722198,
+          "chi2_overlap_baseline_other_classes": null,
+          "examples": []
+        },
+        {
+          "name": null,
+          "id": 10,
+          "n_active": 6,
+          "dominant_class": "world",
+          "flip_rate": 0.0,
+          "flip_rate_baseline_random_latent": 0.0,
+          "n_flipped": 0,
+          "n_baseline_documents": 6,
+          "concept_sim": 0.17021874756609623,
+          "concept_sim_baseline_random_documents": 0.04553665566395129,
+          "enriched_words": [
+            {
+              "word": "investors",
+              "log_odds": 4.307882377391616,
+              "active_documents": 3,
+              "other_documents": 26
+            },
+            {
+              "word": "stocks",
+              "log_odds": 3.98262189251744,
+              "active_documents": 3,
+              "other_documents": 36
+            },
+            {
+              "word": "month",
+              "log_odds": 3.5354291189585885,
+              "active_documents": 3,
+              "other_documents": 56
+            },
+            {
+              "word": "york",
+              "log_odds": 3.50357785163526,
+              "active_documents": 4,
+              "other_documents": 102
+            },
+            {
+              "word": "new",
+              "log_odds": 3.0211637114457948,
+              "active_documents": 5,
+              "other_documents": 302
+            },
+            {
+              "word": "a",
+              "log_odds": 2.0995861077723035,
+              "active_documents": 6,
+              "other_documents": 1225
+            },
+            {
+              "word": "as",
+              "log_odds": 2.0926300517579755,
+              "active_documents": 4,
+              "other_documents": 362
+            },
+            {
+              "word": "from",
+              "log_odds": 1.843893388784515,
+              "active_documents": 3,
+              "other_documents": 272
+            },
+            {
+              "word": "on",
+              "log_odds": 1.796497509054213,
+              "active_documents": 5,
+              "other_documents": 754
+            },
+            {
+              "word": "in",
+              "log_odds": 1.2029679955139132,
+              "active_documents": 5,
+              "other_documents": 1045
+            }
+          ],
+          "chi2_overlap": 0.1,
+          "chi2_overlap_baseline_chance": 0.0020242095461722198,
+          "chi2_overlap_baseline_other_classes": 0.09999999999999999,
+          "dominant_class_share": 1.0,
+          "examples": [
+            {
+              "id": 650,
+              "activation": 1.9205660820007324,
+              "predicted": 0,
+              "gold": 0,
+              "text": "Spears' Fiance to Star in Her New Video NEW YORK - Britney Spears' former backup dancer and current fiance Kevin Federline can add another title to his resume: co-star. On Wednesday, a Jive Records publicist confirmed Federline is featured in Spears' upcoming \"My Prerogative\" video, set to debut in mid-September..."
+            },
+            {
+              "id": 106,
+              "activation": 1.8915681838989258,
+              "predicted": 0,
+              "gold": 0,
+              "text": "Stocks Climb on Drop in Consumer Prices NEW YORK - Stocks rose for a second straight session Tuesday as a drop in consumer prices allowed investors to put aside worries about inflation, at least for the short term. With gasoline prices falling to eight-month lows, the Consumer Price Index registered a small drop in July, giving consumers a respite from soaring energy prices..."
+            },
+            {
+              "id": 3040,
+              "activation": 1.8255963325500488,
+              "predicted": 0,
+              "gold": 0,
+              "text": "King's Widow Turns Focus on Voting Rights (AP) AP - The widow of Martin Luther King Jr. said the right to vote should be open to everyone in a democracy, including those who have been convicted of crimes."
+            },
+            {
+              "id": 3147,
+              "activation": 1.7840871810913086,
+              "predicted": 0,
+              "gold": 0,
+              "text": "Voters Flock to Register by Deadline In a glimpse of what the nation might see a month from now, people lined up at election offices and caused parking lot traffic jams as voter registration deadlines fell Monday in more than a dozen states. Many officials reported record numbers of new voters, some said they were overwhelmed, and allegations were already flying about fraud and the disqualification of some voters' applications..."
+            },
+            {
+              "id": 4028,
+              "activation": 1.5850369930267334,
+              "predicted": 0,
+              "gold": 0,
+              "text": "Stocks Edge Higher As Oil Prices Retreat NEW YORK - A sharp drop in oil prices gave Wall Street a modest relief rally Monday, with stocks edging higher on news that oil production had soared during the month of September. Investors who have sold stocks for months as oil prices climbed reversed course Monday and started buying as the price of crude declined..."
+            }
+          ]
+        },
+        {
+          "name": null,
+          "id": 11,
+          "n_active": 0,
+          "dominant_class": null,
+          "flip_rate": null,
+          "flip_rate_baseline_random_latent": null,
+          "n_flipped": 0,
+          "n_baseline_documents": 0,
+          "concept_sim": null,
+          "concept_sim_baseline_random_documents": null,
+          "enriched_words": [],
+          "chi2_overlap": null,
+          "chi2_overlap_baseline_chance": 0.0020242095461722198,
+          "chi2_overlap_baseline_other_classes": null,
+          "examples": []
+        },
+        {
+          "name": null,
+          "id": 12,
+          "n_active": 307,
+          "dominant_class": "business",
+          "flip_rate": 0.048859934853420196,
+          "flip_rate_baseline_random_latent": 0.013029315960912053,
+          "n_flipped": 15,
+          "n_baseline_documents": 307,
+          "concept_sim": 0.13204339104957394,
+          "concept_sim_baseline_random_documents": 0.05031218283326152,
+          "enriched_words": [
+            {
+              "word": "forecasts",
+              "log_odds": 4.290732013552123,
+              "active_documents": 6,
+              "other_documents": 0
+            },
+            {
+              "word": "blockbuster",
+              "log_odds": 4.120366667585301,
+              "active_documents": 5,
+              "other_documents": 0
+            },
+            {
+              "word": "mart",
+              "log_odds": 4.120366667585301,
+              "active_documents": 5,
+              "other_documents": 0
+            },
+            {
+              "word": "rental",
+              "log_odds": 4.120366667585301,
+              "active_documents": 5,
+              "other_documents": 0
+            },
+            {
+              "word": "wal",
+              "log_odds": 4.120366667585301,
+              "active_documents": 5,
+              "other_documents": 0
+            },
+            {
+              "word": "initial",
+              "log_odds": 3.9163956390944925,
+              "active_documents": 4,
+              "other_documents": 0
+            },
+            {
+              "word": "7e7",
+              "log_odds": 3.661791734163188,
+              "active_documents": 3,
+              "other_documents": 0
+            },
+            {
+              "word": "acquired",
+              "log_odds": 3.661791734163188,
+              "active_documents": 3,
+              "other_documents": 0
+            },
+            {
+              "word": "ahold",
+              "log_odds": 3.661791734163188,
+              "active_documents": 3,
+              "other_documents": 0
+            },
+            {
+              "word": "boom",
+              "log_odds": 3.661791734163188,
+              "active_documents": 3,
+              "other_documents": 0
+            }
+          ],
+          "chi2_overlap": 0.0,
+          "chi2_overlap_baseline_chance": 0.0020242095461722198,
+          "chi2_overlap_baseline_other_classes": 0.0,
+          "dominant_class_share": 0.8599348534201955,
+          "examples": [
+            {
+              "id": 839,
+              "activation": 12.409988403320312,
+              "predicted": 2,
+              "gold": 3,
+              "text": "Our mobile margins will fall: Telstra TELSTRA chief financial officer John Stanhope has admitted Telstra 's margins in its $4.5 billion a year mobile phone business will shrink this year in the face of increased price competition and the growing cost of acquiring new customers."
+            },
+            {
+              "id": 6751,
+              "activation": 11.799166679382324,
+              "predicted": 2,
+              "gold": 2,
+              "text": "Howard: Telstra Board Will Choose Its CEO Australian Prime Minister John Howard said Thursday that Telstra Corp. 's board would choose its next chief executive, not the federal government, which has a majority stake in the telecommunications giant."
+            },
+            {
+              "id": 6993,
+              "activation": 11.755110740661621,
+              "predicted": 2,
+              "gold": 2,
+              "text": "Nortel to Release Delayed Financial Results Nortel Networks said today that it will begin releasing restated and delayed financial results dating back to 2001 next week after a nine-month delay."
+            },
+            {
+              "id": 399,
+              "activation": 11.712270736694336,
+              "predicted": 2,
+              "gold": 2,
+              "text": "Nortel Downsizes Again Aug. 23, 2004 (TheDeal.com) Problem-plagued Nortel Networks Corp. announced plans Thursday, Aug. 19, to eliminate an additional 3,500 jobs and fire seven more senior executives as the company labors to reinvent"
+            },
+            {
+              "id": 6992,
+              "activation": 11.485760688781738,
+              "predicted": 2,
+              "gold": 3,
+              "text": "Nortel to file restated results next year Nortel Networks said today that after months of trying to untangle faulty financial results, it won't file its 2003 and first-half 2004 results until early next year."
+            }
+          ]
+        },
+        {
+          "name": null,
+          "id": 13,
+          "n_active": 325,
+          "dominant_class": "world",
+          "flip_rate": 0.07076923076923076,
+          "flip_rate_baseline_random_latent": 0.046153846153846156,
+          "n_flipped": 23,
+          "n_baseline_documents": 325,
+          "concept_sim": 0.07874791154739237,
+          "concept_sim_baseline_random_documents": 0.04979405412670309,
+          "enriched_words": [
+            {
+              "word": "democracy",
+              "log_odds": 4.610982644759574,
+              "active_documents": 9,
+              "other_documents": 0
+            },
+            {
+              "word": "democratic",
+              "log_odds": 4.222058990821312,
+              "active_documents": 6,
+              "other_documents": 0
+            },
+            {
+              "word": "cooperation",
+              "log_odds": 4.051879903615011,
+              "active_documents": 5,
+              "other_documents": 0
+            },
+            {
+              "word": "labour",
+              "log_odds": 4.051879903615011,
+              "active_documents": 5,
+              "other_documents": 0
+            },
+            {
+              "word": "pyongyang",
+              "log_odds": 4.051879903615011,
+              "active_documents": 5,
+              "other_documents": 0
+            },
+            {
+              "word": "summit",
+              "log_odds": 4.051879903615011,
+              "active_documents": 5,
+              "other_documents": 0
+            },
+            {
+              "word": "blair",
+              "log_odds": 3.875890000394022,
+              "active_documents": 13,
+              "other_documents": 1
+            },
+            {
+              "word": "ballots",
+              "log_odds": 3.84809394083591,
+              "active_documents": 4,
+              "other_documents": 0
+            },
+            {
+              "word": "brussels",
+              "log_odds": 3.84809394083591,
+              "active_documents": 4,
+              "other_documents": 0
+            },
+            {
+              "word": "republican",
+              "log_odds": 3.84809394083591,
+              "active_documents": 4,
+              "other_documents": 0
+            }
+          ],
+          "chi2_overlap": 0.0,
+          "chi2_overlap_baseline_chance": 0.0020242095461722198,
+          "chi2_overlap_baseline_other_classes": 0.0,
+          "dominant_class_share": 0.8707692307692307,
+          "examples": [
+            {
+              "id": 5067,
+              "activation": 14.874105453491211,
+              "predicted": 0,
+              "gold": 2,
+              "text": "Quick end to US election crucial US President George W. Bush is on the verge of a re-election victory, but Democratic challenger John Kerry is not conceding defeat, at least not now."
+            },
+            {
+              "id": 1827,
+              "activation": 14.149147033691406,
+              "predicted": 0,
+              "gold": 0,
+              "text": "Democrats Seek Louder Voice From Edwards At a time when Vice President Dick Cheney has been mocking John Kerry, John Edwards has adopted a lower-profile stance."
+            },
+            {
+              "id": 5613,
+              "activation": 13.747784614562988,
+              "predicted": 0,
+              "gold": 0,
+              "text": "Secretary Rumsfeld Remarks En Route to El Salvador SEC. RUMSFELD: As you know, were going to be stopping in El Salvador and Nicaragua and Panama and Ecuador. The first stops will be visits to the places, particularly El Salvador and Nicaragua - countries"
+            },
+            {
+              "id": 3044,
+              "activation": 13.62465763092041,
+              "predicted": 0,
+              "gold": 0,
+              "text": "Brown calls for Labour unity Chancellor Gordon Brown has sought to quell speculation over who should run the Labour Party and turned the attack on the opposition Conservatives."
+            },
+            {
+              "id": 6046,
+              "activation": 13.59503173828125,
+              "predicted": 0,
+              "gold": 0,
+              "text": "MEPS APPROVE REVAMPED COMMISSION Ending three weeks of stalemate, European lawmakers have approved a new executive commission for the European Union. European MPs had refused to accept a new team of commissioners proposed by Commission President Jose Manuel Barroso."
+            }
+          ]
+        },
+        {
+          "name": null,
+          "id": 14,
+          "n_active": 203,
+          "dominant_class": "sci_tech",
+          "flip_rate": 0.009852216748768473,
+          "flip_rate_baseline_random_latent": 0.009852216748768473,
+          "n_flipped": 2,
+          "n_baseline_documents": 203,
+          "concept_sim": 0.12917325547906672,
+          "concept_sim_baseline_random_documents": 0.05042635150575692,
+          "enriched_words": [
+            {
+              "word": "spam",
+              "log_odds": 4.921539859388096,
+              "active_documents": 7,
+              "other_documents": 0
+            },
+            {
+              "word": "ie",
+              "log_odds": 4.773362862715562,
+              "active_documents": 6,
+              "other_documents": 0
+            },
+            {
+              "word": "patches",
+              "log_odds": 4.601258262266327,
+              "active_documents": 5,
+              "other_documents": 0
+            },
+            {
+              "word": "piracy",
+              "log_odds": 4.601258262266327,
+              "active_documents": 5,
+              "other_documents": 0
+            },
+            {
+              "word": "copyright",
+              "log_odds": 4.395562430601503,
+              "active_documents": 4,
+              "other_documents": 0
+            },
+            {
+              "word": "define",
+              "log_odds": 4.395562430601503,
+              "active_documents": 4,
+              "other_documents": 0
+            },
+            {
+              "word": "ebay",
+              "log_odds": 4.395562430601503,
+              "active_documents": 4,
+              "other_documents": 0
+            },
+            {
+              "word": "initiative",
+              "log_odds": 4.395562430601503,
+              "active_documents": 4,
+              "other_documents": 0
+            },
+            {
+              "word": "peer",
+              "log_odds": 4.395562430601503,
+              "active_documents": 4,
+              "other_documents": 0
+            },
+            {
+              "word": "e",
+              "log_odds": 4.17422824313905,
+              "active_documents": 10,
+              "other_documents": 1
+            }
+          ],
+          "chi2_overlap": 0.1,
+          "chi2_overlap_baseline_chance": 0.0020242095461722198,
+          "chi2_overlap_baseline_other_classes": 0.0,
+          "dominant_class_share": 0.9507389162561576,
+          "examples": [
+            {
+              "id": 2948,
+              "activation": 4.4273881912231445,
+              "predicted": 3,
+              "gold": 3,
+              "text": "U.S. cybersecurity chief resigns Amit Yoran leaves the Department of Homeland Security a little over a year after joining."
+            },
+            {
+              "id": 3467,
+              "activation": 4.2904205322265625,
+              "predicted": 3,
+              "gold": 3,
+              "text": "Collaboration suite to help secure tonight's Bush-Kerry debate The U.S. Secret Service and a throng of police and emergency management officials in Missouri will for the first time use a customized Microsoft-based collaboration portal to share security information during tonight's presidential debate."
+            },
+            {
+              "id": 4187,
+              "activation": 4.262429237365723,
+              "predicted": 3,
+              "gold": 3,
+              "text": "FCC Mull November VoIP Vote WASHINGTON -- In the absence of congressional action, Federal Communications Commission (FCC) Chairman Michael Powell has taken over the direction of Voice over IP (define) policy in the Capitol, at least for the time being."
+            },
+            {
+              "id": 307,
+              "activation": 4.237488746643066,
+              "predicted": 3,
+              "gold": 3,
+              "text": "Service packs, senators and civil liberties Letters: The bulging postbag gives up its secrets"
+            },
+            {
+              "id": 4866,
+              "activation": 3.9794819355010986,
+              "predicted": 3,
+              "gold": 3,
+              "text": "Secret Service Busts Internet Organized Crime Ring Feds allege 1.7 million stolen credit card numbers were involved in global scam."
+            }
+          ]
+        },
+        {
+          "name": null,
+          "id": 15,
+          "n_active": 323,
+          "dominant_class": "world",
+          "flip_rate": 0.018575851393188854,
+          "flip_rate_baseline_random_latent": 0.009287925696594427,
+          "n_flipped": 6,
+          "n_baseline_documents": 323,
+          "concept_sim": 0.12750177781053554,
+          "concept_sim_baseline_random_documents": 0.049781141391188444,
+          "enriched_words": [
+            {
+              "word": "israel",
+              "log_odds": 5.423250325050592,
+              "active_documents": 20,
+              "other_documents": 0
+            },
+            {
+              "word": "gaza",
+              "log_odds": 5.314028002878412,
+              "active_documents": 18,
+              "other_documents": 0
+            },
+            {
+              "word": "darfur",
+              "log_odds": 5.255190174958985,
+              "active_documents": 17,
+              "other_documents": 0
+            },
+            {
+              "word": "killing",
+              "log_odds": 5.193092343065745,
+              "active_documents": 16,
+              "other_documents": 0
+            },
+            {
+              "word": "militants",
+              "log_odds": 5.193092343065745,
+              "active_documents": 16,
+              "other_documents": 0
+            },
+            {
+              "word": "soldiers",
+              "log_odds": 5.127325229985541,
+              "active_documents": 15,
+              "other_documents": 0
+            },
+            {
+              "word": "sudan",
+              "log_odds": 5.127325229985541,
+              "active_documents": 15,
+              "other_documents": 0
+            },
+            {
+              "word": "afghan",
+              "log_odds": 5.05739760670766,
+              "active_documents": 14,
+              "other_documents": 0
+            },
+            {
+              "word": "kills",
+              "log_odds": 4.90253635548653,
+              "active_documents": 12,
+              "other_documents": 0
+            },
+            {
+              "word": "exploded",
+              "log_odds": 4.721782946496285,
+              "active_documents": 10,
+              "other_documents": 0
+            }
+          ],
+          "chi2_overlap": 0.8,
+          "chi2_overlap_baseline_chance": 0.0020242095461722198,
+          "chi2_overlap_baseline_other_classes": 0.0,
+          "dominant_class_share": 0.9411764705882353,
+          "examples": [
+            {
+              "id": 1303,
+              "activation": 10.457537651062012,
+              "predicted": 0,
+              "gold": 0,
+              "text": "Soldier charged with murder A British soldier has been charged with the murder of a civilian in Iraq, police said. Trooper Kevin Lee Williams, 21, from the 2nd Royal Tank Regiment, is due to appear at Bow Street Magistrates Court."
+            },
+            {
+              "id": 402,
+              "activation": 10.200967788696289,
+              "predicted": 0,
+              "gold": 0,
+              "text": "Plane crashes into Venezuelan mountain killing 25 : A military plane crashed into a mountain in Central Venezuela, killing 25 people, including five children, the Air Force rescue team said in a statement."
+            },
+            {
+              "id": 4353,
+              "activation": 9.532550811767578,
+              "predicted": 0,
+              "gold": 0,
+              "text": "Roadside Bomb Injures Six GIs in Iraq (AP) AP - A roadside bomb exploded near an American military patrol in Baghdad Saturday, injuring six soldiers, the U.S. command said."
+            },
+            {
+              "id": 1517,
+              "activation": 9.527066230773926,
+              "predicted": 0,
+              "gold": 0,
+              "text": "U.S. Troops Lay Siege to Iraqi City (AP) AP - U.S. troops handed over medical supplies to Iraqi relief workers Friday amid a siege of a northeastern ethnic Turkish city where Iraqi and American forces are trying to root out hundreds of militants."
+            },
+            {
+              "id": 881,
+              "activation": 9.406932830810547,
+              "predicted": 0,
+              "gold": 2,
+              "text": "Scaffold collapse survivors improving One of the men who survived Friday 's fatal scaffold collapse is in guarded condition at Detroit Receiving Hospital and the two other survivors were released on Sunday, a hospital spokeswoman said."
+            }
+          ]
+        },
+        {
+          "name": null,
+          "id": 16,
+          "n_active": 329,
+          "dominant_class": "sports",
+          "flip_rate": 0.0364741641337386,
+          "flip_rate_baseline_random_latent": 0.00911854103343465,
+          "n_flipped": 12,
+          "n_baseline_documents": 329,
+          "concept_sim": 0.15006856327456866,
+          "concept_sim_baseline_random_documents": 0.050170146001370555,
+          "enriched_words": [
+            {
+              "word": "sox",
+              "log_odds": 5.40009068043981,
+              "active_documents": 20,
+              "other_documents": 0
+            },
+            {
+              "word": "yards",
+              "log_odds": 5.170184907253658,
+              "active_documents": 16,
+              "other_documents": 0
+            },
+            {
+              "word": "quarterback",
+              "log_odds": 5.104479834204804,
+              "active_documents": 15,
+              "other_documents": 0
+            },
+            {
+              "word": "nfl",
+              "log_odds": 5.034613853865359,
+              "active_documents": 14,
+              "other_documents": 0
+            },
+            {
+              "word": "touchdown",
+              "log_odds": 5.034613853865359,
+              "active_documents": 14,
+              "other_documents": 0
+            },
+            {
+              "word": "yankees",
+              "log_odds": 4.959990330280251,
+              "active_documents": 13,
+              "other_documents": 0
+            },
+            {
+              "word": "hockey",
+              "log_odds": 4.879874712395607,
+              "active_documents": 12,
+              "other_documents": 0
+            },
+            {
+              "word": "basketball",
+              "log_odds": 4.793348446777085,
+              "active_documents": 11,
+              "other_documents": 0
+            },
+            {
+              "word": "inning",
+              "log_odds": 4.793348446777085,
+              "active_documents": 11,
+              "other_documents": 0
+            },
+            {
+              "word": "cardinals",
+              "log_odds": 4.699241869765986,
+              "active_documents": 10,
+              "other_documents": 0
+            }
+          ],
+          "chi2_overlap": 0.4,
+          "chi2_overlap_baseline_chance": 0.0020242095461722198,
+          "chi2_overlap_baseline_other_classes": 0.0,
+          "dominant_class_share": 0.9726443768996961,
+          "examples": [
+            {
+              "id": 4526,
+              "activation": 17.25771713256836,
+              "predicted": 1,
+              "gold": 1,
+              "text": "Dave Hyde column, October 25, 2004 In somber tones and professional adjectives, the president, the athletic director and the no-longer-the-football-coach took turns announcing a University of Florida firing Monday that was surprising only for coming sooner rather than later."
+            },
+            {
+              "id": 5663,
+              "activation": 14.743351936340332,
+              "predicted": 1,
+              "gold": 1,
+              "text": "The NFL is at its midway point. Time to hand out some awards It 's the NFL midseason, and I 've done a pretty good job the last couple of months pretending I don 't cover the sport for SI."
+            },
+            {
+              "id": 6963,
+              "activation": 14.708195686340332,
+              "predicted": 1,
+              "gold": 1,
+              "text": "USC 's Orgeron shows interest in Ole Miss job While the list has dwindled in the search to replace David Cutcliffe as the Ole Miss football coach, one name has risen to the top."
+            },
+            {
+              "id": 6073,
+              "activation": 14.68096923828125,
+              "predicted": 1,
+              "gold": 1,
+              "text": "Hokies making statement about ACC title intentions The annual summer barbecues that Ralph Friedgen and Frank Beamer co-host at their lake homes in Georgia may be a little less cordial after the way Beamer 's Virginia Tech Hokies waxed Friedgen 's Maryland Terrapins 55-6 last night."
+            },
+            {
+              "id": 6536,
+              "activation": 14.594502449035645,
+              "predicted": 1,
+              "gold": 1,
+              "text": "Surprise Chargers ' air power changing Marty 's stripes KANSAS CITY, Mo. -- The San Diego Chargers players couldn 't quite believe what they were hearing, nor would many in the crowd at Arrowhead Stadium if they were privy to it."
+            }
+          ]
+        },
+        {
+          "name": null,
+          "id": 17,
+          "n_active": 0,
+          "dominant_class": null,
+          "flip_rate": null,
+          "flip_rate_baseline_random_latent": null,
+          "n_flipped": 0,
+          "n_baseline_documents": 0,
+          "concept_sim": null,
+          "concept_sim_baseline_random_documents": null,
+          "enriched_words": [],
+          "chi2_overlap": null,
+          "chi2_overlap_baseline_chance": 0.0020242095461722198,
+          "chi2_overlap_baseline_other_classes": null,
+          "examples": []
+        },
+        {
+          "name": null,
+          "id": 18,
+          "n_active": 193,
+          "dominant_class": "sci_tech",
+          "flip_rate": 0.05699481865284974,
+          "flip_rate_baseline_random_latent": 0.03626943005181347,
+          "n_flipped": 11,
+          "n_baseline_documents": 193,
+          "concept_sim": 0.06374451487854649,
+          "concept_sim_baseline_random_documents": 0.05114349112775777,
+          "enriched_words": [
+            {
+              "word": "nasa",
+              "log_odds": 5.749098557298373,
+              "active_documents": 15,
+              "other_documents": 0
+            },
+            {
+              "word": "earth",
+              "log_odds": 5.1098584160416465,
+              "active_documents": 8,
+              "other_documents": 0
+            },
+            {
+              "word": "warming",
+              "log_odds": 4.97931891605126,
+              "active_documents": 7,
+              "other_documents": 0
+            },
+            {
+              "word": "climate",
+              "log_odds": 4.830870466083991,
+              "active_documents": 6,
+              "other_documents": 0
+            },
+            {
+              "word": "astronauts",
+              "log_odds": 4.658497219943225,
+              "active_documents": 5,
+              "other_documents": 0
+            },
+            {
+              "word": "spacecraft",
+              "log_odds": 4.658497219943225,
+              "active_documents": 5,
+              "other_documents": 0
+            },
+            {
+              "word": "capsule",
+              "log_odds": 4.452535506846658,
+              "active_documents": 4,
+              "other_documents": 0
+            },
+            {
+              "word": "environmental",
+              "log_odds": 4.452535506846658,
+              "active_documents": 4,
+              "other_documents": 0
+            },
+            {
+              "word": "fossil",
+              "log_odds": 4.452535506846658,
+              "active_documents": 4,
+              "other_documents": 0
+            },
+            {
+              "word": "mojave",
+              "log_odds": 4.452535506846658,
+              "active_documents": 4,
+              "other_documents": 0
+            }
+          ],
+          "chi2_overlap": 0.3,
+          "chi2_overlap_baseline_chance": 0.0020242095461722198,
+          "chi2_overlap_baseline_other_classes": 0.0,
+          "dominant_class_share": 0.8134715025906736,
+          "examples": [
+            {
+              "id": 2041,
+              "activation": 15.618358612060547,
+              "predicted": 3,
+              "gold": 3,
+              "text": "Sea-Level Rise Gives Clue to Big Chill A sudden influx of freshwater from North America's ancient Lake Agassiz to the North Atlantic 8,200 years ago triggered a precipitous cooling of the region, scientists believe. Now they are trying to predict if and when a similar scenario might happen again."
+            },
+            {
+              "id": 5351,
+              "activation": 15.457311630249023,
+              "predicted": 3,
+              "gold": 3,
+              "text": "Burning of fossil fuels threatens to overwhelm Arctic environment The burning of fossil fuels has contributed to warming in the Arctic that is much faster and more dramatic than scientists previously believed at nearly twice the rate of the rest of the world, a new international report concludes."
+            },
+            {
+              "id": 375,
+              "activation": 14.999733924865723,
+              "predicted": 3,
+              "gold": 3,
+              "text": "Agency reports climate change major problem Rising sea levels, disappearing glaciers in the Alps and more deadly heat waves are coming for Europeans because of global warming, Europes environmental agency warned Wednesday."
+            },
+            {
+              "id": 616,
+              "activation": 14.868169784545898,
+              "predicted": 3,
+              "gold": 3,
+              "text": "White House Shifts Its Focus on Climate The administration issued a report indicating that emissions of carbon dioxide and other heat-trapping gases were the only likely explanation for global warming."
+            },
+            {
+              "id": 5190,
+              "activation": 14.68658447265625,
+              "predicted": 3,
+              "gold": 3,
+              "text": "Research predicts iceless Arctic Global warming is causing the Arctic ice-cap to melt at such an unprecedented rate that by the summer of 2070 it may have no ice at all, according to the most comprehensive study carried out on global climate change in the region."
+            }
+          ]
+        },
+        {
+          "name": null,
+          "id": 19,
+          "n_active": 0,
+          "dominant_class": null,
+          "flip_rate": null,
+          "flip_rate_baseline_random_latent": null,
+          "n_flipped": 0,
+          "n_baseline_documents": 0,
+          "concept_sim": null,
+          "concept_sim_baseline_random_documents": null,
+          "enriched_words": [],
+          "chi2_overlap": null,
+          "chi2_overlap_baseline_chance": 0.0020242095461722198,
+          "chi2_overlap_baseline_other_classes": null,
+          "examples": []
+        }
+      ]
+    },
+    {
+      "name": "classifsae_lambda0.1",
+      "main": false,
+      "settings": {
+        "model": "classifsae",
+        "k": 10,
+        "m": 384,
+        "gamma": 0.1,
+        "recon_weight": 0.01,
+        "lambda_cls": 0.1,
+        "sparse_weight": 0.01,
+        "aux_weight": 0.03125,
+        "aux_k": 384,
+        "dead_after": 10000,
+        "lr": 5e-05,
+        "final_lr_ratio": 0.01,
+        "batch_size": 500,
+        "epochs": 1000,
+        "seed": 13
+      },
+      "racc": {
+        "agreement_with_model": 0.7965,
+        "agreement_with_model_baseline_majority": 0.2665,
+        "accuracy": 0.739,
+        "accuracy_baseline_full_model": 0.914
+      },
+      "full_reconstruction_agreement": 0.983,
+      "summary": {
+        "n_concepts": 20,
+        "n_never_active": 4,
+        "flip_rate": 0.021854594275510522,
+        "flip_rate_n": 16,
+        "flip_rate_baseline_random_latent": 0.007996591511416063,
+        "flip_rate_baseline_random_latent_n": 16,
+        "concept_sim": 0.12413929890622973,
+        "concept_sim_n": 15,
+        "concept_sim_baseline_random_documents": 0.04828658624346107,
+        "concept_sim_baseline_random_documents_n": 15,
+        "chi2_overlap": 0.20714285714285713,
+        "chi2_overlap_n": 14,
+        "chi2_overlap_baseline_chance": 0.0020242095461722198,
+        "chi2_overlap_baseline_chance_n": 16,
+        "chi2_overlap_baseline_other_classes": 0.0,
+        "chi2_overlap_baseline_other_classes_n": 14
+      },
+      "concepts": null
+    },
+    {
+      "name": "classifsae_lambda10",
+      "main": false,
+      "settings": {
+        "model": "classifsae",
+        "k": 10,
+        "m": 384,
+        "gamma": 0.1,
+        "recon_weight": 0.01,
+        "lambda_cls": 10.0,
+        "sparse_weight": 0.01,
+        "aux_weight": 0.03125,
+        "aux_k": 384,
+        "dead_after": 10000,
+        "lr": 5e-05,
+        "final_lr_ratio": 0.01,
+        "batch_size": 500,
+        "epochs": 1000,
+        "seed": 13
+      },
+      "racc": {
+        "agreement_with_model": 0.9885,
+        "agreement_with_model_baseline_majority": 0.2665,
+        "accuracy": 0.912,
+        "accuracy_baseline_full_model": 0.914
+      },
+      "full_reconstruction_agreement": 0.9925,
+      "summary": {
+        "n_concepts": 20,
+        "n_never_active": 5,
+        "flip_rate": 0.040858975194833475,
+        "flip_rate_n": 15,
+        "flip_rate_baseline_random_latent": 0.021043526286138307,
+        "flip_rate_baseline_random_latent_n": 15,
+        "concept_sim": 0.10898281356821078,
+        "concept_sim_n": 14,
+        "concept_sim_baseline_random_documents": 0.04983529765259441,
+        "concept_sim_baseline_random_documents_n": 14,
+        "chi2_overlap": 0.3,
+        "chi2_overlap_n": 14,
+        "chi2_overlap_baseline_chance": 0.00202420954617222,
+        "chi2_overlap_baseline_chance_n": 15,
+        "chi2_overlap_baseline_other_classes": 0.0,
+        "chi2_overlap_baseline_other_classes_n": 14
+      },
+      "concepts": null
+    },
+    {
+      "name": "topk",
+      "main": false,
+      "settings": {
+        "model": "topk",
+        "k": 10,
+        "m": 384,
+        "gamma": 0.1,
+        "recon_weight": 0.01,
+        "lambda_cls": 1.0,
+        "sparse_weight": 0.01,
+        "aux_weight": 0.03125,
+        "aux_k": 384,
+        "dead_after": 10000,
+        "lr": 5e-05,
+        "final_lr_ratio": 0.01,
+        "batch_size": 500,
+        "epochs": 1000,
+        "seed": 13
+      },
+      "racc": {
+        "agreement_with_model": 0.981,
+        "agreement_with_model_baseline_majority": 0.2665,
+        "accuracy": 0.9075,
+        "accuracy_baseline_full_model": 0.914
+      },
+      "full_reconstruction_agreement": 0.9885,
+      "summary": {
+        "n_concepts": 20,
+        "n_never_active": 0,
+        "flip_rate": 0.01687209746998304,
+        "flip_rate_n": 20,
+        "flip_rate_baseline_random_latent": 0.00778964416418607,
+        "flip_rate_baseline_random_latent_n": 20,
+        "concept_sim": 0.1203628608872197,
+        "concept_sim_n": 20,
+        "concept_sim_baseline_random_documents": 0.04983704108497454,
+        "concept_sim_baseline_random_documents_n": 20,
+        "chi2_overlap": 0.45499999999999996,
+        "chi2_overlap_n": 20,
+        "chi2_overlap_baseline_chance": 0.0020242095461722193,
+        "chi2_overlap_baseline_chance_n": 20,
+        "chi2_overlap_baseline_other_classes": 0.009999999999999998,
+        "chi2_overlap_baseline_other_classes_n": 20
+      },
+      "concepts": [
+        {
+          "name": null,
+          "id": 314,
+          "n_active": 513,
+          "dominant_class": "sports",
+          "flip_rate": 0.001949317738791423,
+          "flip_rate_baseline_random_latent": 0.001949317738791423,
+          "n_flipped": 1,
+          "n_baseline_documents": 513,
+          "concept_sim": 0.12465622352928721,
+          "concept_sim_baseline_random_documents": 0.04987033845384953,
+          "enriched_words": [
+            {
+              "word": "coach",
+              "log_odds": 5.269005943032276,
+              "active_documents": 31,
+              "other_documents": 0
+            },
+            {
+              "word": "football",
+              "log_odds": 5.162724117522955,
+              "active_documents": 28,
+              "other_documents": 0
+            },
+            {
+              "word": "sox",
+              "log_odds": 4.816901345250557,
+              "active_documents": 20,
+              "other_documents": 0
+            },
+            {
+              "word": "championship",
+              "log_odds": 4.710202696293966,
+              "active_documents": 18,
+              "other_documents": 0
+            },
+            {
+              "word": "stadium",
+              "log_odds": 4.652616715423971,
+              "active_documents": 17,
+              "other_documents": 0
+            },
+            {
+              "word": "madrid",
+              "log_odds": 4.591764142287618,
+              "active_documents": 16,
+              "other_documents": 0
+            },
+            {
+              "word": "yards",
+              "log_odds": 4.591764142287618,
+              "active_documents": 16,
+              "other_documents": 0
+            },
+            {
+              "word": "quarterback",
+              "log_odds": 4.527235752503038,
+              "active_documents": 15,
+              "other_documents": 0
+            },
+            {
+              "word": "injury",
+              "log_odds": 4.45854036931765,
+              "active_documents": 14,
+              "other_documents": 0
+            },
+            {
+              "word": "arsenal",
+              "log_odds": 4.3850814046688384,
+              "active_documents": 13,
+              "other_documents": 0
+            }
+          ],
+          "chi2_overlap": 0.7,
+          "chi2_overlap_baseline_chance": 0.0020242095461722198,
+          "chi2_overlap_baseline_other_classes": 0.0,
+          "dominant_class_share": 0.9961013645224172,
+          "examples": [
+            {
+              "id": 2892,
+              "activation": 14.592219352722168,
+              "predicted": 1,
+              "gold": 1,
+              "text": "Brewers Hand Cards Fourth Straight Loss (AP) AP - Matt Morris struggled in his final tuneup for the playoffs, and the Milwaukee Brewers beat the St. Louis Cardinals 7-6 Thursday night to send the NL Central champions to their first four-game losing streak of the season."
+            },
+            {
+              "id": 1381,
+              "activation": 14.437848091125488,
+              "predicted": 1,
+              "gold": 1,
+              "text": "Hampton Start Is Pushed Back Again (AP) AP - Atlanta left-hander Mike Hampton was not able to pitch for the Braves on Wednesday, still bothered by a stiff neck that kept him out of his scheduled start Monday."
+            },
+            {
+              "id": 45,
+              "activation": 14.355779647827148,
+              "predicted": 1,
+              "gold": 1,
+              "text": "Drew Out of Braves' Lineup After Injury (AP) AP - Outfielder J.D. Drew missed the Atlanta Braves' game against the St. Louis Cardinals on Sunday night with a sore right quadriceps."
+            },
+            {
+              "id": 5713,
+              "activation": 14.322320938110352,
+              "predicted": 1,
+              "gold": 1,
+              "text": "NFL Game Summary - Detroit at Jacksonville Jacksonville, FL (Sports Network) - David Garrard hooked up with Jimmy Smith for a 36-yard touchdown pass 5:28 into overtime to lift Jacksonville over Detroit, 23-17, in a wild affair at Alltel Stadium."
+            },
+            {
+              "id": 6152,
+              "activation": 14.285004615783691,
+              "predicted": 1,
+              "gold": 1,
+              "text": "Harvick Holds Off McMurray for Busch Series Win HOMESTEAD, Fla. (Sports Network) - Kevin Harvick held off fellow Nextel Cup driver Jamie McMurray on three restarts over the final 20 laps to capture the Ford 300. The No.29 Chevrolet crossed the finish line 0.218 seconds ahead of runner-up McMurray."
+            }
+          ]
+        },
+        {
+          "name": null,
+          "id": 165,
+          "n_active": 513,
+          "dominant_class": "sports",
+          "flip_rate": 0.001949317738791423,
+          "flip_rate_baseline_random_latent": 0.0,
+          "n_flipped": 1,
+          "n_baseline_documents": 513,
+          "concept_sim": 0.12504653462492143,
+          "concept_sim_baseline_random_documents": 0.04973417430682238,
+          "enriched_words": [
+            {
+              "word": "coach",
+              "log_odds": 5.269005943032276,
+              "active_documents": 31,
+              "other_documents": 0
+            },
+            {
+              "word": "champions",
+              "log_odds": 4.816901345250557,
+              "active_documents": 20,
+              "other_documents": 0
+            },
+            {
+              "word": "sox",
+              "log_odds": 4.816901345250557,
+              "active_documents": 20,
+              "other_documents": 0
+            },
+            {
+              "word": "championship",
+              "log_odds": 4.710202696293966,
+              "active_documents": 18,
+              "other_documents": 0
+            },
+            {
+              "word": "stadium",
+              "log_odds": 4.652616715423971,
+              "active_documents": 17,
+              "other_documents": 0
+            },
+            {
+              "word": "madrid",
+              "log_odds": 4.591764142287618,
+              "active_documents": 16,
+              "other_documents": 0
+            },
+            {
+              "word": "yards",
+              "log_odds": 4.591764142287618,
+              "active_documents": 16,
+              "other_documents": 0
+            },
+            {
+              "word": "quarterback",
+              "log_odds": 4.527235752503038,
+              "active_documents": 15,
+              "other_documents": 0
+            },
+            {
+              "word": "injury",
+              "log_odds": 4.45854036931765,
+              "active_documents": 14,
+              "other_documents": 0
+            },
+            {
+              "word": "arsenal",
+              "log_odds": 4.3850814046688384,
+              "active_documents": 13,
+              "other_documents": 0
+            }
+          ],
+          "chi2_overlap": 0.7,
+          "chi2_overlap_baseline_chance": 0.0020242095461722198,
+          "chi2_overlap_baseline_other_classes": 0.0,
+          "dominant_class_share": 0.9824561403508771,
+          "examples": [
+            {
+              "id": 2784,
+              "activation": 14.013755798339844,
+              "predicted": 1,
+              "gold": 1,
+              "text": "CSKA Moscow 2 Paris St Germain 0 CSKA Moscow clinched their first-ever Champions League win on Wednesday as Paris St Germain 's revival came to a shuddering halt at the Lokomotiv Stadium."
+            },
+            {
+              "id": 6419,
+              "activation": 13.993082046508789,
+              "predicted": 1,
+              "gold": 1,
+              "text": "Henry doubtful for Anfield clash Arsenal striker Thierry Henry is doubtful for Sundays Barclays Premiership trip to Liverpool with a calf injury. The Frenchman aggravated the problem during Wednesday nights ill-tempered Champions League"
+            },
+            {
+              "id": 5552,
+              "activation": 13.853302001953125,
+              "predicted": 1,
+              "gold": 1,
+              "text": "Senna suspension stands Madrid, Spain (Sports Network) - UEFA 's suspension and fine of Villarreal 's Marcos Senna was upheld on Thursday after an investigation into the player 's positive drug test."
+            },
+            {
+              "id": 6769,
+              "activation": 13.768916130065918,
+              "predicted": 1,
+              "gold": 1,
+              "text": "NBA Wrap: Curry, Chandler Lead Bulls Over Lakers NEW YORK (Reuters) - Eddy Curry registered 18 points and 10 rebounds and Tyson Chandler added 18 rebounds and 10 points as the Chicago Bulls stunned the Los Angeles Lakers 92-84 Wednesday."
+            },
+            {
+              "id": 2052,
+              "activation": 13.73380184173584,
+              "predicted": 1,
+              "gold": 1,
+              "text": "Bojinov Drives Lecce Into First Valeri Bojinov - Bulgarias answer to Wayne Rooney -etted twice as Lecce took a conditional Serie A lead with a 4-1 cruise past Brescia."
+            }
+          ]
+        },
+        {
+          "name": null,
+          "id": 240,
+          "n_active": 510,
+          "dominant_class": "sports",
+          "flip_rate": 0.0,
+          "flip_rate_baseline_random_latent": 0.0,
+          "n_flipped": 0,
+          "n_baseline_documents": 510,
+          "concept_sim": 0.12497433891491687,
+          "concept_sim_baseline_random_documents": 0.04971542307016934,
+          "enriched_words": [
+            {
+              "word": "coach",
+              "log_odds": 5.277257745186166,
+              "active_documents": 31,
+              "other_documents": 0
+            },
+            {
+              "word": "football",
+              "log_odds": 5.170937260173636,
+              "active_documents": 28,
+              "other_documents": 0
+            },
+            {
+              "word": "sox",
+              "log_odds": 4.825013700817017,
+              "active_documents": 20,
+              "other_documents": 0
+            },
+            {
+              "word": "championship",
+              "log_odds": 4.7182903651502075,
+              "active_documents": 18,
+              "other_documents": 0
+            },
+            {
+              "word": "stadium",
+              "log_odds": 4.660692115734004,
+              "active_documents": 17,
+              "other_documents": 0
+            },
+            {
+              "word": "madrid",
+              "log_odds": 4.59982732352184,
+              "active_documents": 16,
+              "other_documents": 0
+            },
+            {
+              "word": "yards",
+              "log_odds": 4.59982732352184,
+              "active_documents": 16,
+              "other_documents": 0
+            },
+            {
+              "word": "quarterback",
+              "log_odds": 4.53528676383323,
+              "active_documents": 15,
+              "other_documents": 0
+            },
+            {
+              "word": "injury",
+              "log_odds": 4.4665792596193725,
+              "active_documents": 14,
+              "other_documents": 0
+            },
+            {
+              "word": "arsenal",
+              "log_odds": 4.393108222523808,
+              "active_documents": 13,
+              "other_documents": 0
+            }
+          ],
+          "chi2_overlap": 0.7,
+          "chi2_overlap_baseline_chance": 0.0020242095461722198,
+          "chi2_overlap_baseline_other_classes": 0.0,
+          "dominant_class_share": 0.9980392156862745,
+          "examples": [
+            {
+              "id": 6225,
+              "activation": 13.450338363647461,
+              "predicted": 1,
+              "gold": 1,
+              "text": "Favre Does It Again With the Texans nursing a second-half lead, the stage was set for another Packers' comeback, authored by Brett Favre. The result: a 16-13 Green Bay win."
+            },
+            {
+              "id": 2297,
+              "activation": 13.373998641967773,
+              "predicted": 1,
+              "gold": 1,
+              "text": "Hagans Sizes Up Well Quarterback Marques Hagans has impressed in wins over Temple, North Carolina and Akron, completing 43 of 59 passes for 568 yards, three touchdowns and one interception."
+            },
+            {
+              "id": 4443,
+              "activation": 13.265413284301758,
+              "predicted": 1,
+              "gold": 1,
+              "text": "Dillon Relishes Icing Victory Of the 115 rushing yards Corey Dillon rolled up against the Jets on Sunday, it was the final 12 that might have been the most important."
+            },
+            {
+              "id": 4405,
+              "activation": 13.127875328063965,
+              "predicted": 1,
+              "gold": 1,
+              "text": "Arsenal boss Wenger has keeper worries Arsenal bounced back to winning ways with a comfortable 3-0 victory over struggling Birmingham City yesterday. A brace from Thierry Henry came after Robert Pires ' opener, but it was the shaky Premiership debut"
+            },
+            {
+              "id": 214,
+              "activation": 13.10828971862793,
+              "predicted": 1,
+              "gold": 1,
+              "text": "Viduka Brace Helps Boro To Win After a spell without scoring, Mark Viduka grabbed two goals as Middlesbrough beat Manchester City 3-2. Boro went ahead when Viduka took Stewart Downings pass, brought it sweetly under control and chipped it over onrushing City keeper David James."
+            }
+          ]
+        },
+        {
+          "name": null,
+          "id": 78,
+          "n_active": 478,
+          "dominant_class": "sci_tech",
+          "flip_rate": 0.07531380753138076,
+          "flip_rate_baseline_random_latent": 0.016736401673640166,
+          "n_flipped": 36,
+          "n_baseline_documents": 478,
+          "concept_sim": 0.105628222928206,
+          "concept_sim_baseline_random_documents": 0.050085099212196324,
+          "enriched_words": [
+            {
+              "word": "windows",
+              "log_odds": 5.333074182258512,
+              "active_documents": 30,
+              "other_documents": 0
+            },
+            {
+              "word": "users",
+              "log_odds": 5.100731384077145,
+              "active_documents": 24,
+              "other_documents": 0
+            },
+            {
+              "word": "linux",
+              "log_odds": 5.0111827893193475,
+              "active_documents": 22,
+              "other_documents": 0
+            },
+            {
+              "word": "apple",
+              "log_odds": 4.806714056532915,
+              "active_documents": 18,
+              "other_documents": 0
+            },
+            {
+              "word": "server",
+              "log_odds": 4.687970004098052,
+              "active_documents": 16,
+              "other_documents": 0
+            },
+            {
+              "word": "nasa",
+              "log_odds": 4.623289819063288,
+              "active_documents": 15,
+              "other_documents": 0
+            },
+            {
+              "word": "computers",
+              "log_odds": 4.554443271316632,
+              "active_documents": 14,
+              "other_documents": 0
+            },
+            {
+              "word": "browser",
+              "log_odds": 4.480833768871259,
+              "active_documents": 13,
+              "other_documents": 0
+            },
+            {
+              "word": "enterprise",
+              "log_odds": 4.401726804164854,
+              "active_documents": 12,
+              "other_documents": 0
+            },
+            {
+              "word": "ipod",
+              "log_odds": 4.316203866784459,
+              "active_documents": 11,
+              "other_documents": 0
+            }
+          ],
+          "chi2_overlap": 0.8,
+          "chi2_overlap_baseline_chance": 0.0020242095461722198,
+          "chi2_overlap_baseline_other_classes": 0.0,
+          "dominant_class_share": 0.9456066945606695,
+          "examples": [
+            {
+              "id": 3623,
+              "activation": 16.50649070739746,
+              "predicted": 3,
+              "gold": 3,
+              "text": "SGI to Ship Intel Linux Workstation (Ziff Davis) Ziff Davis - Silicon Graphics Inc. will ship a new ultra high performance Intel Itanium-based Linux workstation designed for scientific and medical applications."
+            },
+            {
+              "id": 2294,
+              "activation": 16.31206512451172,
+              "predicted": 3,
+              "gold": 3,
+              "text": "REVIEW: New IMac G5 Short on Extras (AP) AP - For six years, iMacs have set the standard for the PC industry with eye-popping designs, clever utilization of space and leaps forward in usability. Lately, though, Apple Computer Inc. seems to be making more waves with iPod music players than its venerable consumer PCs."
+            },
+            {
+              "id": 2936,
+              "activation": 16.30208396911621,
+              "predicted": 3,
+              "gold": 3,
+              "text": "Sun ships Java upgrade, focuses on ease of use OCTOBER 01, 2004 (COMPUTERWORLD) - Sun Microsystems Inc. this week released Java 2 Platform Standard Edition (J2SE) 5.0, an upgrade of its programming language with more than 100 new features designed to bolster"
+            },
+            {
+              "id": 6873,
+              "activation": 16.189170837402344,
+              "predicted": 3,
+              "gold": 3,
+              "text": "Microsoft Updates SQL Server 2005 Microsoft today announced the availability of the second Community Technology Preview (CTP) for Microsoft SQL Server 2005 and the technical preview availability of SQL Server 2005 Express Manager, a new, free database management tool."
+            },
+            {
+              "id": 1868,
+              "activation": 16.152198791503906,
+              "predicted": 3,
+              "gold": 3,
+              "text": "New handheld computer from SONY with electroluminescent display (CP) - SONY has introduced it 's Clie PEG-VZ90, an entertainment multimedia handheld using Palm OS 5.2.1. The unit boasts the world 's largest 480x320 pixels organic electroluminescent (EL) display, which many regard as a next-generation technology capable"
+            }
+          ]
+        },
+        {
+          "name": null,
+          "id": 197,
+          "n_active": 436,
+          "dominant_class": "world",
+          "flip_rate": 0.006880733944954129,
+          "flip_rate_baseline_random_latent": 0.0022935779816513763,
+          "n_flipped": 3,
+          "n_baseline_documents": 436,
+          "concept_sim": 0.11278169671832872,
+          "concept_sim_baseline_random_documents": 0.04976090680918769,
+          "enriched_words": [
+            {
+              "word": "troops",
+              "log_odds": 5.38588091664343,
+              "active_documents": 28,
+              "other_documents": 0
+            },
+            {
+              "word": "baghdad",
+              "log_odds": 5.308237547768576,
+              "active_documents": 26,
+              "other_documents": 0
+            },
+            {
+              "word": "peace",
+              "log_odds": 5.224905655444829,
+              "active_documents": 24,
+              "other_documents": 0
+            },
+            {
+              "word": "palestinian",
+              "log_odds": 5.18081165035525,
+              "active_documents": 23,
+              "other_documents": 0
+            },
+            {
+              "word": "israeli",
+              "log_odds": 4.984598664947674,
+              "active_documents": 19,
+              "other_documents": 0
+            },
+            {
+              "word": "arafat",
+              "log_odds": 4.929562585823632,
+              "active_documents": 18,
+              "other_documents": 0
+            },
+            {
+              "word": "gaza",
+              "log_odds": 4.929562585823632,
+              "active_documents": 18,
+              "other_documents": 0
+            },
+            {
+              "word": "yasser",
+              "log_odds": 4.929562585823632,
+              "active_documents": 18,
+              "other_documents": 0
+            },
+            {
+              "word": "darfur",
+              "log_odds": 4.871606098691091,
+              "active_documents": 17,
+              "other_documents": 0
+            },
+            {
+              "word": "afghanistan",
+              "log_odds": 4.810384645162415,
+              "active_documents": 16,
+              "other_documents": 0
+            }
+          ],
+          "chi2_overlap": 1.0,
+          "chi2_overlap_baseline_chance": 0.0020242095461722198,
+          "chi2_overlap_baseline_other_classes": 0.0,
+          "dominant_class_share": 0.9908256880733946,
+          "examples": [
+            {
+              "id": 2108,
+              "activation": 15.392891883850098,
+              "predicted": 0,
+              "gold": 0,
+              "text": "Car Bomb Kills Three in Mosul (AP) AP - A car bomb exploded in the northern Iraq city of Mosul on Monday, killing three people, hospital police said."
+            },
+            {
+              "id": 7396,
+              "activation": 15.370013236999512,
+              "predicted": 0,
+              "gold": 0,
+              "text": "Turkey confirms death of engineer in Afghanistan ANKARA, Dec 15 (AFP) - The Turkish ambassador in Afghanistan has confirmed the death of a Turkish engineer kidnapped Tuesday in Afghanistan 's eastern Kunar province, the Anatolia news agency reported Wednesday."
+            },
+            {
+              "id": 919,
+              "activation": 15.325913429260254,
+              "predicted": 0,
+              "gold": 0,
+              "text": "11 Dead in a Car Bomb in Kabul KABUL (Masnet & News Agencies) - At least eleven people, including two US citizens, were killed when a truck bomb exploded in downtown Kabul in the second deadly blast to strike Afghanistan over the weekend."
+            },
+            {
+              "id": 7029,
+              "activation": 15.312426567077637,
+              "predicted": 0,
+              "gold": 0,
+              "text": "Six Iraqi national guards, 10 civilians wounded in Mosul attacks MOSUL, Iraq, Dec 9 (AFP) - Six Iraqi national guardsmen and 10 civilians were wounded in two bomb attacks in the northern city of Mosul on Thursday, police said."
+            },
+            {
+              "id": 5913,
+              "activation": 15.304408073425293,
+              "predicted": 0,
+              "gold": 0,
+              "text": "Battles rage across Mosul MOSUL, Iraq -- US and Iraqi troops stormed insurgent-held police stations and neighborhoods in this northern city Tuesday, retaking a number of sites seized last week by gunmen who rose up in support of militants in Fallujah."
+            }
+          ]
+        },
+        {
+          "name": null,
+          "id": 312,
+          "n_active": 504,
+          "dominant_class": "sports",
+          "flip_rate": 0.001984126984126984,
+          "flip_rate_baseline_random_latent": 0.003968253968253968,
+          "n_flipped": 1,
+          "n_baseline_documents": 504,
+          "concept_sim": 0.1262534593516391,
+          "concept_sim_baseline_random_documents": 0.049662903198718765,
+          "enriched_words": [
+            {
+              "word": "coach",
+              "log_odds": 5.293867141058154,
+              "active_documents": 31,
+              "other_documents": 0
+            },
+            {
+              "word": "football",
+              "log_odds": 5.187467872033048,
+              "active_documents": 28,
+              "other_documents": 0
+            },
+            {
+              "word": "sox",
+              "log_odds": 4.841338962666241,
+              "active_documents": 20,
+              "other_documents": 0
+            },
+            {
+              "word": "championship",
+              "log_odds": 4.734565338310919,
+              "active_documents": 18,
+              "other_documents": 0
+            },
+            {
+              "word": "stadium",
+              "log_odds": 4.676942098344266,
+              "active_documents": 17,
+              "other_documents": 0
+            },
+            {
+              "word": "madrid",
+              "log_odds": 4.616052417276397,
+              "active_documents": 16,
+              "other_documents": 0
+            },
+            {
+              "word": "yards",
+              "log_odds": 4.616052417276397,
+              "active_documents": 16,
+              "other_documents": 0
+            },
+            {
+              "word": "quarterback",
+              "log_odds": 4.551487069807336,
+              "active_documents": 15,
+              "other_documents": 0
+            },
+            {
+              "word": "injury",
+              "log_odds": 4.482754878273811,
+              "active_documents": 14,
+              "other_documents": 0
+            },
+            {
+              "word": "arsenal",
+              "log_odds": 4.4092592537098625,
+              "active_documents": 13,
+              "other_documents": 0
+            }
+          ],
+          "chi2_overlap": 0.7,
+          "chi2_overlap_baseline_chance": 0.0020242095461722198,
+          "chi2_overlap_baseline_other_classes": 0.0,
+          "dominant_class_share": 1.0,
+          "examples": [
+            {
+              "id": 2297,
+              "activation": 13.46701717376709,
+              "predicted": 1,
+              "gold": 1,
+              "text": "Hagans Sizes Up Well Quarterback Marques Hagans has impressed in wins over Temple, North Carolina and Akron, completing 43 of 59 passes for 568 yards, three touchdowns and one interception."
+            },
+            {
+              "id": 837,
+              "activation": 13.258000373840332,
+              "predicted": 1,
+              "gold": 1,
+              "text": "Helm 's perfect 10 And the two-and-a-half back somersaults with one and a half twists in a pike position turned out to be his ticket to a silver medal."
+            },
+            {
+              "id": 2144,
+              "activation": 13.249760627746582,
+              "predicted": 1,
+              "gold": 1,
+              "text": "Ankiel Impressing Cardinals in September (AP) AP - At the very least, Rick Ankiel is laying the groundwork for a run at the St. Louis Cardinals' rotation next season."
+            },
+            {
+              "id": 1170,
+              "activation": 13.203673362731934,
+              "predicted": 1,
+              "gold": 1,
+              "text": "Smith lifts Missouri with all-around effort COLUMBIA, Mo. -- Brad Smith threw for 233 yards and three touchdowns and ran for 63 yards and another score to help No. 18 Missouri rout Arkansas State, 52-20, last night in the season opener for both teams."
+            },
+            {
+              "id": 4649,
+              "activation": 13.15902328491211,
+              "predicted": 1,
+              "gold": 1,
+              "text": "Koetter: Hill will play Saturday Hakim Hill, the ASU football teams oft-controversial running back, will be back on the field when the Sun Devils travel to face California, head coach Dirk Koetter announced Tuesday."
+            }
+          ]
+        },
+        {
+          "name": null,
+          "id": 106,
+          "n_active": 681,
+          "dominant_class": "business",
+          "flip_rate": 0.05286343612334802,
+          "flip_rate_baseline_random_latent": 0.013215859030837005,
+          "n_flipped": 36,
+          "n_baseline_documents": 681,
+          "concept_sim": 0.1104964270910826,
+          "concept_sim_baseline_random_documents": 0.04967390822463039,
+          "enriched_words": [
+            {
+              "word": "ibm",
+              "log_odds": 4.669901766291746,
+              "active_documents": 26,
+              "other_documents": 0
+            },
+            {
+              "word": "wireless",
+              "log_odds": 4.5001886735563295,
+              "active_documents": 22,
+              "other_documents": 0
+            },
+            {
+              "word": "customers",
+              "log_odds": 4.404070239092677,
+              "active_documents": 20,
+              "other_documents": 0
+            },
+            {
+              "word": "communications",
+              "log_odds": 4.352549244212648,
+              "active_documents": 19,
+              "other_documents": 0
+            },
+            {
+              "word": "apple",
+              "log_odds": 4.298397214815341,
+              "active_documents": 18,
+              "other_documents": 0
+            },
+            {
+              "word": "peoplesoft",
+              "log_odds": 4.241321339279493,
+              "active_documents": 17,
+              "other_documents": 0
+            },
+            {
+              "word": "oracle",
+              "log_odds": 4.180977079574693,
+              "active_documents": 16,
+              "other_documents": 0
+            },
+            {
+              "word": "software",
+              "log_odds": 4.1405128056446205,
+              "active_documents": 45,
+              "other_documents": 1
+            },
+            {
+              "word": "electronics",
+              "log_odds": 4.048764595655449,
+              "active_documents": 14,
+              "other_documents": 0
+            },
+            {
+              "word": "intel",
+              "log_odds": 4.048764595655449,
+              "active_documents": 14,
+              "other_documents": 0
+            }
+          ],
+          "chi2_overlap": 0.0,
+          "chi2_overlap_baseline_chance": 0.0020242095461722198,
+          "chi2_overlap_baseline_other_classes": 0.19999999999999998,
+          "dominant_class_share": 0.5080763582966226,
+          "examples": [
+            {
+              "id": 7241,
+              "activation": 18.423337936401367,
+              "predicted": 2,
+              "gold": 2,
+              "text": "Software revenue pushes up Oracle 's Q2 earnings Oracle Corp. reported second-quarter 2005 earnings that beat analyst expectations on Monday, thanks to new software revenue and continued gains from license updates and product support."
+            },
+            {
+              "id": 3155,
+              "activation": 18.065359115600586,
+              "predicted": 2,
+              "gold": 3,
+              "text": "PeopleSoft down on testimony, forecast Investors react to a disappointing earnings projection and to testimony that dampens hopes of negotiations with Oracle."
+            },
+            {
+              "id": 6116,
+              "activation": 18.065208435058594,
+              "predicted": 2,
+              "gold": 2,
+              "text": "Gleaning Insights From Berkshire Other than Comcast and ServiceMaster additions, it's been a quiet quarter of trading for this portfolio."
+            },
+            {
+              "id": 239,
+              "activation": 17.996469497680664,
+              "predicted": 2,
+              "gold": 2,
+              "text": "After Wait, Google Set for Market Debut NEW YORK (Reuters) - Shares of Google Inc. will make their Nasdaq stock market debut on Thursday after the year's most anticipated initial public offering priced far below initial estimates, raising $1.67 billion."
+            },
+            {
+              "id": 941,
+              "activation": 17.901952743530273,
+              "predicted": 2,
+              "gold": 3,
+              "text": "IT seeing steady but slow growth: Forrester projects 7 percent ... Tech companies waiting for a big resurgence in spending on computer hardware, software, networks and staff better plan to wait about four more years, Forrester Research projected yesterday."
+            }
+          ]
+        },
+        {
+          "name": null,
+          "id": 340,
+          "n_active": 471,
+          "dominant_class": "business",
+          "flip_rate": 0.006369426751592357,
+          "flip_rate_baseline_random_latent": 0.0,
+          "n_flipped": 3,
+          "n_baseline_documents": 471,
+          "concept_sim": 0.11667786753383459,
+          "concept_sim_baseline_random_documents": 0.04991127406227242,
+          "enriched_words": [
+            {
+              "word": "economy",
+              "log_odds": 4.574215108861856,
+              "active_documents": 14,
+              "other_documents": 0
+            },
+            {
+              "word": "regulators",
+              "log_odds": 4.500572737898768,
+              "active_documents": 13,
+              "other_documents": 0
+            },
+            {
+              "word": "stake",
+              "log_odds": 4.500572737898768,
+              "active_documents": 13,
+              "other_documents": 0
+            },
+            {
+              "word": "airbus",
+              "log_odds": 4.421433046663417,
+              "active_documents": 12,
+              "other_documents": 0
+            },
+            {
+              "word": "forecast",
+              "log_odds": 4.335877523824746,
+              "active_documents": 11,
+              "other_documents": 0
+            },
+            {
+              "word": "dow",
+              "log_odds": 4.242736547371474,
+              "active_documents": 10,
+              "other_documents": 0
+            },
+            {
+              "word": "futures",
+              "log_odds": 4.140488585804919,
+              "active_documents": 9,
+              "other_documents": 0
+            },
+            {
+              "word": "profit",
+              "log_odds": 4.049131422760606,
+              "active_documents": 40,
+              "other_documents": 2
+            },
+            {
+              "word": "arthritis",
+              "log_odds": 4.027103122641265,
+              "active_documents": 8,
+              "other_documents": 0
+            },
+            {
+              "word": "chain",
+              "log_odds": 4.027103122641265,
+              "active_documents": 8,
+              "other_documents": 0
+            }
+          ],
+          "chi2_overlap": 0.3,
+          "chi2_overlap_baseline_chance": 0.0020242095461722198,
+          "chi2_overlap_baseline_other_classes": 0.0,
+          "dominant_class_share": 0.9978768577494692,
+          "examples": [
+            {
+              "id": 5518,
+              "activation": 15.727801322937012,
+              "predicted": 2,
+              "gold": 2,
+              "text": "Jones confirms deal to buy Barneys Jones Apparel Group said Thursday it struck a deal to acquire Barneys New York Inc., agreeing to pay $400 million for the upscale clothing retailer 's outstanding stock and debt."
+            },
+            {
+              "id": 301,
+              "activation": 15.51416301727295,
+              "predicted": 2,
+              "gold": 2,
+              "text": "Before-the Bell; Rouse Co. Shares Jump RSE.N jumped before the bell after General Growth Properties Inc. GGP.N , the No. 2 U.S. shopping mall owner, on Friday said it would buy Rouse for $7.2 billion."
+            },
+            {
+              "id": 245,
+              "activation": 15.382559776306152,
+              "predicted": 2,
+              "gold": 2,
+              "text": "State, drug chains reach agreement The state of Maine, Rite Aid Corp., and Community Pharmacy LP have agreed to a consent decree placing conditions on the sale of five Community Pharmacy stores to Rite Aid."
+            },
+            {
+              "id": 3934,
+              "activation": 15.06988525390625,
+              "predicted": 2,
+              "gold": 2,
+              "text": "Phony bids put insurance firm in real trouble When Greenville County in South Carolina borrowed $800 million two years ago to expand its public schools, insurance broker Marsh & McLennan Cos."
+            },
+            {
+              "id": 2319,
+              "activation": 15.014447212219238,
+              "predicted": 2,
+              "gold": 2,
+              "text": "Wonder Bread, Twinkies maker files for bankruptcy Interstate Bakeries Corp. , the purveyor of lunch box staples Wonder Bread and Twinkies, filed for bankruptcy protection yesterday, felled by the combination of a more health conscious public and smothering operational costs."
+            }
+          ]
+        },
+        {
+          "name": null,
+          "id": 1,
+          "n_active": 460,
+          "dominant_class": "sci_tech",
+          "flip_rate": 0.058695652173913045,
+          "flip_rate_baseline_random_latent": 0.010869565217391304,
+          "n_flipped": 27,
+          "n_baseline_documents": 460,
+          "concept_sim": 0.10883716533222079,
+          "concept_sim_baseline_random_documents": 0.04956407303838965,
+          "enriched_words": [
+            {
+              "word": "users",
+              "log_odds": 5.152894240867692,
+              "active_documents": 24,
+              "other_documents": 0
+            },
+            {
+              "word": "linux",
+              "log_odds": 5.063164995994804,
+              "active_documents": 22,
+              "other_documents": 0
+            },
+            {
+              "word": "server",
+              "log_odds": 4.739419824549243,
+              "active_documents": 16,
+              "other_documents": 0
+            },
+            {
+              "word": "nasa",
+              "log_odds": 4.674652275611004,
+              "active_documents": 15,
+              "other_documents": 0
+            },
+            {
+              "word": "computers",
+              "log_odds": 4.605718747706643,
+              "active_documents": 14,
+              "other_documents": 0
+            },
+            {
+              "word": "browser",
+              "log_odds": 4.5320226463261415,
+              "active_documents": 13,
+              "other_documents": 0
+            },
+            {
+              "word": "enterprise",
+              "log_odds": 4.452829461406072,
+              "active_documents": 12,
+              "other_documents": 0
+            },
+            {
+              "word": "ipod",
+              "log_odds": 4.3672206800541975,
+              "active_documents": 11,
+              "other_documents": 0
+            },
+            {
+              "word": "yahoo",
+              "log_odds": 4.3672206800541975,
+              "active_documents": 11,
+              "other_documents": 0
+            },
+            {
+              "word": "dell",
+              "log_odds": 4.274026678711753,
+              "active_documents": 10,
+              "other_documents": 0
+            }
+          ],
+          "chi2_overlap": 0.6,
+          "chi2_overlap_baseline_chance": 0.0020242095461722198,
+          "chi2_overlap_baseline_other_classes": 0.0,
+          "dominant_class_share": 0.9521739130434783,
+          "examples": [
+            {
+              "id": 1325,
+              "activation": 12.787156105041504,
+              "predicted": 3,
+              "gold": 3,
+              "text": "HDS aims virtual Lightning at EMC, IBM Discovers virtualisation just as everyone else is trying to forget it"
+            },
+            {
+              "id": 1009,
+              "activation": 12.73515796661377,
+              "predicted": 3,
+              "gold": 3,
+              "text": "Ooh la la, Apple unveils new iMac (SiliconValley.com) SiliconValley.com - Attempting to capitalize on iPod mania, Apple Computer Tuesday unveiled a fast new version of the iMac that it all but touted as a smart accessory for the sexy music players."
+            },
+            {
+              "id": 2133,
+              "activation": 12.694619178771973,
+              "predicted": 3,
+              "gold": 3,
+              "text": "Sun Sets Sights on Linux Vendors (AP) AP - After years of battling Microsoft Corp., Sun Microsystems Inc. has set its sights on Linux vendors, seeking to jump into a low-end but high-volume market it's been accused of ignoring."
+            },
+            {
+              "id": 2712,
+              "activation": 12.655722618103027,
+              "predicted": 3,
+              "gold": 3,
+              "text": "New defense consortium aims for greater systems interoperability SEPTEMBER 28, 2004 (COMPUTERWORLD) - An international consortium of 28 defense-oriented companies hopes to develop standards for a network-centric framework that allows a variety of communications and information systems and sensors to interact on a"
+            },
+            {
+              "id": 3623,
+              "activation": 12.614021301269531,
+              "predicted": 3,
+              "gold": 3,
+              "text": "SGI to Ship Intel Linux Workstation (Ziff Davis) Ziff Davis - Silicon Graphics Inc. will ship a new ultra high performance Intel Itanium-based Linux workstation designed for scientific and medical applications."
+            }
+          ]
+        },
+        {
+          "name": null,
+          "id": 162,
+          "n_active": 410,
+          "dominant_class": "world",
+          "flip_rate": 0.0024390243902439024,
+          "flip_rate_baseline_random_latent": 0.0,
+          "n_flipped": 1,
+          "n_baseline_documents": 410,
+          "concept_sim": 0.11743673742653299,
+          "concept_sim_baseline_random_documents": 0.04982828187267727,
+          "enriched_words": [
+            {
+              "word": "troops",
+              "log_odds": 5.468126325757158,
+              "active_documents": 28,
+              "other_documents": 0
+            },
+            {
+              "word": "baghdad",
+              "log_odds": 5.390151835795621,
+              "active_documents": 26,
+              "other_documents": 0
+            },
+            {
+              "word": "palestinian",
+              "log_odds": 5.262235464105855,
+              "active_documents": 23,
+              "other_documents": 0
+            },
+            {
+              "word": "israeli",
+              "log_odds": 5.065379841887987,
+              "active_documents": 19,
+              "other_documents": 0
+            },
+            {
+              "word": "arafat",
+              "log_odds": 5.01018508661096,
+              "active_documents": 18,
+              "other_documents": 0
+            },
+            {
+              "word": "gaza",
+              "log_odds": 5.01018508661096,
+              "active_documents": 18,
+              "other_documents": 0
+            },
+            {
+              "word": "yasser",
+              "log_odds": 5.01018508661096,
+              "active_documents": 18,
+              "other_documents": 0
+            },
+            {
+              "word": "darfur",
+              "log_odds": 4.952070704821153,
+              "active_documents": 17,
+              "other_documents": 0
+            },
+            {
+              "word": "afghanistan",
+              "log_odds": 4.890692132369749,
+              "active_documents": 16,
+              "other_documents": 0
+            },
+            {
+              "word": "killing",
+              "log_odds": 4.890692132369749,
+              "active_documents": 16,
+              "other_documents": 0
+            }
+          ],
+          "chi2_overlap": 1.0,
+          "chi2_overlap_baseline_chance": 0.0020242095461722198,
+          "chi2_overlap_baseline_other_classes": 0.0,
+          "dominant_class_share": 0.9975609756097561,
+          "examples": [
+            {
+              "id": 402,
+              "activation": 11.703940391540527,
+              "predicted": 0,
+              "gold": 0,
+              "text": "Plane crashes into Venezuelan mountain killing 25 : A military plane crashed into a mountain in Central Venezuela, killing 25 people, including five children, the Air Force rescue team said in a statement."
+            },
+            {
+              "id": 131,
+              "activation": 11.590741157531738,
+              "predicted": 0,
+              "gold": 0,
+              "text": "Shelling, shooting resumes in breakaway Georgian region (AFP) AFP - Georgian and South Ossetian forces overnight accused each other of trying to storm the other side's positions in Georgia's breakaway region of South Ossetia, as four Georgian soldiers were reported to be wounded."
+            },
+            {
+              "id": 7029,
+              "activation": 11.54947280883789,
+              "predicted": 0,
+              "gold": 0,
+              "text": "Six Iraqi national guards, 10 civilians wounded in Mosul attacks MOSUL, Iraq, Dec 9 (AFP) - Six Iraqi national guardsmen and 10 civilians were wounded in two bomb attacks in the northern city of Mosul on Thursday, police said."
+            },
+            {
+              "id": 2108,
+              "activation": 11.486197471618652,
+              "predicted": 0,
+              "gold": 0,
+              "text": "Car Bomb Kills Three in Mosul (AP) AP - A car bomb exploded in the northern Iraq city of Mosul on Monday, killing three people, hospital police said."
+            },
+            {
+              "id": 7544,
+              "activation": 11.474474906921387,
+              "predicted": 0,
+              "gold": 0,
+              "text": "Rebels in Battered Congo Town Declare Victory (Reuters) Reuters - Rebel soldiers confronting army loyalists near this deserted Congolese farming town declared victory on Friday after clashes that stirred fears of fresh violence in turbulent central Africa."
+            }
+          ]
+        },
+        {
+          "name": null,
+          "id": 310,
+          "n_active": 400,
+          "dominant_class": "business",
+          "flip_rate": 0.0,
+          "flip_rate_baseline_random_latent": 0.0025,
+          "n_flipped": 0,
+          "n_baseline_documents": 400,
+          "concept_sim": 0.12281766276343972,
+          "concept_sim_baseline_random_documents": 0.049324666851964696,
+          "enriched_words": [
+            {
+              "word": "dow",
+              "log_odds": 4.4551658278536,
+              "active_documents": 10,
+              "other_documents": 0
+            },
+            {
+              "word": "futures",
+              "log_odds": 4.3525248231455,
+              "active_documents": 9,
+              "other_documents": 0
+            },
+            {
+              "word": "chain",
+              "log_odds": 4.238748166243671,
+              "active_documents": 8,
+              "other_documents": 0
+            },
+            {
+              "word": "kmart",
+              "log_odds": 4.11104049265467,
+              "active_documents": 7,
+              "other_documents": 0
+            },
+            {
+              "word": "opec",
+              "log_odds": 4.11104049265467,
+              "active_documents": 7,
+              "other_documents": 0
+            },
+            {
+              "word": "yukos",
+              "log_odds": 4.11104049265467,
+              "active_documents": 7,
+              "other_documents": 0
+            },
+            {
+              "word": "assets",
+              "log_odds": 3.965401576585525,
+              "active_documents": 6,
+              "other_documents": 0
+            },
+            {
+              "word": "forecasts",
+              "log_odds": 3.965401576585525,
+              "active_documents": 6,
+              "other_documents": 0
+            },
+            {
+              "word": "petroleum",
+              "log_odds": 3.965401576585525,
+              "active_documents": 6,
+              "other_documents": 0
+            },
+            {
+              "word": "boosted",
+              "log_odds": 3.795815845000579,
+              "active_documents": 5,
+              "other_documents": 0
+            }
+          ],
+          "chi2_overlap": 0.0,
+          "chi2_overlap_baseline_chance": 0.0020242095461722198,
+          "chi2_overlap_baseline_other_classes": 0.0,
+          "dominant_class_share": 1.0,
+          "examples": [
+            {
+              "id": 5523,
+              "activation": 12.064984321594238,
+              "predicted": 2,
+              "gold": 2,
+              "text": "Jones Buys Barneys in $400 Million Deal A company with a middle-brow reputation announced a deal today to buy the singularly trendy clothing chain."
+            },
+            {
+              "id": 180,
+              "activation": 12.054123878479004,
+              "predicted": 2,
+              "gold": 2,
+              "text": "Kroger's Profit Up; Price Cuts Weigh NEW YORK (Reuters) - Kroger Co., the top U.S. grocer, on Tuesday posted a 29 percent rise in quarterly profit due to cost controls, but price cuts to lure shoppers caused earnings to miss Wall Street estimates and shares fell."
+            },
+            {
+              "id": 734,
+              "activation": 12.048961639404297,
+              "predicted": 2,
+              "gold": 2,
+              "text": "Bon-Ton's Succession Success The transition atop the department store company looks like a pleasant non-story."
+            },
+            {
+              "id": 1469,
+              "activation": 11.558834075927734,
+              "predicted": 2,
+              "gold": 2,
+              "text": "Oil Firm After 4 Percent Jump Oil prices held firm on Friday after leaping almost $2 a day earlier on news US crude stocks sank to a five-month low last week and distillate fuels barely grew ahead of winter."
+            },
+            {
+              "id": 4989,
+              "activation": 11.526126861572266,
+              "predicted": 2,
+              "gold": 2,
+              "text": "Stocks to Open Up As Election Day Starts Dow Jones futures rose 37 points recently, while Nasdaq futures climbed 6 points and Standard & Poor 's futures edged up 3.60 points."
+            }
+          ]
+        },
+        {
+          "name": null,
+          "id": 87,
+          "n_active": 388,
+          "dominant_class": "world",
+          "flip_rate": 0.005154639175257732,
+          "flip_rate_baseline_random_latent": 0.002577319587628866,
+          "n_flipped": 2,
+          "n_baseline_documents": 388,
+          "concept_sim": 0.12692718878778694,
+          "concept_sim_baseline_random_documents": 0.05024403316554384,
+          "enriched_words": [
+            {
+              "word": "troops",
+              "log_odds": 5.541100359779473,
+              "active_documents": 28,
+              "other_documents": 0
+            },
+            {
+              "word": "baghdad",
+              "log_odds": 5.462808487927319,
+              "active_documents": 26,
+              "other_documents": 0
+            },
+            {
+              "word": "palestinian",
+              "log_odds": 5.334422371190152,
+              "active_documents": 23,
+              "other_documents": 0
+            },
+            {
+              "word": "israeli",
+              "log_odds": 5.136951954411317,
+              "active_documents": 19,
+              "other_documents": 0
+            },
+            {
+              "word": "arafat",
+              "log_odds": 5.081605516578009,
+              "active_documents": 18,
+              "other_documents": 0
+            },
+            {
+              "word": "gaza",
+              "log_odds": 5.081605516578009,
+              "active_documents": 18,
+              "other_documents": 0
+            },
+            {
+              "word": "yasser",
+              "log_odds": 5.081605516578009,
+              "active_documents": 18,
+              "other_documents": 0
+            },
+            {
+              "word": "darfur",
+              "log_odds": 5.023340246001526,
+              "active_documents": 17,
+              "other_documents": 0
+            },
+            {
+              "word": "afghanistan",
+              "log_odds": 4.961811572316792,
+              "active_documents": 16,
+              "other_documents": 0
+            },
+            {
+              "word": "killing",
+              "log_odds": 4.961811572316792,
+              "active_documents": 16,
+              "other_documents": 0
+            }
+          ],
+          "chi2_overlap": 1.0,
+          "chi2_overlap_baseline_chance": 0.0020242095461722198,
+          "chi2_overlap_baseline_other_classes": 0.0,
+          "dominant_class_share": 0.9819587628865979,
+          "examples": [
+            {
+              "id": 1224,
+              "activation": 9.046055793762207,
+              "predicted": 0,
+              "gold": 0,
+              "text": "India and Pakistan wind up talks, deadlock on Kashmir (AFP) AFP - The foreign ministers of India and Pakistan held a closing round of talks amid reports of progress on peripheral issues, but the nuclear rivals remained deadlocked on Kashmir."
+            },
+            {
+              "id": 6451,
+              "activation": 8.82565975189209,
+              "predicted": 0,
+              "gold": 0,
+              "text": "Mounties left in dark by U.S. on deportation of Syrian-born Canadian (Canadian Press) Canadian Press - OTTAWA (CP) - The Mounties provided information on Maher Arar to American authorities but were left in the dark when the U.S. deported the Canadian citizen to Syria, newly released documents show."
+            },
+            {
+              "id": 5236,
+              "activation": 8.674838066101074,
+              "predicted": 0,
+              "gold": 0,
+              "text": "Israel to present PA with 'good will ' steps in coming days Israel will respond with a series of positive gestures if the successors to Palestinian Authority Chairman Yasser Arafat will implement security reforms and a \"real \" cease-fire felt on the ground in the territories, Israeli security and diplomatic sources"
+            },
+            {
+              "id": 3705,
+              "activation": 8.609140396118164,
+              "predicted": 0,
+              "gold": 0,
+              "text": "Iraqi forces raid Ramadi mosques US forces stepped up operations yesterday across a wide swath of the Sunni insurgent strongholds northwest of the capital, pounding targets in three urban centers from the air and supporting Iraqi troops in raids on mosques suspected of harboring"
+            },
+            {
+              "id": 6401,
+              "activation": 8.50531005859375,
+              "predicted": 0,
+              "gold": 0,
+              "text": "US-Israel ties hang on Palestinian Vote In a pace-setting adventure next January that could herald a new beginning in the Middle East or spell disaster for all is the election of a Palestinian successor to the charismatic Yasser Arafat and a new Baghdad regime that could bring to an end the"
+            }
+          ]
+        },
+        {
+          "name": null,
+          "id": 206,
+          "n_active": 340,
+          "dominant_class": "business",
+          "flip_rate": 0.020588235294117647,
+          "flip_rate_baseline_random_latent": 0.011764705882352941,
+          "n_flipped": 7,
+          "n_baseline_documents": 340,
+          "concept_sim": 0.11412622337756445,
+          "concept_sim_baseline_random_documents": 0.04951058793566106,
+          "enriched_words": [
+            {
+              "word": "economic",
+              "log_odds": 5.549371097343197,
+              "active_documents": 24,
+              "other_documents": 0
+            },
+            {
+              "word": "economy",
+              "log_odds": 4.993739922086791,
+              "active_documents": 14,
+              "other_documents": 0
+            },
+            {
+              "word": "dow",
+              "log_odds": 4.658789819248484,
+              "active_documents": 10,
+              "other_documents": 0
+            },
+            {
+              "word": "average",
+              "log_odds": 4.441447524777109,
+              "active_documents": 8,
+              "other_documents": 0
+            },
+            {
+              "word": "currency",
+              "log_odds": 4.313281376563333,
+              "active_documents": 7,
+              "other_documents": 0
+            },
+            {
+              "word": "opec",
+              "log_odds": 4.313281376563333,
+              "active_documents": 7,
+              "other_documents": 0
+            },
+            {
+              "word": "yukos",
+              "log_odds": 4.313281376563333,
+              "active_documents": 7,
+              "other_documents": 0
+            },
+            {
+              "word": "oil",
+              "log_odds": 4.270525816620001,
+              "active_documents": 55,
+              "other_documents": 4
+            },
+            {
+              "word": "forecasts",
+              "log_odds": 4.167186518710055,
+              "active_documents": 6,
+              "other_documents": 0
+            },
+            {
+              "word": "inflation",
+              "log_odds": 4.167186518710055,
+              "active_documents": 6,
+              "other_documents": 0
+            }
+          ],
+          "chi2_overlap": 0.3,
+          "chi2_overlap_baseline_chance": 0.0020242095461722198,
+          "chi2_overlap_baseline_other_classes": 0.0,
+          "dominant_class_share": 0.8323529411764706,
+          "examples": [
+            {
+              "id": 6985,
+              "activation": 16.252634048461914,
+              "predicted": 2,
+              "gold": 0,
+              "text": "Data revision shows Japan's economy grew slightly in July-September (Canadian Press) Canadian Press - TOKYO (AP) - Japan's economy barely grew during the quarter ending Sept. 30 and in the April-June period it actually shrank instead of squeezing out slight growth, according to revised government data released Wednesday."
+            },
+            {
+              "id": 1123,
+              "activation": 15.657459259033203,
+              "predicted": 2,
+              "gold": 2,
+              "text": "Indian inflation peaks on imports Indian inflation hits its highest level in more than three years, boosted by increasing energy and food costs."
+            },
+            {
+              "id": 443,
+              "activation": 15.436463356018066,
+              "predicted": 2,
+              "gold": 2,
+              "text": "Oil price down as Iraq fears ease The price of oil has fallen as fears about interruptions to supplies being pumped out of Iraq eased slightly."
+            },
+            {
+              "id": 7462,
+              "activation": 14.662922859191895,
+              "predicted": 2,
+              "gold": 2,
+              "text": "EU to Lift U.S. Sanctions Jan. 1 BRUSSELS (Reuters) - The European Commission is sticking with its plan to lift sanctions on $4 billion worth of U.S. goods on Jan. 1 following Washington's repeal of export tax subsidies in October, a spokeswoman said on Thursday."
+            },
+            {
+              "id": 4941,
+              "activation": 14.533892631530762,
+              "predicted": 2,
+              "gold": 2,
+              "text": "Singapore 's unemployment rate eases to 3.4 as economy expands SINGAPORE : Singapore 's unemployment rate has fallen to its lowest level in five years on the back of strong economic growth in the first half of the year, the government said Monday."
+            }
+          ]
+        },
+        {
+          "name": null,
+          "id": 213,
+          "n_active": 336,
+          "dominant_class": "sci_tech",
+          "flip_rate": 0.020833333333333332,
+          "flip_rate_baseline_random_latent": 0.020833333333333332,
+          "n_flipped": 7,
+          "n_baseline_documents": 336,
+          "concept_sim": 0.12406634218086852,
+          "concept_sim_baseline_random_documents": 0.050370220150874424,
+          "enriched_words": [
+            {
+              "word": "browser",
+              "log_odds": 4.933917809078453,
+              "active_documents": 13,
+              "other_documents": 0
+            },
+            {
+              "word": "yahoo",
+              "log_odds": 4.767411811295604,
+              "active_documents": 11,
+              "other_documents": 0
+            },
+            {
+              "word": "explorer",
+              "log_odds": 4.45595656314663,
+              "active_documents": 8,
+              "other_documents": 0
+            },
+            {
+              "word": "firefox",
+              "log_odds": 4.45595656314663,
+              "active_documents": 8,
+              "other_documents": 0
+            },
+            {
+              "word": "spam",
+              "log_odds": 4.3277539041747275,
+              "active_documents": 7,
+              "other_documents": 0
+            },
+            {
+              "word": "updates",
+              "log_odds": 4.3277539041747275,
+              "active_documents": 7,
+              "other_documents": 0
+            },
+            {
+              "word": "voip",
+              "log_odds": 4.3277539041747275,
+              "active_documents": 7,
+              "other_documents": 0
+            },
+            {
+              "word": "internet",
+              "log_odds": 4.305385439465638,
+              "active_documents": 45,
+              "other_documents": 3
+            },
+            {
+              "word": "ie",
+              "log_odds": 4.181622755184875,
+              "active_documents": 6,
+              "other_documents": 0
+            },
+            {
+              "word": "itunes",
+              "log_odds": 4.181622755184875,
+              "active_documents": 6,
+              "other_documents": 0
+            }
+          ],
+          "chi2_overlap": 0.3,
+          "chi2_overlap_baseline_chance": 0.0020242095461722198,
+          "chi2_overlap_baseline_other_classes": 0.0,
+          "dominant_class_share": 0.8809523809523809,
+          "examples": [
+            {
+              "id": 5139,
+              "activation": 11.369439125061035,
+              "predicted": 3,
+              "gold": 3,
+              "text": "Convicted spammer gets nine years in slammer A brother and sister have been convicted of three felony charges of sending thousands of junk e-mails; one of them was sentenced to nine years in prison, the other was fined $7,500."
+            },
+            {
+              "id": 722,
+              "activation": 10.650338172912598,
+              "predicted": 3,
+              "gold": 3,
+              "text": "Spike Lee Wins Cybersquatting Case Against Porn Site Movie director Spike Lee has won his cybersquatting case against a Philippines-based operator who misused the domain name to redirect surfers to a pornographic Web Site, arbitrators ruled Friday."
+            },
+            {
+              "id": 8,
+              "activation": 9.946539878845215,
+              "predicted": 3,
+              "gold": 3,
+              "text": "E-mail scam targets police chief Wiltshire Police warns about \"phishing\" after its fraud squad chief was targeted."
+            },
+            {
+              "id": 3183,
+              "activation": 9.91439437866211,
+              "predicted": 3,
+              "gold": 2,
+              "text": "webcrawler: A9.com is cool NOW heres something else thats off the mind. Theres no more need to make mental or computer notes while searching the Internet."
+            },
+            {
+              "id": 1004,
+              "activation": 9.781723976135254,
+              "predicted": 3,
+              "gold": 3,
+              "text": "Old Rumors of Gay Sex Prove Powerful on Web Va. GOP members chose Del. Thelma Drake (Norfolk) to replace Rep. Edward L. Schrock after he resigned amidst allegations Schrock indulged in or solicited gay sex."
+            }
+          ]
+        },
+        {
+          "name": null,
+          "id": 355,
+          "n_active": 326,
+          "dominant_class": "world",
+          "flip_rate": 0.012269938650306749,
+          "flip_rate_baseline_random_latent": 0.012269938650306749,
+          "n_flipped": 4,
+          "n_baseline_documents": 326,
+          "concept_sim": 0.11650311899031199,
+          "concept_sim_baseline_random_documents": 0.04937757644952091,
+          "enriched_words": [
+            {
+              "word": "peace",
+              "log_odds": 5.60300891287399,
+              "active_documents": 24,
+              "other_documents": 0
+            },
+            {
+              "word": "arafat",
+              "log_odds": 5.302465961533041,
+              "active_documents": 18,
+              "other_documents": 0
+            },
+            {
+              "word": "yasser",
+              "log_odds": 5.302465961533041,
+              "active_documents": 18,
+              "other_documents": 0
+            },
+            {
+              "word": "elections",
+              "log_odds": 5.115857758491898,
+              "active_documents": 15,
+              "other_documents": 0
+            },
+            {
+              "word": "blair",
+              "log_odds": 5.045961253044277,
+              "active_documents": 14,
+              "other_documents": 0
+            },
+            {
+              "word": "sharon",
+              "log_odds": 4.804605426182141,
+              "active_documents": 11,
+              "other_documents": 0
+            },
+            {
+              "word": "ariel",
+              "log_odds": 4.7104690883734515,
+              "active_documents": 10,
+              "other_documents": 0
+            },
+            {
+              "word": "democracy",
+              "log_odds": 4.607231053067954,
+              "active_documents": 9,
+              "other_documents": 0
+            },
+            {
+              "word": "jerusalem",
+              "log_odds": 4.607231053067954,
+              "active_documents": 9,
+              "other_documents": 0
+            },
+            {
+              "word": "iran",
+              "log_odds": 4.492860761278258,
+              "active_documents": 8,
+              "other_documents": 0
+            }
+          ],
+          "chi2_overlap": 0.5,
+          "chi2_overlap_baseline_chance": 0.0020242095461722198,
+          "chi2_overlap_baseline_other_classes": 0.0,
+          "dominant_class_share": 0.9754601226993865,
+          "examples": [
+            {
+              "id": 5711,
+              "activation": 13.827823638916016,
+              "predicted": 0,
+              "gold": 0,
+              "text": "Obama Balances Stardom, Local Interests (AP) AP - In the days since he was elected to the U.S. Senate, Barack Obama has chatted by phone with President Bush, had his picture in People magazine and appeared several times on national television."
+            },
+            {
+              "id": 3044,
+              "activation": 13.524590492248535,
+              "predicted": 0,
+              "gold": 0,
+              "text": "Brown calls for Labour unity Chancellor Gordon Brown has sought to quell speculation over who should run the Labour Party and turned the attack on the opposition Conservatives."
+            },
+            {
+              "id": 5806,
+              "activation": 12.733528137207031,
+              "predicted": 0,
+              "gold": 0,
+              "text": "Blair builds Atlantic bridge Tony Blair last night put worldwide political and human rights at the centre of his hopes to revitalise the United Nations and bring the United States and Europe closer together again in pursuit of global democracy."
+            },
+            {
+              "id": 5067,
+              "activation": 12.575222969055176,
+              "predicted": 0,
+              "gold": 2,
+              "text": "Quick end to US election crucial US President George W. Bush is on the verge of a re-election victory, but Democratic challenger John Kerry is not conceding defeat, at least not now."
+            },
+            {
+              "id": 1827,
+              "activation": 12.452648162841797,
+              "predicted": 0,
+              "gold": 0,
+              "text": "Democrats Seek Louder Voice From Edwards At a time when Vice President Dick Cheney has been mocking John Kerry, John Edwards has adopted a lower-profile stance."
+            }
+          ]
+        },
+        {
+          "name": null,
+          "id": 233,
+          "n_active": 280,
+          "dominant_class": "sports",
+          "flip_rate": 0.0,
+          "flip_rate_baseline_random_latent": 0.0,
+          "n_flipped": 0,
+          "n_baseline_documents": 280,
+          "concept_sim": 0.14025278477735276,
+          "concept_sim_baseline_random_documents": 0.0499325303055328,
+          "enriched_words": [
+            {
+              "word": "yankees",
+              "log_odds": 5.157087524905803,
+              "active_documents": 13,
+              "other_documents": 0
+            },
+            {
+              "word": "sox",
+              "log_odds": 4.448303903828879,
+              "active_documents": 19,
+              "other_documents": 1
+            },
+            {
+              "word": "49ers",
+              "log_odds": 4.400368321749486,
+              "active_documents": 6,
+              "other_documents": 0
+            },
+            {
+              "word": "cubs",
+              "log_odds": 4.400368321749486,
+              "active_documents": 6,
+              "other_documents": 0
+            },
+            {
+              "word": "offense",
+              "log_odds": 4.400368321749486,
+              "active_documents": 6,
+              "other_documents": 0
+            },
+            {
+              "word": "yanks",
+              "log_odds": 4.400368321749486,
+              "active_documents": 6,
+              "other_documents": 0
+            },
+            {
+              "word": "nhl",
+              "log_odds": 4.229677869442936,
+              "active_documents": 5,
+              "other_documents": 0
+            },
+            {
+              "word": "orioles",
+              "log_odds": 4.229677869442936,
+              "active_documents": 5,
+              "other_documents": 0
+            },
+            {
+              "word": "pistons",
+              "log_odds": 4.229677869442936,
+              "active_documents": 5,
+              "other_documents": 0
+            },
+            {
+              "word": "anaheim",
+              "log_odds": 4.025383981611365,
+              "active_documents": 4,
+              "other_documents": 0
+            }
+          ],
+          "chi2_overlap": 0.2,
+          "chi2_overlap_baseline_chance": 0.0020242095461722198,
+          "chi2_overlap_baseline_other_classes": 0.0,
+          "dominant_class_share": 0.975,
+          "examples": [
+            {
+              "id": 5694,
+              "activation": 14.418283462524414,
+              "predicted": 1,
+              "gold": 1,
+              "text": "This silence can't be golden What does Larry Bird think of Ron Artest's recent sabbatical? He's not saying. But given that this was a guy who came out of traction to play a game, we can pretty much assume what he has said behind closed doors."
+            },
+            {
+              "id": 2036,
+              "activation": 14.298259735107422,
+              "predicted": 1,
+              "gold": 1,
+              "text": "Pitchers finally getting job done? At least it 's a start This is a mirage or a sight to behold. This is something you can 't trust with your own eyes, or maybe what you 're watching is real."
+            },
+            {
+              "id": 6883,
+              "activation": 13.952640533447266,
+              "predicted": 1,
+              "gold": 1,
+              "text": "Meanwhile Bud tells DC, a deal is a deal Two days after city officials gave preliminary approval to finance a ballpark for the Nationals, Major League Baseball Commissioner Bud Selig said he would not renegotiate part of the stadium agreement with the DC Council."
+            },
+            {
+              "id": 4777,
+              "activation": 13.708012580871582,
+              "predicted": 1,
+              "gold": 1,
+              "text": "Boston Red Sox outperform their owner 's funds Boston Red Sox owner John Henry 's bet on baseball has paid off big with the team 's first World Series championship since 1918, but his calls in financial markets have been less blessed this year."
+            },
+            {
+              "id": 188,
+              "activation": 13.32716178894043,
+              "predicted": 1,
+              "gold": 1,
+              "text": "Veterans Committee counts for little The Hall of Fame released the latest Veterans Committee ballot yesterday. As you might (or might not) remember, there 's a (nearly) new committee in town."
+            }
+          ]
+        },
+        {
+          "name": null,
+          "id": 159,
+          "n_active": 110,
+          "dominant_class": "sci_tech",
+          "flip_rate": 0.03636363636363636,
+          "flip_rate_baseline_random_latent": 0.01818181818181818,
+          "n_flipped": 4,
+          "n_baseline_documents": 110,
+          "concept_sim": 0.08446932988934971,
+          "concept_sim_baseline_random_documents": 0.05018619644284693,
+          "enriched_words": [
+            {
+              "word": "warming",
+              "log_odds": 5.613075211727773,
+              "active_documents": 7,
+              "other_documents": 0
+            },
+            {
+              "word": "climate",
+              "log_odds": 5.460358909387658,
+              "active_documents": 6,
+              "other_documents": 0
+            },
+            {
+              "word": "spacecraft",
+              "log_odds": 5.2837809432132365,
+              "active_documents": 5,
+              "other_documents": 0
+            },
+            {
+              "word": "capsule",
+              "log_odds": 5.073676215517727,
+              "active_documents": 4,
+              "other_documents": 0
+            },
+            {
+              "word": "environmental",
+              "log_odds": 5.073676215517727,
+              "active_documents": 4,
+              "other_documents": 0
+            },
+            {
+              "word": "fossil",
+              "log_odds": 5.073676215517727,
+              "active_documents": 4,
+              "other_documents": 0
+            },
+            {
+              "word": "moon",
+              "log_odds": 5.073676215517727,
+              "active_documents": 4,
+              "other_documents": 0
+            },
+            {
+              "word": "solar",
+              "log_odds": 5.073676215517727,
+              "active_documents": 4,
+              "other_documents": 0
+            },
+            {
+              "word": "scientists",
+              "log_odds": 4.975607140414357,
+              "active_documents": 23,
+              "other_documents": 3
+            },
+            {
+              "word": "ancient",
+              "log_odds": 4.813015924818583,
+              "active_documents": 3,
+              "other_documents": 0
+            }
+          ],
+          "chi2_overlap": 0.2,
+          "chi2_overlap_baseline_chance": 0.0020242095461722198,
+          "chi2_overlap_baseline_other_classes": 0.0,
+          "dominant_class_share": 0.8454545454545455,
+          "examples": [
+            {
+              "id": 4671,
+              "activation": 14.381454467773438,
+              "predicted": 3,
+              "gold": 3,
+              "text": "Remains of New Species of Hobbit-Sized Human Found Scientists in Australia have found a new species of hobbit-sized humans who lived about 18,000 years ago on an Indonesian island in a discovery that adds another piece to the complex puzzle of human evolution."
+            },
+            {
+              "id": 6288,
+              "activation": 13.174577713012695,
+              "predicted": 3,
+              "gold": 3,
+              "text": "Britain 's Biggest Dinosaur Found in Isle of Wight (Update1) A prehistoric neck bone found 12 years ago by amateur fossil hunters in Britain belongs to the biggest dinosaur ever discovered in the UK and possibly Europe, a report published in the Cretaceous Research Journal said today."
+            },
+            {
+              "id": 7089,
+              "activation": 12.691447257995605,
+              "predicted": 3,
+              "gold": 3,
+              "text": "Lonely whale 's song remains a mystery A lone whale with a voice unlike any other has been wandering the Pacific for the past 12 years. Marine biologist Mary Ann Daher of Woods Hole Oceanographic Institution in Massachusetts, US, and her colleagues"
+            },
+            {
+              "id": 2381,
+              "activation": 12.38339614868164,
+              "predicted": 3,
+              "gold": 3,
+              "text": "Dino sucked in prey with its giraffe neck The fossil of a sea reptile with a neck twice as long as its body is solving the mystery of how some ancient reptiles used such unusually long appendages."
+            },
+            {
+              "id": 1086,
+              "activation": 12.30825424194336,
+              "predicted": 3,
+              "gold": 3,
+              "text": "Fossil Pushes Upright Walking Back 2 Million Years, Study Says \"Dating the beginnings of bipedalism is very important in the human story because, for many experts, it would mark a clear divergence from the ancestral/ape pattern and show that the human lineage had really begun, \" said Chris Stringer, director of the"
+            }
+          ]
+        },
+        {
+          "name": null,
+          "id": 68,
+          "n_active": 184,
+          "dominant_class": "sci_tech",
+          "flip_rate": 0.021739130434782608,
+          "flip_rate_baseline_random_latent": 0.03260869565217391,
+          "n_flipped": 4,
+          "n_baseline_documents": 184,
+          "concept_sim": 0.07248356188472625,
+          "concept_sim_baseline_random_documents": 0.051100282016160105,
+          "enriched_words": [
+            {
+              "word": "missile",
+              "log_odds": 4.506160651224541,
+              "active_documents": 4,
+              "other_documents": 0
+            },
+            {
+              "word": "medicine",
+              "log_odds": 4.249321347011666,
+              "active_documents": 3,
+              "other_documents": 0
+            },
+            {
+              "word": "phishing",
+              "log_odds": 4.249321347011666,
+              "active_documents": 3,
+              "other_documents": 0
+            },
+            {
+              "word": "scam",
+              "log_odds": 4.249321347011666,
+              "active_documents": 3,
+              "other_documents": 0
+            },
+            {
+              "word": "unwanted",
+              "log_odds": 4.249321347011666,
+              "active_documents": 3,
+              "other_documents": 0
+            },
+            {
+              "word": "crackdown",
+              "log_odds": 3.4069977017495647,
+              "active_documents": 4,
+              "other_documents": 1
+            },
+            {
+              "word": "amount",
+              "log_odds": 3.1501583975366887,
+              "active_documents": 3,
+              "other_documents": 1
+            },
+            {
+              "word": "fbi",
+              "log_odds": 3.1501583975366887,
+              "active_documents": 3,
+              "other_documents": 1
+            },
+            {
+              "word": "gay",
+              "log_odds": 3.1501583975366887,
+              "active_documents": 3,
+              "other_documents": 1
+            },
+            {
+              "word": "nobel",
+              "log_odds": 3.1501583975366887,
+              "active_documents": 3,
+              "other_documents": 1
+            }
+          ],
+          "chi2_overlap": 0.0,
+          "chi2_overlap_baseline_chance": 0.0020242095461722198,
+          "chi2_overlap_baseline_other_classes": 0.0,
+          "dominant_class_share": 0.5489130434782609,
+          "examples": [
+            {
+              "id": 6576,
+              "activation": 10.086965560913086,
+              "predicted": 0,
+              "gold": 0,
+              "text": "Toshiba claims Hollywood backing in war for next DVD standard (AFP) AFP - Toshiba said four major Hollywood studios had thrown their crucial weight behind High Definition DVD (HD-DVD), one of two disc formats contending to be the standard in next-generation DVDs."
+            },
+            {
+              "id": 4904,
+              "activation": 9.510396957397461,
+              "predicted": 3,
+              "gold": 3,
+              "text": "China Closes 1,600 Internet Cafes in Crackdown China shut 1,600 Internet cafes between February and August and imposed $12.1 million worth of fines for allowing children to play violent or adult-only games and other violations, state media said."
+            },
+            {
+              "id": 5823,
+              "activation": 9.241127967834473,
+              "predicted": 0,
+              "gold": 0,
+              "text": "MITTERAND PHONE-TAP TRIAL OPENS Proceedings are due to begin on a case that has scandalised France for over two decades. Twelve Mitterand-era government officials and senior police officers will face trial in Paris for running a phone tapping"
+            },
+            {
+              "id": 1226,
+              "activation": 9.018655776977539,
+              "predicted": 3,
+              "gold": 3,
+              "text": "Pornsters face life in China smut crackdown China is stepping up its hard line against internet pornography by threatening life imprisonment for anyoner caught peddling porn."
+            },
+            {
+              "id": 600,
+              "activation": 9.00409984588623,
+              "predicted": 0,
+              "gold": 2,
+              "text": "Belarus Bank Denies Money Laundering Charge A bank in Belarus has denied US charges that it laundered money for former Iraqi leader Saddam Hussein. Infobank, in a statement, said it has strictly followed international agreements related to the fight against illegal transactions."
+            }
+          ]
+        },
+        {
+          "name": null,
+          "id": 290,
+          "n_active": 141,
+          "dominant_class": "sports",
+          "flip_rate": 0.0,
+          "flip_rate_baseline_random_latent": 0.0,
+          "n_flipped": 0,
+          "n_baseline_documents": 141,
+          "concept_sim": 0.18543634747622226,
+          "concept_sim_baseline_random_documents": 0.049961708526457725,
+          "enriched_words": [
+            {
+              "word": "ncaa",
+              "log_odds": 5.0096335715384805,
+              "active_documents": 5,
+              "other_documents": 0
+            },
+            {
+              "word": "basketball",
+              "log_odds": 4.5944282871748,
+              "active_documents": 10,
+              "other_documents": 1
+            },
+            {
+              "word": "acc",
+              "log_odds": 4.5431027367930445,
+              "active_documents": 3,
+              "other_documents": 0
+            },
+            {
+              "word": "boise",
+              "log_odds": 4.5431027367930445,
+              "active_documents": 3,
+              "other_documents": 0
+            },
+            {
+              "word": "broncos",
+              "log_odds": 4.5431027367930445,
+              "active_documents": 3,
+              "other_documents": 0
+            },
+            {
+              "word": "cavs",
+              "log_odds": 4.5431027367930445,
+              "active_documents": 3,
+              "other_documents": 0
+            },
+            {
+              "word": "dartmouth",
+              "log_odds": 4.5431027367930445,
+              "active_documents": 3,
+              "other_documents": 0
+            },
+            {
+              "word": "lsu",
+              "log_odds": 4.5431027367930445,
+              "active_documents": 3,
+              "other_documents": 0
+            },
+            {
+              "word": "marshall",
+              "log_odds": 4.5431027367930445,
+              "active_documents": 3,
+              "other_documents": 0
+            },
+            {
+              "word": "oklahoma",
+              "log_odds": 4.5431027367930445,
+              "active_documents": 3,
+              "other_documents": 0
+            }
+          ],
+          "chi2_overlap": 0.0,
+          "chi2_overlap_baseline_chance": 0.0020242095461722198,
+          "chi2_overlap_baseline_other_classes": 0.0,
+          "dominant_class_share": 1.0,
+          "examples": [
+            {
+              "id": 6749,
+              "activation": 10.029309272766113,
+              "predicted": 1,
+              "gold": 1,
+              "text": "Cavs to Go Bowling in Boise The University of Virginia football team has accepted an invitation to the MPC Computers Bowl at 2 pm (EST) on Dec. 27 in Boise, Idaho."
+            },
+            {
+              "id": 6404,
+              "activation": 9.556458473205566,
+              "predicted": 1,
+              "gold": 1,
+              "text": "NAIA Coach Nears Matching Smith's Total (AP) AP - Harry Statham thought he was making a temporary stop when he took over as McKendree College's basketball coach in 1966. His dream was to win a state high school championship, but jobs at the premier high schools were hard to come by, especially for a young coach. Statham figured if he could put a few successful seasons together at McKendree, his alma mater, he'd be able to land a better job."
+            },
+            {
+              "id": 1282,
+              "activation": 9.288163185119629,
+              "predicted": 1,
+              "gold": 1,
+              "text": "Longhorns face steeper competition against Razorbacks The University of Texas football team is coming off a 65-0 victory over the North Texas Eagles. Texas dominated every facet of the game against the Eagles."
+            },
+            {
+              "id": 4646,
+              "activation": 9.146767616271973,
+              "predicted": 1,
+              "gold": 1,
+              "text": "Stanford ties Arizona in poll Media splits on who 's favorite in ... The two teams that shared the Pac-10 women 's basketball title last season -- Stanford and Arizona -- are primed to share it again, according to the annual poll released at Pac-10 media day Tuesday at HP Pavilion in San Jose."
+            },
+            {
+              "id": 4526,
+              "activation": 9.070897102355957,
+              "predicted": 1,
+              "gold": 1,
+              "text": "Dave Hyde column, October 25, 2004 In somber tones and professional adjectives, the president, the athletic director and the no-longer-the-football-coach took turns announcing a University of Florida firing Monday that was surprising only for coming sooner rather than later."
+            }
+          ]
+        },
+        {
+          "name": null,
+          "id": 163,
+          "n_active": 166,
+          "dominant_class": "business",
+          "flip_rate": 0.012048192771084338,
+          "flip_rate_baseline_random_latent": 0.006024096385542169,
+          "n_flipped": 2,
+          "n_baseline_documents": 166,
+          "concept_sim": 0.14738598416580104,
+          "concept_sim_baseline_random_documents": 0.04892663760601442,
+          "enriched_words": [
+            {
+              "word": "futures",
+              "log_odds": 5.39954076469609,
+              "active_documents": 9,
+              "other_documents": 0
+            },
+            {
+              "word": "currency",
+              "log_odds": 5.150533522672648,
+              "active_documents": 7,
+              "other_documents": 0
+            },
+            {
+              "word": "treasury",
+              "log_odds": 4.827917373930996,
+              "active_documents": 5,
+              "other_documents": 0
+            },
+            {
+              "word": "economy",
+              "log_odds": 4.677505997820347,
+              "active_documents": 13,
+              "other_documents": 1
+            },
+            {
+              "word": "economists",
+              "log_odds": 4.621073819361764,
+              "active_documents": 4,
+              "other_documents": 0
+            },
+            {
+              "word": "gdp",
+              "log_odds": 4.621073819361764,
+              "active_documents": 4,
+              "other_documents": 0
+            },
+            {
+              "word": "mortgage",
+              "log_odds": 4.621073819361764,
+              "active_documents": 4,
+              "other_documents": 0
+            },
+            {
+              "word": "slid",
+              "log_odds": 4.621073819361764,
+              "active_documents": 4,
+              "other_documents": 0
+            },
+            {
+              "word": "imf",
+              "log_odds": 4.363624402513342,
+              "active_documents": 3,
+              "other_documents": 0
+            },
+            {
+              "word": "lending",
+              "log_odds": 4.363624402513342,
+              "active_documents": 3,
+              "other_documents": 0
+            }
+          ],
+          "chi2_overlap": 0.1,
+          "chi2_overlap_baseline_chance": 0.0020242095461722198,
+          "chi2_overlap_baseline_other_classes": 0.0,
+          "dominant_class_share": 0.9759036144578314,
+          "examples": [
+            {
+              "id": 3624,
+              "activation": 9.10625171661377,
+              "predicted": 2,
+              "gold": 2,
+              "text": "Euro exchange rate poses no threat to eurozone economy A top European Union (EU) economic official said on Monday that the current level of the euro against the US dollar posed no threat to the eurozone economic recovery."
+            },
+            {
+              "id": 6729,
+              "activation": 8.58059310913086,
+              "predicted": 2,
+              "gold": 2,
+              "text": "Pound soars amid wider currency fears Sterling rose to its highest level against the dollar since Black Wednesday, the day in September 1992 when the pound was forced out of the Exchange Rate Mechanism, the forerunner of the euro."
+            },
+            {
+              "id": 6458,
+              "activation": 8.410051345825195,
+              "predicted": 2,
+              "gold": 2,
+              "text": "Dollar Drops Further as Central Banks Reassess Reserves The falling dollar reached new depths against the euro today as the dollar's status as the premier international reserve currency is growing more precarious."
+            },
+            {
+              "id": 1929,
+              "activation": 8.115389823913574,
+              "predicted": 2,
+              "gold": 2,
+              "text": "Consumer prices up only slightly WASHINGTON - Consumer prices barely budged last month, suggesting that inflation isn 't currently a problem for the economy and Federal Reserve policymakers can stick with a gradual approach to raising interest rates."
+            },
+            {
+              "id": 7349,
+              "activation": 8.037457466125488,
+              "predicted": 2,
+              "gold": 2,
+              "text": "Dollar 's Fall Is a Wake Up Call ' for Nations, IMF 's Rajan Says The decline of the US dollar is a signal that policy makers need to do more to ensure the currency 's depreciation won 't hurt global growth, International Monetary Fund chief economist Raghuram Rajan said."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,18 +1,30 @@
 {
   "seed": 13,
-  "git_commit": "c969e9049209ba065d698152553741e4c63dfabe",
-  "generated_at": "2026-12-15T01:49:56+05:30",
+  "git_commit": "f5aa63faa32a27ad60ce237c73b1dc9b898f6918",
+  "generated_at": "2026-12-15T07:18:25+05:30",
   "sources": [
+    "results/dataset_summary.json",
     "results/metrics_summary.csv",
+    "results/metrics_ag_news.csv",
+    "results/rq4_overlap_sentiment.json",
+    "results/rq4_overlap_ag_news.json",
+    "results/chi2_selected_sentiment.json",
+    "results/chi2_selected_ag_news.json",
+    "results/probing.csv",
+    "results/probing_run_log.json",
+    "results/concepts.json",
     "results/overlap.csv",
     "results/faithfulness.csv",
     "results/e6_documents.json",
     "results/explanations/e6_linear_bigram.json",
     "results/explanations/e6_ig_distilbert_pad_steps50.json",
-    "results/explanations/invented_word.json",
-    "results/dataset_summary.json"
+    "results/explanations/invented_word.json"
   ],
   "examples_per_label": 3,
+  "card_runs": [
+    "classifsae_lambda1",
+    "topk"
+  ],
   "example_ids": [
     2703,
     6836,
@@ -21,9 +33,34 @@
     14854,
     21352
   ],
+  "file_status": {
+    "accuracy": "measured",
+    "rq4": "measured",
+    "probing": "measured",
+    "concepts": "measured",
+    "audit": "not_measured",
+    "examples": "measured",
+    "explanations": "measured"
+  },
   "outputs": [
-    "web/public/data/demo.json"
+    "web/public/data/accuracy.json",
+    "web/public/data/rq4.json",
+    "web/public/data/probing.json",
+    "web/public/data/concepts.json",
+    "web/public/data/audit.json",
+    "web/public/data/examples.json",
+    "web/public/data/explanations.json",
+    "web/public/data/meta.json"
   ],
-  "bytes": 234642,
-  "runtime_seconds": 0.1
+  "bytes": {
+    "accuracy.json": 2954,
+    "rq4.json": 179457,
+    "probing.json": 10628,
+    "concepts.json": 168649,
+    "audit.json": 31,
+    "examples.json": 220217,
+    "explanations.json": 6172,
+    "meta.json": 10251
+  },
+  "runtime_seconds": 0.2
 }

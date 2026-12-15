@@ -1,0 +1,119 @@
+{
+  "status": "measured",
+  "sentiment": [
+    {
+      "experiment": "E3",
+      "model": "distilbert",
+      "version": "original",
+      "metric": "accuracy",
+      "n_seeds": 3,
+      "seeds": "13 21 42",
+      "mean": 0.9084699454,
+      "std_sample": 0.0071964848,
+      "baseline_majority_class": 0.5020491803278688
+    },
+    {
+      "experiment": "E3",
+      "model": "distilbert",
+      "version": "original",
+      "metric": "macro_f1",
+      "n_seeds": 3,
+      "seeds": "13 21 42",
+      "mean": 0.9084686661,
+      "std_sample": 0.0071964663,
+      "baseline_majority_class": 0.33424283765347884
+    },
+    {
+      "experiment": "E2",
+      "model": "linear_bigram",
+      "version": "original",
+      "metric": "accuracy",
+      "n_seeds": 3,
+      "seeds": "13 21 42",
+      "mean": 0.8463114754,
+      "std_sample": 0.0,
+      "baseline_majority_class": 0.5020491803278688
+    },
+    {
+      "experiment": "E2",
+      "model": "linear_bigram",
+      "version": "original",
+      "metric": "macro_f1",
+      "n_seeds": 3,
+      "seeds": "13 21 42",
+      "mean": 0.8462798463,
+      "std_sample": 0.0,
+      "baseline_majority_class": 0.33424283765347884
+    },
+    {
+      "experiment": "E3",
+      "model": "distilbert",
+      "version": "revised",
+      "metric": "accuracy",
+      "n_seeds": 3,
+      "seeds": "13 21 42",
+      "mean": 0.9351092896,
+      "std_sample": 0.0051569907,
+      "baseline_majority_class": 0.4979508196721312
+    },
+    {
+      "experiment": "E3",
+      "model": "distilbert",
+      "version": "revised",
+      "metric": "macro_f1",
+      "n_seeds": 3,
+      "seeds": "13 21 42",
+      "mean": 0.9350400603,
+      "std_sample": 0.0051833087,
+      "baseline_majority_class": 0.332421340629275
+    },
+    {
+      "experiment": "E2",
+      "model": "linear_bigram",
+      "version": "revised",
+      "metric": "accuracy",
+      "n_seeds": 3,
+      "seeds": "13 21 42",
+      "mean": 0.4979508197,
+      "std_sample": 0.0,
+      "baseline_majority_class": 0.4979508196721312
+    },
+    {
+      "experiment": "E2",
+      "model": "linear_bigram",
+      "version": "revised",
+      "metric": "macro_f1",
+      "n_seeds": 3,
+      "seeds": "13 21 42",
+      "mean": 0.4979487115,
+      "std_sample": 6.798699778e-17,
+      "baseline_majority_class": 0.332421340629275
+    }
+  ],
+  "ag_news": [
+    {
+      "experiment": "F3",
+      "model": "distilbert",
+      "version": "original",
+      "seed": 13,
+      "metric": "accuracy",
+      "value": 0.914,
+      "baseline_majority_class": 0.262,
+      "ci95_low": 0.9017127295719952,
+      "ci95_high": 0.9262872704280048,
+      "n_documents": 2000
+    },
+    {
+      "experiment": "F3",
+      "model": "distilbert",
+      "version": "original",
+      "seed": 13,
+      "metric": "macro_f1",
+      "value": 0.9136477824924659,
+      "baseline_majority_class": 0.10380348652931855,
+      "ci95_low": null,
+      "ci95_high": null,
+      "n_documents": 2000
+    }
+  ]
+}

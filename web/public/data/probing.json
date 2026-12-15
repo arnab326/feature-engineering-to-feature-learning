@@ -1,0 +1,404 @@
+{
+  "status": "measured",
+  "setup": {
+    "documents": "sentiment train/original, 1707 reviews; the fine-tuned model was trained on them",
+    "probe_split": {
+      "train": 1194,
+      "test": 513,
+      "stratified_on": "sentiment"
+    },
+    "variants": {
+      "pretrained": "distilbert-base-uncased@12040accade4e8a0f71eabdb258fecc2e7e948be",
+      "finetuned": "models/distilbert (E3, seed 13)"
+    },
+    "hidden_states": "7: embedding output + 6 transformer layers, mean-pooled over non-padding tokens",
+    "properties": {
+      "length": "word pieces without special tokens, untruncated; thirds",
+      "depth": "mean dependency-tree depth over sentences, en_core_web_sm; thirds",
+      "sentiment": "the review's label"
+    },
+    "thirds": "cut at the 1/3 and 2/3 quantiles of probe-train only (ours)",
+    "probe": "StandardScaler + LogisticRegression(C=1.0, max_iter=5000); C is ours, not tuned",
+    "baselines": "majority class of probe-train scored on probe-test; control task = same probe on a seeded label permutation"
+  },
+  "rows": [
+    {
+      "variant": "pretrained",
+      "layer": 0,
+      "property": "length",
+      "accuracy": 0.9746588694,
+      "majority": 0.3391812865,
+      "control_accuracy": 0.3762183236,
+      "selectivity": 0.5984405458
+    },
+    {
+      "variant": "pretrained",
+      "layer": 0,
+      "property": "depth",
+      "accuracy": 0.4873294347,
+      "majority": 0.3294346979,
+      "control_accuracy": 0.3294346979,
+      "selectivity": 0.1578947368
+    },
+    {
+      "variant": "pretrained",
+      "layer": 0,
+      "property": "sentiment",
+      "accuracy": 0.7953216374,
+      "majority": 0.5009746589,
+      "control_accuracy": 0.522417154,
+      "selectivity": 0.2729044834
+    },
+    {
+      "variant": "pretrained",
+      "layer": 1,
+      "property": "length",
+      "accuracy": 0.9610136452,
+      "majority": 0.3391812865,
+      "control_accuracy": 0.350877193,
+      "selectivity": 0.6101364522
+    },
+    {
+      "variant": "pretrained",
+      "layer": 1,
+      "property": "depth",
+      "accuracy": 0.5867446394,
+      "majority": 0.3294346979,
+      "control_accuracy": 0.3099415205,
+      "selectivity": 0.2768031189
+    },
+    {
+      "variant": "pretrained",
+      "layer": 1,
+      "property": "sentiment",
+      "accuracy": 0.7933723197,
+      "majority": 0.5009746589,
+      "control_accuracy": 0.5360623782,
+      "selectivity": 0.2573099415
+    },
+    {
+      "variant": "pretrained",
+      "layer": 2,
+      "property": "length",
+      "accuracy": 0.9610136452,
+      "majority": 0.3391812865,
+      "control_accuracy": 0.3528265107,
+      "selectivity": 0.6081871345
+    },
+    {
+      "variant": "pretrained",
+      "layer": 2,
+      "property": "depth",
+      "accuracy": 0.6081871345,
+      "majority": 0.3294346979,
+      "control_accuracy": 0.3352826511,
+      "selectivity": 0.2729044834
+    },
+    {
+      "variant": "pretrained",
+      "layer": 2,
+      "property": "sentiment",
+      "accuracy": 0.783625731,
+      "majority": 0.5009746589,
+      "control_accuracy": 0.5087719298,
+      "selectivity": 0.2748538012
+    },
+    {
+      "variant": "pretrained",
+      "layer": 3,
+      "property": "length",
+      "accuracy": 0.962962963,
+      "majority": 0.3391812865,
+      "control_accuracy": 0.3528265107,
+      "selectivity": 0.6101364522
+    },
+    {
+      "variant": "pretrained",
+      "layer": 3,
+      "property": "depth",
+      "accuracy": 0.6276803119,
+      "majority": 0.3294346979,
+      "control_accuracy": 0.343079922,
+      "selectivity": 0.2846003899
+    },
+    {
+      "variant": "pretrained",
+      "layer": 3,
+      "property": "sentiment",
+      "accuracy": 0.8070175439,
+      "majority": 0.5009746589,
+      "control_accuracy": 0.4951267057,
+      "selectivity": 0.3118908382
+    },
+    {
+      "variant": "pretrained",
+      "layer": 4,
+      "property": "length",
+      "accuracy": 0.9454191033,
+      "majority": 0.3391812865,
+      "control_accuracy": 0.3489278752,
+      "selectivity": 0.5964912281
+    },
+    {
+      "variant": "pretrained",
+      "layer": 4,
+      "property": "depth",
+      "accuracy": 0.6159844055,
+      "majority": 0.3294346979,
+      "control_accuracy": 0.3216374269,
+      "selectivity": 0.2943469786
+    },
+    {
+      "variant": "pretrained",
+      "layer": 4,
+      "property": "sentiment",
+      "accuracy": 0.828460039,
+      "majority": 0.5009746589,
+      "control_accuracy": 0.5185185185,
+      "selectivity": 0.3099415205
+    },
+    {
+      "variant": "pretrained",
+      "layer": 5,
+      "property": "length",
+      "accuracy": 0.8810916179,
+      "majority": 0.3391812865,
+      "control_accuracy": 0.3411306043,
+      "selectivity": 0.5399610136
+    },
+    {
+      "variant": "pretrained",
+      "layer": 5,
+      "property": "depth",
+      "accuracy": 0.6003898635,
+      "majority": 0.3294346979,
+      "control_accuracy": 0.2904483431,
+      "selectivity": 0.3099415205
+    },
+    {
+      "variant": "pretrained",
+      "layer": 5,
+      "property": "sentiment",
+      "accuracy": 0.8479532164,
+      "majority": 0.5009746589,
+      "control_accuracy": 0.485380117,
+      "selectivity": 0.3625730994
+    },
+    {
+      "variant": "pretrained",
+      "layer": 6,
+      "property": "length",
+      "accuracy": 0.8674463938,
+      "majority": 0.3391812865,
+      "control_accuracy": 0.3255360624,
+      "selectivity": 0.5419103314
+    },
+    {
+      "variant": "pretrained",
+      "layer": 6,
+      "property": "depth",
+      "accuracy": 0.6159844055,
+      "majority": 0.3294346979,
+      "control_accuracy": 0.3177387914,
+      "selectivity": 0.298245614
+    },
+    {
+      "variant": "pretrained",
+      "layer": 6,
+      "property": "sentiment",
+      "accuracy": 0.8382066277,
+      "majority": 0.5009746589,
+      "control_accuracy": 0.5438596491,
+      "selectivity": 0.2943469786
+    },
+    {
+      "variant": "finetuned",
+      "layer": 0,
+      "property": "length",
+      "accuracy": 0.9746588694,
+      "majority": 0.3391812865,
+      "control_accuracy": 0.3762183236,
+      "selectivity": 0.5984405458
+    },
+    {
+      "variant": "finetuned",
+      "layer": 0,
+      "property": "depth",
+      "accuracy": 0.4873294347,
+      "majority": 0.3294346979,
+      "control_accuracy": 0.3274853801,
+      "selectivity": 0.1598440546
+    },
+    {
+      "variant": "finetuned",
+      "layer": 0,
+      "property": "sentiment",
+      "accuracy": 0.8011695906,
+      "majority": 0.5009746589,
+      "control_accuracy": 0.5243664717,
+      "selectivity": 0.2768031189
+    },
+    {
+      "variant": "finetuned",
+      "layer": 1,
+      "property": "length",
+      "accuracy": 0.955165692,
+      "majority": 0.3391812865,
+      "control_accuracy": 0.3567251462,
+      "selectivity": 0.5984405458
+    },
+    {
+      "variant": "finetuned",
+      "layer": 1,
+      "property": "depth",
+      "accuracy": 0.5730994152,
+      "majority": 0.3294346979,
+      "control_accuracy": 0.3079922027,
+      "selectivity": 0.2651072125
+    },
+    {
+      "variant": "finetuned",
+      "layer": 1,
+      "property": "sentiment",
+      "accuracy": 0.7953216374,
+      "majority": 0.5009746589,
+      "control_accuracy": 0.5204678363,
+      "selectivity": 0.2748538012
+    },
+    {
+      "variant": "finetuned",
+      "layer": 2,
+      "property": "length",
+      "accuracy": 0.9688109162,
+      "majority": 0.3391812865,
+      "control_accuracy": 0.3567251462,
+      "selectivity": 0.61208577
+    },
+    {
+      "variant": "finetuned",
+      "layer": 2,
+      "property": "depth",
+      "accuracy": 0.6081871345,
+      "majority": 0.3294346979,
+      "control_accuracy": 0.3313840156,
+      "selectivity": 0.2768031189
+    },
+    {
+      "variant": "finetuned",
+      "layer": 2,
+      "property": "sentiment",
+      "accuracy": 0.7972709552,
+      "majority": 0.5009746589,
+      "control_accuracy": 0.522417154,
+      "selectivity": 0.2748538012
+    },
+    {
+      "variant": "finetuned",
+      "layer": 3,
+      "property": "length",
+      "accuracy": 0.9571150097,
+      "majority": 0.3391812865,
+      "control_accuracy": 0.3606237817,
+      "selectivity": 0.5964912281
+    },
+    {
+      "variant": "finetuned",
+      "layer": 3,
+      "property": "depth",
+      "accuracy": 0.6159844055,
+      "majority": 0.3294346979,
+      "control_accuracy": 0.3372319688,
+      "selectivity": 0.2787524366
+    },
+    {
+      "variant": "finetuned",
+      "layer": 3,
+      "property": "sentiment",
+      "accuracy": 0.8343079922,
+      "majority": 0.5009746589,
+      "control_accuracy": 0.5009746589,
+      "selectivity": 0.3333333333
+    },
+    {
+      "variant": "finetuned",
+      "layer": 4,
+      "property": "length",
+      "accuracy": 0.9278752437,
+      "majority": 0.3391812865,
+      "control_accuracy": 0.3352826511,
+      "selectivity": 0.5925925926
+    },
+    {
+      "variant": "finetuned",
+      "layer": 4,
+      "property": "depth",
+      "accuracy": 0.6062378168,
+      "majority": 0.3294346979,
+      "control_accuracy": 0.298245614,
+      "selectivity": 0.3079922027
+    },
+    {
+      "variant": "finetuned",
+      "layer": 4,
+      "property": "sentiment",
+      "accuracy": 0.8674463938,
+      "majority": 0.5009746589,
+      "control_accuracy": 0.5029239766,
+      "selectivity": 0.3645224172
+    },
+    {
+      "variant": "finetuned",
+      "layer": 5,
+      "property": "length",
+      "accuracy": 0.873294347,
+      "majority": 0.3391812865,
+      "control_accuracy": 0.3469785575,
+      "selectivity": 0.5263157895
+    },
+    {
+      "variant": "finetuned",
+      "layer": 5,
+      "property": "depth",
+      "accuracy": 0.5964912281,
+      "majority": 0.3294346979,
+      "control_accuracy": 0.2826510721,
+      "selectivity": 0.3138401559
+    },
+    {
+      "variant": "finetuned",
+      "layer": 5,
+      "property": "sentiment",
+      "accuracy": 0.9083820663,
+      "majority": 0.5009746589,
+      "control_accuracy": 0.5126705653,
+      "selectivity": 0.395711501
+    },
+    {
+      "variant": "finetuned",
+      "layer": 6,
+      "property": "length",
+      "accuracy": 0.8323586745,
+      "majority": 0.3391812865,
+      "control_accuracy": 0.3216374269,
+      "selectivity": 0.5107212476
+    },
+    {
+      "variant": "finetuned",
+      "layer": 6,
+      "property": "depth",
+      "accuracy": 0.6140350877,
+      "majority": 0.3294346979,
+      "control_accuracy": 0.3372319688,
+      "selectivity": 0.2768031189
+    },
+    {
+      "variant": "finetuned",
+      "layer": 6,
+      "property": "sentiment",
+      "accuracy": 0.918128655,
+      "majority": 0.5009746589,
+      "control_accuracy": 0.5282651072,
+      "selectivity": 0.3898635478
+    }
+  ]
+}

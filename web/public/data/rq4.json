@@ -1,0 +1,5842 @@
+{
+  "status": "measured",
+  "datasets": {
+    "sentiment": {
+      "headline": "integrated_gradients",
+      "entries_used": "original version only",
+      "min_documents": 3,
+      "ks": [
+        10,
+        20,
+        50
+      ],
+      "chance": "k / shared vocabulary size",
+      "validity_check": {
+        "whole_vocabulary": {
+          "n_terms": 18795,
+          "spearman": 0.5456356362859651
+        },
+        "selected_terms": {
+          "n_terms": 96,
+          "n_not_in_e2_vocabulary": 4,
+          "spearman": 0.7336457789491787,
+          "sign_agreement": 1.0
+        },
+        "floor": 0.5,
+        "passed": true
+      },
+      "methods": {
+        "integrated_gradients": {
+          "n_documents": 200,
+          "n_selected_terms": 100,
+          "shared_vocabulary_size": 88,
+          "spearman": 0.21766772629252798,
+          "top_k": [
+            {
+              "k": 10,
+              "overlap": 0.2,
+              "chance": 0.11363636363636363
+            },
+            {
+              "k": 20,
+              "overlap": 0.5,
+              "chance": 0.22727272727272727
+            },
+            {
+              "k": 50,
+              "overlap": 0.64,
+              "chance": 0.5681818181818182
+            }
+          ],
+          "words": [
+            {
+              "term": "bad",
+              "chi2": 136.81969444570123,
+              "chi2_rank": 1,
+              "mean_abs_attribution": 0.045624633889118305,
+              "attribution_rank": 20,
+              "documents": 43
+            },
+            {
+              "term": "worst",
+              "chi2": 95.14855655312616,
+              "chi2_rank": 2,
+              "mean_abs_attribution": 0.045110341519690476,
+              "attribution_rank": 22,
+              "documents": 13
+            },
+            {
+              "term": "horror",
+              "chi2": 93.93833207282209,
+              "chi2_rank": 3,
+              "mean_abs_attribution": 0.010109944191450873,
+              "attribution_rank": 64,
+              "documents": 12
+            },
+            {
+              "term": "waste",
+              "chi2": 80.60210867474105,
+              "chi2_rank": 4,
+              "mean_abs_attribution": 0.06856691068969667,
+              "attribution_rank": 11,
+              "documents": 4
+            },
+            {
+              "term": "awful",
+              "chi2": 77.30577738167122,
+              "chi2_rank": 5,
+              "mean_abs_attribution": 0.0939713828265667,
+              "attribution_rank": 4,
+              "documents": 6
+            },
+            {
+              "term": "great",
+              "chi2": 71.36588695313753,
+              "chi2_rank": 6,
+              "mean_abs_attribution": 0.0550968048130702,
+              "attribution_rank": 16,
+              "documents": 46
+            },
+            {
+              "term": "romantic",
+              "chi2": 63.96097917791097,
+              "chi2_rank": 7,
+              "mean_abs_attribution": 0.034811957459896806,
+              "attribution_rank": 27,
+              "documents": 5
+            },
+            {
+              "term": "terrible",
+              "chi2": 63.922591382010104,
+              "chi2_rank": 8,
+              "mean_abs_attribution": 0.05433474915723006,
+              "attribution_rank": 17,
+              "documents": 6
+            },
+            {
+              "term": "wonderful",
+              "chi2": 52.29264847454592,
+              "chi2_rank": 9,
+              "mean_abs_attribution": 0.10306635964661837,
+              "attribution_rank": 3,
+              "documents": 12
+            },
+            {
+              "term": "worse",
+              "chi2": 52.02353038245109,
+              "chi2_rank": 10,
+              "mean_abs_attribution": 0.037737137249981366,
+              "attribution_rank": 24,
+              "documents": 6
+            },
+            {
+              "term": "boring",
+              "chi2": 48.48988280501545,
+              "chi2_rank": 11,
+              "mean_abs_attribution": 0.024901696868861716,
+              "attribution_rank": 35,
+              "documents": 6
+            },
+            {
+              "term": "poor",
+              "chi2": 48.48988280501545,
+              "chi2_rank": 12,
+              "mean_abs_attribution": 0.07382921646866533,
+              "attribution_rank": 10,
+              "documents": 9
+            },
+            {
+              "term": "perfect",
+              "chi2": 45.35257477162058,
+              "chi2_rank": 13,
+              "mean_abs_attribution": 0.06124031369108707,
+              "attribution_rank": 13,
+              "documents": 8
+            },
+            {
+              "term": "t",
+              "chi2": 44.731133653055956,
+              "chi2_rank": 14,
+              "mean_abs_attribution": 0.008604451492769245,
+              "attribution_rank": 67,
+              "documents": 113
+            },
+            {
+              "term": "excellent",
+              "chi2": 44.39342448714767,
+              "chi2_rank": 15,
+              "mean_abs_attribution": 0.08172368953625361,
+              "attribution_rank": 8,
+              "documents": 15
+            },
+            {
+              "term": "romance",
+              "chi2": 42.988393198601464,
+              "chi2_rank": 16,
+              "mean_abs_attribution": 0.026036298567695276,
+              "attribution_rank": 33,
+              "documents": 7
+            },
+            {
+              "term": "stupid",
+              "chi2": 41.60532638540974,
+              "chi2_rank": 17,
+              "mean_abs_attribution": 0.09011293497395753,
+              "attribution_rank": 7,
+              "documents": 9
+            },
+            {
+              "term": "no",
+              "chi2": 39.69911117787141,
+              "chi2_rank": 18,
+              "mean_abs_attribution": 0.0123714899840657,
+              "attribution_rank": 57,
+              "documents": 49
+            },
+            {
+              "term": "nothing",
+              "chi2": 38.784659072365926,
+              "chi2_rank": 19,
+              "mean_abs_attribution": 0.027535829936181578,
+              "attribution_rank": 31,
+              "documents": 17
+            },
+            {
+              "term": "love",
+              "chi2": 37.53545922719577,
+              "chi2_rank": 20,
+              "mean_abs_attribution": 0.019261268026573394,
+              "attribution_rank": 44,
+              "documents": 23
+            },
+            {
+              "term": "horrible",
+              "chi2": 35.61704762076008,
+              "chi2_rank": 21,
+              "mean_abs_attribution": 0.06568202818743885,
+              "attribution_rank": 12,
+              "documents": 8
+            },
+            {
+              "term": "1",
+              "chi2": 33.16500607964681,
+              "chi2_rank": 22,
+              "mean_abs_attribution": 0.00717472026978309,
+              "attribution_rank": 76,
+              "documents": 6
+            },
+            {
+              "term": "even",
+              "chi2": 32.359802943534035,
+              "chi2_rank": 23,
+              "mean_abs_attribution": 0.007776104053398055,
+              "attribution_rank": 71,
+              "documents": 46
+            },
+            {
+              "term": "pointless",
+              "chi2": 31.31799990031683,
+              "chi2_rank": 24,
+              "mean_abs_attribution": 0.02137297112494707,
+              "attribution_rank": 38,
+              "documents": 5
+            },
+            {
+              "term": "beautiful",
+              "chi2": 30.12106813014532,
+              "chi2_rank": 25,
+              "mean_abs_attribution": 0.05267272416788798,
+              "attribution_rank": 18,
+              "documents": 13
+            },
+            {
+              "term": "money",
+              "chi2": 29.83022660658836,
+              "chi2_rank": 26,
+              "mean_abs_attribution": 0.007177930946151416,
+              "attribution_rank": 75,
+              "documents": 7
+            },
+            {
+              "term": "acting",
+              "chi2": 29.309754053066587,
+              "chi2_rank": 27,
+              "mean_abs_attribution": 0.01637022365725392,
+              "attribution_rank": 50,
+              "documents": 36
+            },
+            {
+              "term": "plot",
+              "chi2": 29.019406918894727,
+              "chi2_rank": 28,
+              "mean_abs_attribution": 0.011039322428128105,
+              "attribution_rank": 61,
+              "documents": 35
+            },
+            {
+              "term": "poorly",
+              "chi2": 28.217858998578485,
+              "chi2_rank": 29,
+              "mean_abs_attribution": 0.042340596516927086,
+              "attribution_rank": 23,
+              "documents": 3
+            },
+            {
+              "term": "young",
+              "chi2": 26.919206954741625,
+              "chi2_rank": 30,
+              "mean_abs_attribution": 0.005159484011385882,
+              "attribution_rank": 85,
+              "documents": 17
+            },
+            {
+              "term": "best",
+              "chi2": 26.63079423194302,
+              "chi2_rank": 31,
+              "mean_abs_attribution": 0.016879831496798607,
+              "attribution_rank": 47,
+              "documents": 36
+            },
+            {
+              "term": "attempt",
+              "chi2": 26.031725976063836,
+              "chi2_rank": 32,
+              "mean_abs_attribution": 0.007279559863187994,
+              "attribution_rank": 73,
+              "documents": 6
+            },
+            {
+              "term": "life",
+              "chi2": 25.251765253251026,
+              "chi2_rank": 33,
+              "mean_abs_attribution": 0.006364426689521809,
+              "attribution_rank": 83,
+              "documents": 35
+            },
+            {
+              "term": "enjoyed",
+              "chi2": 25.139097741098738,
+              "chi2_rank": 34,
+              "mean_abs_attribution": 0.05534911023763319,
+              "attribution_rank": 15,
+              "documents": 12
+            },
+            {
+              "term": "especially",
+              "chi2": 25.018438472738843,
+              "chi2_rank": 35,
+              "mean_abs_attribution": 0.012177838463685475,
+              "attribution_rank": 59,
+              "documents": 16
+            },
+            {
+              "term": "minutes",
+              "chi2": 24.358849016373107,
+              "chi2_rank": 36,
+              "mean_abs_attribution": 0.006444717862905236,
+              "attribution_rank": 82,
+              "documents": 16
+            },
+            {
+              "term": "highly",
+              "chi2": 24.035449310492247,
+              "chi2_rank": 37,
+              "mean_abs_attribution": 0.02010280169391384,
+              "attribution_rank": 40,
+              "documents": 8
+            },
+            {
+              "term": "his",
+              "chi2": 23.22303492940374,
+              "chi2_rank": 38,
+              "mean_abs_attribution": 0.007233657592010719,
+              "attribution_rank": 74,
+              "documents": 75
+            },
+            {
+              "term": "fun",
+              "chi2": 23.18745665172174,
+              "chi2_rank": 39,
+              "mean_abs_attribution": 0.020058878307121202,
+              "attribution_rank": 41,
+              "documents": 17
+            },
+            {
+              "term": "performances",
+              "chi2": 22.92501992105509,
+              "chi2_rank": 40,
+              "mean_abs_attribution": 0.04822996284605728,
+              "attribution_rank": 19,
+              "documents": 9
+            },
+            {
+              "term": "loved",
+              "chi2": 22.340202755995918,
+              "chi2_rank": 41,
+              "mean_abs_attribution": 0.0928019150518454,
+              "attribution_rank": 5,
+              "documents": 13
+            },
+            {
+              "term": "instead",
+              "chi2": 22.06981914477805,
+              "chi2_rank": 42,
+              "mean_abs_attribution": 0.008425789186730981,
+              "attribution_rank": 68,
+              "documents": 14
+            },
+            {
+              "term": "something",
+              "chi2": 21.90868800588162,
+              "chi2_rank": 43,
+              "mean_abs_attribution": 0.006915062997938582,
+              "attribution_rank": 78,
+              "documents": 27
+            },
+            {
+              "term": "sweet",
+              "chi2": 21.37382138639398,
+              "chi2_rank": 44,
+              "mean_abs_attribution": 0.0360260933812242,
+              "attribution_rank": 26,
+              "documents": 4
+            },
+            {
+              "term": "effort",
+              "chi2": 21.1916089139446,
+              "chi2_rank": 45,
+              "mean_abs_attribution": 0.006643052154686302,
+              "attribution_rank": 81,
+              "documents": 4
+            },
+            {
+              "term": "drama",
+              "chi2": 21.04276102869819,
+              "chi2_rank": 46,
+              "mean_abs_attribution": 0.019806369828681152,
+              "attribution_rank": 42,
+              "documents": 9
+            },
+            {
+              "term": "movie",
+              "chi2": 20.55132763025049,
+              "chi2_rank": 47,
+              "mean_abs_attribution": 0.01891746083579126,
+              "attribution_rank": 45,
+              "documents": 127
+            },
+            {
+              "term": "could",
+              "chi2": 19.949416705608467,
+              "chi2_rank": 48,
+              "mean_abs_attribution": 0.006799652635000963,
+              "attribution_rank": 79,
+              "documents": 47
+            },
+            {
+              "term": "there",
+              "chi2": 19.921510320217184,
+              "chi2_rank": 49,
+              "mean_abs_attribution": 0.009104596750759001,
+              "attribution_rank": 66,
+              "documents": 75
+            },
+            {
+              "term": "script",
+              "chi2": 19.8643876055243,
+              "chi2_rank": 50,
+              "mean_abs_attribution": 0.016673381940927358,
+              "attribution_rank": 48,
+              "documents": 20
+            },
+            {
+              "term": "gives",
+              "chi2": 19.653211576600402,
+              "chi2_rank": 51,
+              "mean_abs_attribution": 0.005011681031815155,
+              "attribution_rank": 86,
+              "documents": 9
+            },
+            {
+              "term": "annoying",
+              "chi2": 19.47391812814459,
+              "chi2_rank": 52,
+              "mean_abs_attribution": 0.04554388068694001,
+              "attribution_rank": 21,
+              "documents": 3
+            },
+            {
+              "term": "avoid",
+              "chi2": 19.36995703369679,
+              "chi2_rank": 53,
+              "mean_abs_attribution": 0.012234295878442936,
+              "attribution_rank": 58,
+              "documents": 8
+            },
+            {
+              "term": "will",
+              "chi2": 19.31027281037357,
+              "chi2_rank": 54,
+              "mean_abs_attribution": 0.006926340477661309,
+              "attribution_rank": 77,
+              "documents": 51
+            },
+            {
+              "term": "cheap",
+              "chi2": 19.30624078576858,
+              "chi2_rank": 55,
+              "mean_abs_attribution": 0.030587523244321346,
+              "attribution_rank": 29,
+              "documents": 4
+            },
+            {
+              "term": "unless",
+              "chi2": 19.29173650581461,
+              "chi2_rank": 56,
+              "mean_abs_attribution": 0.021683751605451107,
+              "attribution_rank": 37,
+              "documents": 5
+            },
+            {
+              "term": "don",
+              "chi2": 19.24483800261747,
+              "chi2_rank": 57,
+              "mean_abs_attribution": 0.003946703592243385,
+              "attribution_rank": 88,
+              "documents": 41
+            },
+            {
+              "term": "make",
+              "chi2": 19.186343485545606,
+              "chi2_rank": 58,
+              "mean_abs_attribution": 0.004854015043206714,
+              "attribution_rank": 87,
+              "documents": 37
+            },
+            {
+              "term": "heart",
+              "chi2": 19.141926146205225,
+              "chi2_rank": 59,
+              "mean_abs_attribution": 0.024488773941993714,
+              "attribution_rank": 36,
+              "documents": 5
+            },
+            {
+              "term": "crap",
+              "chi2": 18.724802946119638,
+              "chi2_rank": 60,
+              "mean_abs_attribution": 0.026891419530979226,
+              "attribution_rank": 32,
+              "documents": 7
+            },
+            {
+              "term": "wasted",
+              "chi2": 18.69411700793004,
+              "chi2_rank": 61,
+              "mean_abs_attribution": 0.019421932597955067,
+              "attribution_rank": 43,
+              "documents": 3
+            },
+            {
+              "term": "unfortunately",
+              "chi2": 18.42753789858124,
+              "chi2_rank": 62,
+              "mean_abs_attribution": 0.025632608371476334,
+              "attribution_rank": 34,
+              "documents": 6
+            },
+            {
+              "term": "just",
+              "chi2": 18.037649030359148,
+              "chi2_rank": 63,
+              "mean_abs_attribution": 0.009163893516806913,
+              "attribution_rank": 65,
+              "documents": 77
+            },
+            {
+              "term": "why",
+              "chi2": 17.951553701065187,
+              "chi2_rank": 64,
+              "mean_abs_attribution": 0.010582512168912216,
+              "attribution_rank": 62,
+              "documents": 20
+            },
+            {
+              "term": "supporting",
+              "chi2": 17.670841846011694,
+              "chi2_rank": 65,
+              "mean_abs_attribution": 0.007687699748203158,
+              "attribution_rank": 72,
+              "documents": 5
+            },
+            {
+              "term": "like",
+              "chi2": 17.59112666259614,
+              "chi2_rank": 66,
+              "mean_abs_attribution": 0.010531365768987222,
+              "attribution_rank": 63,
+              "documents": 85
+            },
+            {
+              "term": "favorite",
+              "chi2": 17.4947941408345,
+              "chi2_rank": 67,
+              "mean_abs_attribution": 0.0325007404666394,
+              "attribution_rank": 28,
+              "documents": 10
+            },
+            {
+              "term": "classic",
+              "chi2": 17.415136088843795,
+              "chi2_rank": 68,
+              "mean_abs_attribution": 0.013434356982963016,
+              "attribution_rank": 54,
+              "documents": 13
+            },
+            {
+              "term": "effects",
+              "chi2": 17.24561439541289,
+              "chi2_rank": 69,
+              "mean_abs_attribution": 0.005569854751229286,
+              "attribution_rank": 84,
+              "documents": 10
+            },
+            {
+              "term": "your",
+              "chi2": 16.821790515703903,
+              "chi2_rank": 70,
+              "mean_abs_attribution": 0.007826472578895407,
+              "attribution_rank": 70,
+              "documents": 29
+            },
+            {
+              "term": "family",
+              "chi2": 16.69711379643349,
+              "chi2_rank": 71,
+              "mean_abs_attribution": 0.016456994181797385,
+              "attribution_rank": 49,
+              "documents": 13
+            },
+            {
+              "term": "works",
+              "chi2": 16.683827333460023,
+              "chi2_rank": 72,
+              "mean_abs_attribution": 0.01575316654270864,
+              "attribution_rank": 51,
+              "documents": 8
+            },
+            {
+              "term": "wonderfully",
+              "chi2": 16.471210027000357,
+              "chi2_rank": 73,
+              "mean_abs_attribution": 0.1413399182880918,
+              "attribution_rank": 2,
+              "documents": 3
+            },
+            {
+              "term": "fantastic",
+              "chi2": 15.614308156434502,
+              "chi2_rank": 74,
+              "mean_abs_attribution": 0.05786883613715569,
+              "attribution_rank": 14,
+              "documents": 6
+            },
+            {
+              "term": "superb",
+              "chi2": 15.34494520447013,
+              "chi2_rank": 75,
+              "mean_abs_attribution": 0.2175362209479014,
+              "attribution_rank": 1,
+              "documents": 3
+            },
+            {
+              "term": "recommended",
+              "chi2": 15.293551255898945,
+              "chi2_rank": 76,
+              "mean_abs_attribution": 0.028667787710825603,
+              "attribution_rank": 30,
+              "documents": 3
+            },
+            {
+              "term": "amazing",
+              "chi2": 14.881550344440267,
+              "chi2_rank": 77,
+              "mean_abs_attribution": 0.09098849049769342,
+              "attribution_rank": 6,
+              "documents": 8
+            },
+            {
+              "term": "its",
+              "chi2": 14.489767581787005,
+              "chi2_rank": 78,
+              "mean_abs_attribution": 0.011162072419609646,
+              "attribution_rank": 60,
+              "documents": 38
+            },
+            {
+              "term": "both",
+              "chi2": 14.252692889084756,
+              "chi2_rank": 79,
+              "mean_abs_attribution": 0.008220205949548857,
+              "attribution_rank": 69,
+              "documents": 22
+            },
+            {
+              "term": "lives",
+              "chi2": 13.60209532205738,
+              "chi2_rank": 80,
+              "mean_abs_attribution": 0.006732550973538309,
+              "attribution_rank": 80,
+              "documents": 4
+            },
+            {
+              "term": "well",
+              "chi2": 13.546263524846616,
+              "chi2_rank": 81,
+              "mean_abs_attribution": 0.015219656546452551,
+              "attribution_rank": 52,
+              "documents": 51
+            },
+            {
+              "term": "7",
+              "chi2": 13.524306653536117,
+              "chi2_rank": 82,
+              "mean_abs_attribution": 0.02024050390658279,
+              "attribution_rank": 39,
+              "documents": 6
+            },
+            {
+              "term": "beauty",
+              "chi2": 13.502033750899114,
+              "chi2_rank": 83,
+              "mean_abs_attribution": 0.012488858929524818,
+              "attribution_rank": 56,
+              "documents": 3
+            },
+            {
+              "term": "also",
+              "chi2": 13.28385354771821,
+              "chi2_rank": 84,
+              "mean_abs_attribution": 0.014890224434344507,
+              "attribution_rank": 53,
+              "documents": 41
+            },
+            {
+              "term": "always",
+              "chi2": 13.069950243162195,
+              "chi2_rank": 85,
+              "mean_abs_attribution": 0.01828957200897011,
+              "attribution_rank": 46,
+              "documents": 11
+            },
+            {
+              "term": "8",
+              "chi2": 12.770770169879764,
+              "chi2_rank": 86,
+              "mean_abs_attribution": 0.013381149619817734,
+              "attribution_rank": 55,
+              "documents": 4
+            },
+            {
+              "term": "brilliant",
+              "chi2": 12.770770169879764,
+              "chi2_rank": 87,
+              "mean_abs_attribution": 0.07563623801494639,
+              "attribution_rank": 9,
+              "documents": 8
+            },
+            {
+              "term": "charming",
+              "chi2": 12.547535934408808,
+              "chi2_rank": 88,
+              "mean_abs_attribution": 0.037362576151887573,
+              "attribution_rank": 25,
+              "documents": 3
+            }
+          ]
+        },
+        "occlusion": {
+          "n_documents": 200,
+          "n_selected_terms": 100,
+          "shared_vocabulary_size": 88,
+          "spearman": 0.27446439422354485,
+          "top_k": [
+            {
+              "k": 10,
+              "overlap": 0.4,
+              "chance": 0.11363636363636363
+            },
+            {
+              "k": 20,
+              "overlap": 0.5,
+              "chance": 0.22727272727272727
+            },
+            {
+              "k": 50,
+              "overlap": 0.6,
+              "chance": 0.5681818181818182
+            }
+          ],
+          "words": [
+            {
+              "term": "bad",
+              "chi2": 136.81969444570123,
+              "chi2_rank": 1,
+              "mean_abs_attribution": 0.04472673320493033,
+              "attribution_rank": 11,
+              "documents": 43
+            },
+            {
+              "term": "worst",
+              "chi2": 95.14855655312616,
+              "chi2_rank": 2,
+              "mean_abs_attribution": 0.04592747413195097,
+              "attribution_rank": 9,
+              "documents": 13
+            },
+            {
+              "term": "horror",
+              "chi2": 93.93833207282209,
+              "chi2_rank": 3,
+              "mean_abs_attribution": 0.0040898530019654175,
+              "attribution_rank": 61,
+              "documents": 12
+            },
+            {
+              "term": "waste",
+              "chi2": 80.60210867474105,
+              "chi2_rank": 4,
+              "mean_abs_attribution": 0.030958443880081177,
+              "attribution_rank": 15,
+              "documents": 4
+            },
+            {
+              "term": "awful",
+              "chi2": 77.30577738167122,
+              "chi2_rank": 5,
+              "mean_abs_attribution": 0.1239233911037445,
+              "attribution_rank": 1,
+              "documents": 6
+            },
+            {
+              "term": "great",
+              "chi2": 71.36588695313753,
+              "chi2_rank": 6,
+              "mean_abs_attribution": 0.046083977904872626,
+              "attribution_rank": 8,
+              "documents": 46
+            },
+            {
+              "term": "romantic",
+              "chi2": 63.96097917791097,
+              "chi2_rank": 7,
+              "mean_abs_attribution": 0.002861720323562622,
+              "attribution_rank": 77,
+              "documents": 5
+            },
+            {
+              "term": "terrible",
+              "chi2": 63.922591382010104,
+              "chi2_rank": 8,
+              "mean_abs_attribution": 0.018854886293411255,
+              "attribution_rank": 26,
+              "documents": 6
+            },
+            {
+              "term": "wonderful",
+              "chi2": 52.29264847454592,
+              "chi2_rank": 9,
+              "mean_abs_attribution": 0.008613293369611105,
+              "attribution_rank": 38,
+              "documents": 12
+            },
+            {
+              "term": "worse",
+              "chi2": 52.02353038245109,
+              "chi2_rank": 10,
+              "mean_abs_attribution": 0.07511261105537415,
+              "attribution_rank": 3,
+              "documents": 6
+            },
+            {
+              "term": "boring",
+              "chi2": 48.48988280501545,
+              "chi2_rank": 11,
+              "mean_abs_attribution": 0.02130103773540921,
+              "attribution_rank": 24,
+              "documents": 6
+            },
+            {
+              "term": "poor",
+              "chi2": 48.48988280501545,
+              "chi2_rank": 12,
+              "mean_abs_attribution": 0.07790735032823351,
+              "attribution_rank": 2,
+              "documents": 9
+            },
+            {
+              "term": "perfect",
+              "chi2": 45.35257477162058,
+              "chi2_rank": 13,
+              "mean_abs_attribution": 0.02906251698732376,
+              "attribution_rank": 17,
+              "documents": 8
+            },
+            {
+              "term": "t",
+              "chi2": 44.731133653055956,
+              "chi2_rank": 14,
+              "mean_abs_attribution": 0.007236880212205903,
+              "attribution_rank": 44,
+              "documents": 113
+            },
+            {
+              "term": "excellent",
+              "chi2": 44.39342448714767,
+              "chi2_rank": 15,
+              "mean_abs_attribution": 0.023137062788009644,
+              "attribution_rank": 22,
+              "documents": 15
+            },
+            {
+              "term": "romance",
+              "chi2": 42.988393198601464,
+              "chi2_rank": 16,
+              "mean_abs_attribution": 0.00336939947945731,
+              "attribution_rank": 72,
+              "documents": 7
+            },
+            {
+              "term": "stupid",
+              "chi2": 41.60532638540974,
+              "chi2_rank": 17,
+              "mean_abs_attribution": 0.027857424484358892,
+              "attribution_rank": 18,
+              "documents": 9
+            },
+            {
+              "term": "no",
+              "chi2": 39.69911117787141,
+              "chi2_rank": 18,
+              "mean_abs_attribution": 0.008812903344225721,
+              "attribution_rank": 36,
+              "documents": 49
+            },
+            {
+              "term": "nothing",
+              "chi2": 38.784659072365926,
+              "chi2_rank": 19,
+              "mean_abs_attribution": 0.04477031441295848,
+              "attribution_rank": 10,
+              "documents": 17
+            },
+            {
+              "term": "love",
+              "chi2": 37.53545922719577,
+              "chi2_rank": 20,
+              "mean_abs_attribution": 0.022792983098306515,
+              "attribution_rank": 23,
+              "documents": 23
+            },
+            {
+              "term": "horrible",
+              "chi2": 35.61704762076008,
+              "chi2_rank": 21,
+              "mean_abs_attribution": 0.06646735221147537,
+              "attribution_rank": 4,
+              "documents": 8
+            },
+            {
+              "term": "1",
+              "chi2": 33.16500607964681,
+              "chi2_rank": 22,
+              "mean_abs_attribution": 0.0030676225821177163,
+              "attribution_rank": 75,
+              "documents": 6
+            },
+            {
+              "term": "even",
+              "chi2": 32.359802943534035,
+              "chi2_rank": 23,
+              "mean_abs_attribution": 0.007699261324993079,
+              "attribution_rank": 41,
+              "documents": 46
+            },
+            {
+              "term": "pointless",
+              "chi2": 31.31799990031683,
+              "chi2_rank": 24,
+              "mean_abs_attribution": 0.00508275032043457,
+              "attribution_rank": 58,
+              "documents": 5
+            },
+            {
+              "term": "beautiful",
+              "chi2": 30.12106813014532,
+              "chi2_rank": 25,
+              "mean_abs_attribution": 0.03998646369347206,
+              "attribution_rank": 12,
+              "documents": 13
+            },
+            {
+              "term": "money",
+              "chi2": 29.83022660658836,
+              "chi2_rank": 26,
+              "mean_abs_attribution": 0.00121697499638512,
+              "attribution_rank": 85,
+              "documents": 7
+            },
+            {
+              "term": "acting",
+              "chi2": 29.309754053066587,
+              "chi2_rank": 27,
+              "mean_abs_attribution": 0.004585388357992525,
+              "attribution_rank": 60,
+              "documents": 36
+            },
+            {
+              "term": "plot",
+              "chi2": 29.019406918894727,
+              "chi2_rank": 28,
+              "mean_abs_attribution": 0.006620565482548305,
+              "attribution_rank": 50,
+              "documents": 35
+            },
+            {
+              "term": "poorly",
+              "chi2": 28.217858998578485,
+              "chi2_rank": 29,
+              "mean_abs_attribution": 0.008996923764546713,
+              "attribution_rank": 34,
+              "documents": 3
+            },
+            {
+              "term": "young",
+              "chi2": 26.919206954741625,
+              "chi2_rank": 30,
+              "mean_abs_attribution": 0.003963655700870588,
+              "attribution_rank": 63,
+              "documents": 17
+            },
+            {
+              "term": "best",
+              "chi2": 26.63079423194302,
+              "chi2_rank": 31,
+              "mean_abs_attribution": 0.006848518081285335,
+              "attribution_rank": 46,
+              "documents": 36
+            },
+            {
+              "term": "attempt",
+              "chi2": 26.031725976063836,
+              "chi2_rank": 32,
+              "mean_abs_attribution": 0.0037119189898173013,
+              "attribution_rank": 67,
+              "documents": 6
+            },
+            {
+              "term": "life",
+              "chi2": 25.251765253251026,
+              "chi2_rank": 33,
+              "mean_abs_attribution": 0.0034173763933635893,
+              "attribution_rank": 71,
+              "documents": 35
+            },
+            {
+              "term": "enjoyed",
+              "chi2": 25.139097741098738,
+              "chi2_rank": 34,
+              "mean_abs_attribution": 0.011303827166557312,
+              "attribution_rank": 31,
+              "documents": 12
+            },
+            {
+              "term": "especially",
+              "chi2": 25.018438472738843,
+              "chi2_rank": 35,
+              "mean_abs_attribution": 0.00505635142326355,
+              "attribution_rank": 59,
+              "documents": 16
+            },
+            {
+              "term": "minutes",
+              "chi2": 24.358849016373107,
+              "chi2_rank": 36,
+              "mean_abs_attribution": 0.006417173892259598,
+              "attribution_rank": 52,
+              "documents": 16
+            },
+            {
+              "term": "highly",
+              "chi2": 24.035449310492247,
+              "chi2_rank": 37,
+              "mean_abs_attribution": 0.002183328072230021,
+              "attribution_rank": 81,
+              "documents": 8
+            },
+            {
+              "term": "his",
+              "chi2": 23.22303492940374,
+              "chi2_rank": 38,
+              "mean_abs_attribution": 0.0064890650731545905,
+              "attribution_rank": 51,
+              "documents": 75
+            },
+            {
+              "term": "fun",
+              "chi2": 23.18745665172174,
+              "chi2_rank": 39,
+              "mean_abs_attribution": 0.01802810500649845,
+              "attribution_rank": 27,
+              "documents": 17
+            },
+            {
+              "term": "performances",
+              "chi2": 22.92501992105509,
+              "chi2_rank": 40,
+              "mean_abs_attribution": 0.023140201965967815,
+              "attribution_rank": 21,
+              "documents": 9
+            },
+            {
+              "term": "loved",
+              "chi2": 22.340202755995918,
+              "chi2_rank": 41,
+              "mean_abs_attribution": 0.02778292313600198,
+              "attribution_rank": 19,
+              "documents": 13
+            },
+            {
+              "term": "instead",
+              "chi2": 22.06981914477805,
+              "chi2_rank": 42,
+              "mean_abs_attribution": 0.0029630661010742188,
+              "attribution_rank": 76,
+              "documents": 14
+            },
+            {
+              "term": "something",
+              "chi2": 21.90868800588162,
+              "chi2_rank": 43,
+              "mean_abs_attribution": 0.003068686635405929,
+              "attribution_rank": 74,
+              "documents": 27
+            },
+            {
+              "term": "sweet",
+              "chi2": 21.37382138639398,
+              "chi2_rank": 44,
+              "mean_abs_attribution": 0.0034715011715888977,
+              "attribution_rank": 70,
+              "documents": 4
+            },
+            {
+              "term": "effort",
+              "chi2": 21.1916089139446,
+              "chi2_rank": 45,
+              "mean_abs_attribution": 0.00281524658203125,
+              "attribution_rank": 78,
+              "documents": 4
+            },
+            {
+              "term": "drama",
+              "chi2": 21.04276102869819,
+              "chi2_rank": 46,
+              "mean_abs_attribution": 0.016243656476338703,
+              "attribution_rank": 28,
+              "documents": 9
+            },
+            {
+              "term": "movie",
+              "chi2": 20.55132763025049,
+              "chi2_rank": 47,
+              "mean_abs_attribution": 0.007894746085551813,
+              "attribution_rank": 40,
+              "documents": 127
+            },
+            {
+              "term": "could",
+              "chi2": 19.949416705608467,
+              "chi2_rank": 48,
+              "mean_abs_attribution": 0.0038583358974321517,
+              "attribution_rank": 66,
+              "documents": 47
+            },
+            {
+              "term": "there",
+              "chi2": 19.921510320217184,
+              "chi2_rank": 49,
+              "mean_abs_attribution": 0.003916395571496751,
+              "attribution_rank": 65,
+              "documents": 75
+            },
+            {
+              "term": "script",
+              "chi2": 19.8643876055243,
+              "chi2_rank": 50,
+              "mean_abs_attribution": 0.008873794972896577,
+              "attribution_rank": 35,
+              "documents": 20
+            },
+            {
+              "term": "gives",
+              "chi2": 19.653211576600402,
+              "chi2_rank": 51,
+              "mean_abs_attribution": 0.0018582233676203977,
+              "attribution_rank": 82,
+              "documents": 9
+            },
+            {
+              "term": "annoying",
+              "chi2": 19.47391812814459,
+              "chi2_rank": 52,
+              "mean_abs_attribution": 0.03652465343475342,
+              "attribution_rank": 13,
+              "documents": 3
+            },
+            {
+              "term": "avoid",
+              "chi2": 19.36995703369679,
+              "chi2_rank": 53,
+              "mean_abs_attribution": 0.013624541461467743,
+              "attribution_rank": 29,
+              "documents": 8
+            },
+            {
+              "term": "will",
+              "chi2": 19.31027281037357,
+              "chi2_rank": 54,
+              "mean_abs_attribution": 0.0035262207190195714,
+              "attribution_rank": 69,
+              "documents": 51
+            },
+            {
+              "term": "cheap",
+              "chi2": 19.30624078576858,
+              "chi2_rank": 55,
+              "mean_abs_attribution": 0.007628336548805237,
+              "attribution_rank": 42,
+              "documents": 4
+            },
+            {
+              "term": "unless",
+              "chi2": 19.29173650581461,
+              "chi2_rank": 56,
+              "mean_abs_attribution": 0.025709259510040283,
+              "attribution_rank": 20,
+              "documents": 5
+            },
+            {
+              "term": "don",
+              "chi2": 19.24483800261747,
+              "chi2_rank": 57,
+              "mean_abs_attribution": 0.004035898825017418,
+              "attribution_rank": 62,
+              "documents": 41
+            },
+            {
+              "term": "make",
+              "chi2": 19.186343485545606,
+              "chi2_rank": 58,
+              "mean_abs_attribution": 0.0036772860063088906,
+              "attribution_rank": 68,
+              "documents": 37
+            },
+            {
+              "term": "heart",
+              "chi2": 19.141926146205225,
+              "chi2_rank": 59,
+              "mean_abs_attribution": 0.002317929267883301,
+              "attribution_rank": 80,
+              "documents": 5
+            },
+            {
+              "term": "crap",
+              "chi2": 18.724802946119638,
+              "chi2_rank": 60,
+              "mean_abs_attribution": 0.02102233256612505,
+              "attribution_rank": 25,
+              "documents": 7
+            },
+            {
+              "term": "wasted",
+              "chi2": 18.69411700793004,
+              "chi2_rank": 61,
+              "mean_abs_attribution": 0.0008213122685750326,
+              "attribution_rank": 87,
+              "documents": 3
+            },
+            {
+              "term": "unfortunately",
+              "chi2": 18.42753789858124,
+              "chi2_rank": 62,
+              "mean_abs_attribution": 0.046399583419164024,
+              "attribution_rank": 7,
+              "documents": 6
+            },
+            {
+              "term": "just",
+              "chi2": 18.037649030359148,
+              "chi2_rank": 63,
+              "mean_abs_attribution": 0.00678754100551853,
+              "attribution_rank": 48,
+              "documents": 77
+            },
+            {
+              "term": "why",
+              "chi2": 17.951553701065187,
+              "chi2_rank": 64,
+              "mean_abs_attribution": 0.007285663485527038,
+              "attribution_rank": 43,
+              "documents": 20
+            },
+            {
+              "term": "supporting",
+              "chi2": 17.670841846011694,
+              "chi2_rank": 65,
+              "mean_abs_attribution": 0.0016480684280395508,
+              "attribution_rank": 83,
+              "documents": 5
+            },
+            {
+              "term": "like",
+              "chi2": 17.59112666259614,
+              "chi2_rank": 66,
+              "mean_abs_attribution": 0.00666333770050722,
+              "attribution_rank": 49,
+              "documents": 85
+            },
+            {
+              "term": "favorite",
+              "chi2": 17.4947941408345,
+              "chi2_rank": 67,
+              "mean_abs_attribution": 0.006252646446228027,
+              "attribution_rank": 53,
+              "documents": 10
+            },
+            {
+              "term": "classic",
+              "chi2": 17.415136088843795,
+              "chi2_rank": 68,
+              "mean_abs_attribution": 0.013153275618186364,
+              "attribution_rank": 30,
+              "documents": 13
+            },
+            {
+              "term": "effects",
+              "chi2": 17.24561439541289,
+              "chi2_rank": 69,
+              "mean_abs_attribution": 0.0009470343589782715,
+              "attribution_rank": 86,
+              "documents": 10
+            },
+            {
+              "term": "your",
+              "chi2": 16.821790515703903,
+              "chi2_rank": 70,
+              "mean_abs_attribution": 0.003961230146473852,
+              "attribution_rank": 64,
+              "documents": 29
+            },
+            {
+              "term": "family",
+              "chi2": 16.69711379643349,
+              "chi2_rank": 71,
+              "mean_abs_attribution": 0.005502396669143285,
+              "attribution_rank": 57,
+              "documents": 13
+            },
+            {
+              "term": "works",
+              "chi2": 16.683827333460023,
+              "chi2_rank": 72,
+              "mean_abs_attribution": 0.0033189579844474792,
+              "attribution_rank": 73,
+              "documents": 8
+            },
+            {
+              "term": "wonderfully",
+              "chi2": 16.471210027000357,
+              "chi2_rank": 73,
+              "mean_abs_attribution": 0.04793280363082886,
+              "attribution_rank": 6,
+              "documents": 3
+            },
+            {
+              "term": "fantastic",
+              "chi2": 15.614308156434502,
+              "chi2_rank": 74,
+              "mean_abs_attribution": 0.005788897474606832,
+              "attribution_rank": 55,
+              "documents": 6
+            },
+            {
+              "term": "superb",
+              "chi2": 15.34494520447013,
+              "chi2_rank": 75,
+              "mean_abs_attribution": 0.03558518489201864,
+              "attribution_rank": 14,
+              "documents": 3
+            },
+            {
+              "term": "recommended",
+              "chi2": 15.293551255898945,
+              "chi2_rank": 76,
+              "mean_abs_attribution": 0.008695602416992188,
+              "attribution_rank": 37,
+              "documents": 3
+            },
+            {
+              "term": "amazing",
+              "chi2": 14.881550344440267,
+              "chi2_rank": 77,
+              "mean_abs_attribution": 0.030835874378681183,
+              "attribution_rank": 16,
+              "documents": 8
+            },
+            {
+              "term": "its",
+              "chi2": 14.489767581787005,
+              "chi2_rank": 78,
+              "mean_abs_attribution": 0.0026597595005704647,
+              "attribution_rank": 79,
+              "documents": 38
+            },
+            {
+              "term": "both",
+              "chi2": 14.252692889084756,
+              "chi2_rank": 79,
+              "mean_abs_attribution": 0.006057471036911011,
+              "attribution_rank": 54,
+              "documents": 22
+            },
+            {
+              "term": "lives",
+              "chi2": 13.60209532205738,
+              "chi2_rank": 80,
+              "mean_abs_attribution": 0.005780763924121857,
+              "attribution_rank": 56,
+              "documents": 4
+            },
+            {
+              "term": "well",
+              "chi2": 13.546263524846616,
+              "chi2_rank": 81,
+              "mean_abs_attribution": 0.010169340309753916,
+              "attribution_rank": 32,
+              "documents": 51
+            },
+            {
+              "term": "7",
+              "chi2": 13.524306653536117,
+              "chi2_rank": 82,
+              "mean_abs_attribution": 0.009154260158538818,
+              "attribution_rank": 33,
+              "documents": 6
+            },
+            {
+              "term": "beauty",
+              "chi2": 13.502033750899114,
+              "chi2_rank": 83,
+              "mean_abs_attribution": 0.008609890937805176,
+              "attribution_rank": 39,
+              "documents": 3
+            },
+            {
+              "term": "also",
+              "chi2": 13.28385354771821,
+              "chi2_rank": 84,
+              "mean_abs_attribution": 0.006923104689373234,
+              "attribution_rank": 45,
+              "documents": 41
+            },
+            {
+              "term": "always",
+              "chi2": 13.069950243162195,
+              "chi2_rank": 85,
+              "mean_abs_attribution": 0.006818495013497092,
+              "attribution_rank": 47,
+              "documents": 11
+            },
+            {
+              "term": "8",
+              "chi2": 12.770770169879764,
+              "chi2_rank": 86,
+              "mean_abs_attribution": 0.0004734992980957031,
+              "attribution_rank": 88,
+              "documents": 4
+            },
+            {
+              "term": "brilliant",
+              "chi2": 12.770770169879764,
+              "chi2_rank": 87,
+              "mean_abs_attribution": 0.06313397983709972,
+              "attribution_rank": 5,
+              "documents": 8
+            },
+            {
+              "term": "charming",
+              "chi2": 12.547535934408808,
+              "chi2_rank": 88,
+              "mean_abs_attribution": 0.0012468496958414714,
+              "attribution_rank": 84,
+              "documents": 3
+            }
+          ]
+        }
+      },
+      "chi2": {
+        "statistic": "Pearson chi-square, 2x2 document table, each class against the rest, no continuity correction",
+        "ranking": "positively associated terms only, by chi-square, ties by term",
+        "n_documents": 1707,
+        "vocabulary_size": 18833,
+        "top_per_class": 50,
+        "terms": [
+          {
+            "term": "bad",
+            "class": "negative",
+            "label": 0,
+            "chi2": 136.81969444570123,
+            "rank": 1,
+            "documents_with_term": 317,
+            "documents_with_term_in_class": 252
+          },
+          {
+            "term": "worst",
+            "class": "negative",
+            "label": 0,
+            "chi2": 95.14855655312616,
+            "rank": 2,
+            "documents_with_term": 134,
+            "documents_with_term_in_class": 121
+          },
+          {
+            "term": "horror",
+            "class": "negative",
+            "label": 0,
+            "chi2": 93.93833207282209,
+            "rank": 3,
+            "documents_with_term": 110,
+            "documents_with_term_in_class": 104
+          },
+          {
+            "term": "waste",
+            "class": "negative",
+            "label": 0,
+            "chi2": 80.60210867474105,
+            "rank": 4,
+            "documents_with_term": 98,
+            "documents_with_term_in_class": 92
+          },
+          {
+            "term": "awful",
+            "class": "negative",
+            "label": 0,
+            "chi2": 77.30577738167122,
+            "rank": 5,
+            "documents_with_term": 95,
+            "documents_with_term_in_class": 89
+          },
+          {
+            "term": "terrible",
+            "class": "negative",
+            "label": 0,
+            "chi2": 63.922591382010104,
+            "rank": 6,
+            "documents_with_term": 86,
+            "documents_with_term_in_class": 79
+          },
+          {
+            "term": "worse",
+            "class": "negative",
+            "label": 0,
+            "chi2": 52.02353038245109,
+            "rank": 7,
+            "documents_with_term": 78,
+            "documents_with_term_in_class": 70
+          },
+          {
+            "term": "boring",
+            "class": "negative",
+            "label": 0,
+            "chi2": 48.48988280501545,
+            "rank": 8,
+            "documents_with_term": 96,
+            "documents_with_term_in_class": 81
+          },
+          {
+            "term": "poor",
+            "class": "negative",
+            "label": 0,
+            "chi2": 48.48988280501545,
+            "rank": 9,
+            "documents_with_term": 96,
+            "documents_with_term_in_class": 81
+          },
+          {
+            "term": "t",
+            "class": "negative",
+            "label": 0,
+            "chi2": 44.731133653055956,
+            "rank": 10,
+            "documents_with_term": 923,
+            "documents_with_term_in_class": 529
+          },
+          {
+            "term": "stupid",
+            "class": "negative",
+            "label": 0,
+            "chi2": 41.60532638540974,
+            "rank": 11,
+            "documents_with_term": 71,
+            "documents_with_term_in_class": 62
+          },
+          {
+            "term": "no",
+            "class": "negative",
+            "label": 0,
+            "chi2": 39.69911117787141,
+            "rank": 12,
+            "documents_with_term": 458,
+            "documents_with_term_in_class": 286
+          },
+          {
+            "term": "nothing",
+            "class": "negative",
+            "label": 0,
+            "chi2": 38.784659072365926,
+            "rank": 13,
+            "documents_with_term": 188,
+            "documents_with_term_in_class": 134
+          },
+          {
+            "term": "horrible",
+            "class": "negative",
+            "label": 0,
+            "chi2": 35.61704762076008,
+            "rank": 14,
+            "documents_with_term": 65,
+            "documents_with_term_in_class": 56
+          },
+          {
+            "term": "1",
+            "class": "negative",
+            "label": 0,
+            "chi2": 33.16500607964681,
+            "rank": 15,
+            "documents_with_term": 94,
+            "documents_with_term_in_class": 74
+          },
+          {
+            "term": "even",
+            "class": "negative",
+            "label": 0,
+            "chi2": 32.359802943534035,
+            "rank": 16,
+            "documents_with_term": 461,
+            "documents_with_term_in_class": 282
+          },
+          {
+            "term": "pointless",
+            "class": "negative",
+            "label": 0,
+            "chi2": 31.31799990031683,
+            "rank": 17,
+            "documents_with_term": 38,
+            "documents_with_term_in_class": 36
+          },
+          {
+            "term": "money",
+            "class": "negative",
+            "label": 0,
+            "chi2": 29.83022660658836,
+            "rank": 18,
+            "documents_with_term": 114,
+            "documents_with_term_in_class": 85
+          },
+          {
+            "term": "acting",
+            "class": "negative",
+            "label": 0,
+            "chi2": 29.309754053066587,
+            "rank": 19,
+            "documents_with_term": 347,
+            "documents_with_term_in_class": 218
+          },
+          {
+            "term": "plot",
+            "class": "negative",
+            "label": 0,
+            "chi2": 29.019406918894727,
+            "rank": 20,
+            "documents_with_term": 311,
+            "documents_with_term_in_class": 198
+          },
+          {
+            "term": "poorly",
+            "class": "negative",
+            "label": 0,
+            "chi2": 28.217858998578485,
+            "rank": 21,
+            "documents_with_term": 35,
+            "documents_with_term_in_class": 33
+          },
+          {
+            "term": "attempt",
+            "class": "negative",
+            "label": 0,
+            "chi2": 26.031725976063836,
+            "rank": 22,
+            "documents_with_term": 46,
+            "documents_with_term_in_class": 40
+          },
+          {
+            "term": "minutes",
+            "class": "negative",
+            "label": 0,
+            "chi2": 24.358849016373107,
+            "rank": 23,
+            "documents_with_term": 137,
+            "documents_with_term_in_class": 96
+          },
+          {
+            "term": "dull",
+            "class": "negative",
+            "label": 0,
+            "chi2": 23.11323609113894,
+            "rank": 24,
+            "documents_with_term": 43,
+            "documents_with_term_in_class": 37
+          },
+          {
+            "term": "pathetic",
+            "class": "negative",
+            "label": 0,
+            "chi2": 22.0736207472695,
+            "rank": 25,
+            "documents_with_term": 29,
+            "documents_with_term_in_class": 27
+          },
+          {
+            "term": "instead",
+            "class": "negative",
+            "label": 0,
+            "chi2": 22.06981914477805,
+            "rank": 26,
+            "documents_with_term": 94,
+            "documents_with_term_in_class": 69
+          },
+          {
+            "term": "something",
+            "class": "negative",
+            "label": 0,
+            "chi2": 21.90868800588162,
+            "rank": 27,
+            "documents_with_term": 227,
+            "documents_with_term_in_class": 146
+          },
+          {
+            "term": "effort",
+            "class": "negative",
+            "label": 0,
+            "chi2": 21.1916089139446,
+            "rank": 28,
+            "documents_with_term": 41,
+            "documents_with_term_in_class": 35
+          },
+          {
+            "term": "movie",
+            "class": "negative",
+            "label": 0,
+            "chi2": 20.55132763025049,
+            "rank": 29,
+            "documents_with_term": 1052,
+            "documents_with_term_in_class": 570
+          },
+          {
+            "term": "could",
+            "class": "negative",
+            "label": 0,
+            "chi2": 19.949416705608467,
+            "rank": 30,
+            "documents_with_term": 319,
+            "documents_with_term_in_class": 195
+          },
+          {
+            "term": "there",
+            "class": "negative",
+            "label": 0,
+            "chi2": 19.921510320217184,
+            "rank": 31,
+            "documents_with_term": 666,
+            "documents_with_term_in_class": 377
+          },
+          {
+            "term": "script",
+            "class": "negative",
+            "label": 0,
+            "chi2": 19.8643876055243,
+            "rank": 32,
+            "documents_with_term": 152,
+            "documents_with_term_in_class": 102
+          },
+          {
+            "term": "lacks",
+            "class": "negative",
+            "label": 0,
+            "chi2": 19.56086047123825,
+            "rank": 33,
+            "documents_with_term": 23,
+            "documents_with_term_in_class": 22
+          },
+          {
+            "term": "annoying",
+            "class": "negative",
+            "label": 0,
+            "chi2": 19.47391812814459,
+            "rank": 34,
+            "documents_with_term": 48,
+            "documents_with_term_in_class": 39
+          },
+          {
+            "term": "avoid",
+            "class": "negative",
+            "label": 0,
+            "chi2": 19.36995703369679,
+            "rank": 35,
+            "documents_with_term": 45,
+            "documents_with_term_in_class": 37
+          },
+          {
+            "term": "cheap",
+            "class": "negative",
+            "label": 0,
+            "chi2": 19.30624078576858,
+            "rank": 36,
+            "documents_with_term": 42,
+            "documents_with_term_in_class": 35
+          },
+          {
+            "term": "unless",
+            "class": "negative",
+            "label": 0,
+            "chi2": 19.29173650581461,
+            "rank": 37,
+            "documents_with_term": 39,
+            "documents_with_term_in_class": 33
+          },
+          {
+            "term": "don",
+            "class": "negative",
+            "label": 0,
+            "chi2": 19.24483800261747,
+            "rank": 38,
+            "documents_with_term": 348,
+            "documents_with_term_in_class": 210
+          },
+          {
+            "term": "make",
+            "class": "negative",
+            "label": 0,
+            "chi2": 19.186343485545606,
+            "rank": 39,
+            "documents_with_term": 300,
+            "documents_with_term_in_class": 184
+          },
+          {
+            "term": "crap",
+            "class": "negative",
+            "label": 0,
+            "chi2": 18.724802946119638,
+            "rank": 40,
+            "documents_with_term": 50,
+            "documents_with_term_in_class": 40
+          },
+          {
+            "term": "wasted",
+            "class": "negative",
+            "label": 0,
+            "chi2": 18.69411700793004,
+            "rank": 41,
+            "documents_with_term": 29,
+            "documents_with_term_in_class": 26
+          },
+          {
+            "term": "fails",
+            "class": "negative",
+            "label": 0,
+            "chi2": 18.487602593602595,
+            "rank": 42,
+            "documents_with_term": 32,
+            "documents_with_term_in_class": 28
+          },
+          {
+            "term": "unfortunately",
+            "class": "negative",
+            "label": 0,
+            "chi2": 18.42753789858124,
+            "rank": 43,
+            "documents_with_term": 66,
+            "documents_with_term_in_class": 50
+          },
+          {
+            "term": "just",
+            "class": "negative",
+            "label": 0,
+            "chi2": 18.037649030359148,
+            "rank": 44,
+            "documents_with_term": 637,
+            "documents_with_term_in_class": 360
+          },
+          {
+            "term": "why",
+            "class": "negative",
+            "label": 0,
+            "chi2": 17.951553701065187,
+            "rank": 45,
+            "documents_with_term": 186,
+            "documents_with_term_in_class": 120
+          },
+          {
+            "term": "badly",
+            "class": "negative",
+            "label": 0,
+            "chi2": 17.705407632147615,
+            "rank": 46,
+            "documents_with_term": 28,
+            "documents_with_term_in_class": 25
+          },
+          {
+            "term": "like",
+            "class": "negative",
+            "label": 0,
+            "chi2": 17.59112666259614,
+            "rank": 47,
+            "documents_with_term": 689,
+            "documents_with_term_in_class": 386
+          },
+          {
+            "term": "ridiculous",
+            "class": "negative",
+            "label": 0,
+            "chi2": 17.416317897624715,
+            "rank": 48,
+            "documents_with_term": 37,
+            "documents_with_term_in_class": 31
+          },
+          {
+            "term": "effects",
+            "class": "negative",
+            "label": 0,
+            "chi2": 17.24561439541289,
+            "rank": 49,
+            "documents_with_term": 100,
+            "documents_with_term_in_class": 70
+          },
+          {
+            "term": "your",
+            "class": "negative",
+            "label": 0,
+            "chi2": 16.821790515703903,
+            "rank": 50,
+            "documents_with_term": 238,
+            "documents_with_term_in_class": 148
+          },
+          {
+            "term": "great",
+            "class": "positive",
+            "label": 1,
+            "chi2": 71.36588695313753,
+            "rank": 1,
+            "documents_with_term": 385,
+            "documents_with_term_in_class": 266
+          },
+          {
+            "term": "romantic",
+            "class": "positive",
+            "label": 1,
+            "chi2": 63.96097917791097,
+            "rank": 2,
+            "documents_with_term": 62,
+            "documents_with_term_in_class": 62
+          },
+          {
+            "term": "wonderful",
+            "class": "positive",
+            "label": 1,
+            "chi2": 52.29264847454592,
+            "rank": 3,
+            "documents_with_term": 79,
+            "documents_with_term_in_class": 71
+          },
+          {
+            "term": "perfect",
+            "class": "positive",
+            "label": 1,
+            "chi2": 45.35257477162058,
+            "rank": 4,
+            "documents_with_term": 69,
+            "documents_with_term_in_class": 62
+          },
+          {
+            "term": "excellent",
+            "class": "positive",
+            "label": 1,
+            "chi2": 44.39342448714767,
+            "rank": 5,
+            "documents_with_term": 121,
+            "documents_with_term_in_class": 96
+          },
+          {
+            "term": "romance",
+            "class": "positive",
+            "label": 1,
+            "chi2": 42.988393198601464,
+            "rank": 6,
+            "documents_with_term": 46,
+            "documents_with_term_in_class": 45
+          },
+          {
+            "term": "love",
+            "class": "positive",
+            "label": 1,
+            "chi2": 37.53545922719577,
+            "rank": 7,
+            "documents_with_term": 276,
+            "documents_with_term_in_class": 185
+          },
+          {
+            "term": "beautiful",
+            "class": "positive",
+            "label": 1,
+            "chi2": 30.12106813014532,
+            "rank": 8,
+            "documents_with_term": 94,
+            "documents_with_term_in_class": 73
+          },
+          {
+            "term": "young",
+            "class": "positive",
+            "label": 1,
+            "chi2": 26.919206954741625,
+            "rank": 9,
+            "documents_with_term": 166,
+            "documents_with_term_in_class": 115
+          },
+          {
+            "term": "best",
+            "class": "positive",
+            "label": 1,
+            "chi2": 26.63079423194302,
+            "rank": 10,
+            "documents_with_term": 257,
+            "documents_with_term_in_class": 167
+          },
+          {
+            "term": "life",
+            "class": "positive",
+            "label": 1,
+            "chi2": 25.251765253251026,
+            "rank": 11,
+            "documents_with_term": 241,
+            "documents_with_term_in_class": 157
+          },
+          {
+            "term": "enjoyed",
+            "class": "positive",
+            "label": 1,
+            "chi2": 25.139097741098738,
+            "rank": 12,
+            "documents_with_term": 69,
+            "documents_with_term_in_class": 55
+          },
+          {
+            "term": "especially",
+            "class": "positive",
+            "label": 1,
+            "chi2": 25.018438472738843,
+            "rank": 13,
+            "documents_with_term": 124,
+            "documents_with_term_in_class": 89
+          },
+          {
+            "term": "highly",
+            "class": "positive",
+            "label": 1,
+            "chi2": 24.035449310492247,
+            "rank": 14,
+            "documents_with_term": 76,
+            "documents_with_term_in_class": 59
+          },
+          {
+            "term": "his",
+            "class": "positive",
+            "label": 1,
+            "chi2": 23.22303492940374,
+            "rank": 15,
+            "documents_with_term": 580,
+            "documents_with_term_in_class": 338
+          },
+          {
+            "term": "fun",
+            "class": "positive",
+            "label": 1,
+            "chi2": 23.18745665172174,
+            "rank": 16,
+            "documents_with_term": 124,
+            "documents_with_term_in_class": 88
+          },
+          {
+            "term": "performances",
+            "class": "positive",
+            "label": 1,
+            "chi2": 22.92501992105509,
+            "rank": 17,
+            "documents_with_term": 88,
+            "documents_with_term_in_class": 66
+          },
+          {
+            "term": "loved",
+            "class": "positive",
+            "label": 1,
+            "chi2": 22.340202755995918,
+            "rank": 18,
+            "documents_with_term": 82,
+            "documents_with_term_in_class": 62
+          },
+          {
+            "term": "sweet",
+            "class": "positive",
+            "label": 1,
+            "chi2": 21.37382138639398,
+            "rank": 19,
+            "documents_with_term": 32,
+            "documents_with_term_in_class": 29
+          },
+          {
+            "term": "drama",
+            "class": "positive",
+            "label": 1,
+            "chi2": 21.04276102869819,
+            "rank": 20,
+            "documents_with_term": 67,
+            "documents_with_term_in_class": 52
+          },
+          {
+            "term": "gives",
+            "class": "positive",
+            "label": 1,
+            "chi2": 19.653211576600402,
+            "rank": 21,
+            "documents_with_term": 76,
+            "documents_with_term_in_class": 57
+          },
+          {
+            "term": "will",
+            "class": "positive",
+            "label": 1,
+            "chi2": 19.31027281037357,
+            "rank": 22,
+            "documents_with_term": 346,
+            "documents_with_term_in_class": 210
+          },
+          {
+            "term": "heart",
+            "class": "positive",
+            "label": 1,
+            "chi2": 19.141926146205225,
+            "rank": 23,
+            "documents_with_term": 62,
+            "documents_with_term_in_class": 48
+          },
+          {
+            "term": "portrayal",
+            "class": "positive",
+            "label": 1,
+            "chi2": 18.419978779858695,
+            "rank": 24,
+            "documents_with_term": 29,
+            "documents_with_term_in_class": 26
+          },
+          {
+            "term": "beautifully",
+            "class": "positive",
+            "label": 1,
+            "chi2": 17.77770671284586,
+            "rank": 25,
+            "documents_with_term": 25,
+            "documents_with_term_in_class": 23
+          },
+          {
+            "term": "supporting",
+            "class": "positive",
+            "label": 1,
+            "chi2": 17.670841846011694,
+            "rank": 26,
+            "documents_with_term": 52,
+            "documents_with_term_in_class": 41
+          },
+          {
+            "term": "favorite",
+            "class": "positive",
+            "label": 1,
+            "chi2": 17.4947941408345,
+            "rank": 27,
+            "documents_with_term": 60,
+            "documents_with_term_in_class": 46
+          },
+          {
+            "term": "classic",
+            "class": "positive",
+            "label": 1,
+            "chi2": 17.415136088843795,
+            "rank": 28,
+            "documents_with_term": 91,
+            "documents_with_term_in_class": 65
+          },
+          {
+            "term": "moving",
+            "class": "positive",
+            "label": 1,
+            "chi2": 17.030267627981253,
+            "rank": 29,
+            "documents_with_term": 54,
+            "documents_with_term_in_class": 42
+          },
+          {
+            "term": "family",
+            "class": "positive",
+            "label": 1,
+            "chi2": 16.69711379643349,
+            "rank": 30,
+            "documents_with_term": 129,
+            "documents_with_term_in_class": 87
+          },
+          {
+            "term": "works",
+            "class": "positive",
+            "label": 1,
+            "chi2": 16.683827333460023,
+            "rank": 31,
+            "documents_with_term": 59,
+            "documents_with_term_in_class": 45
+          },
+          {
+            "term": "feelings",
+            "class": "positive",
+            "label": 1,
+            "chi2": 16.471210027000357,
+            "rank": 32,
+            "documents_with_term": 27,
+            "documents_with_term_in_class": 24
+          },
+          {
+            "term": "wonderfully",
+            "class": "positive",
+            "label": 1,
+            "chi2": 16.471210027000357,
+            "rank": 33,
+            "documents_with_term": 27,
+            "documents_with_term_in_class": 24
+          },
+          {
+            "term": "fantastic",
+            "class": "positive",
+            "label": 1,
+            "chi2": 15.614308156434502,
+            "rank": 34,
+            "documents_with_term": 44,
+            "documents_with_term_in_class": 35
+          },
+          {
+            "term": "superb",
+            "class": "positive",
+            "label": 1,
+            "chi2": 15.34494520447013,
+            "rank": 35,
+            "documents_with_term": 29,
+            "documents_with_term_in_class": 25
+          },
+          {
+            "term": "recommended",
+            "class": "positive",
+            "label": 1,
+            "chi2": 15.293551255898945,
+            "rank": 36,
+            "documents_with_term": 35,
+            "documents_with_term_in_class": 29
+          },
+          {
+            "term": "amazing",
+            "class": "positive",
+            "label": 1,
+            "chi2": 14.881550344440267,
+            "rank": 37,
+            "documents_with_term": 62,
+            "documents_with_term_in_class": 46
+          },
+          {
+            "term": "its",
+            "class": "positive",
+            "label": 1,
+            "chi2": 14.489767581787005,
+            "rank": 38,
+            "documents_with_term": 268,
+            "documents_with_term_in_class": 163
+          },
+          {
+            "term": "both",
+            "class": "positive",
+            "label": 1,
+            "chi2": 14.252692889084756,
+            "rank": 39,
+            "documents_with_term": 125,
+            "documents_with_term_in_class": 83
+          },
+          {
+            "term": "superbly",
+            "class": "positive",
+            "label": 1,
+            "chi2": 14.033318888661945,
+            "rank": 40,
+            "documents_with_term": 14,
+            "documents_with_term_in_class": 14
+          },
+          {
+            "term": "lives",
+            "class": "positive",
+            "label": 1,
+            "chi2": 13.60209532205738,
+            "rank": 41,
+            "documents_with_term": 68,
+            "documents_with_term_in_class": 49
+          },
+          {
+            "term": "well",
+            "class": "positive",
+            "label": 1,
+            "chi2": 13.546263524846616,
+            "rank": 42,
+            "documents_with_term": 425,
+            "documents_with_term_in_class": 246
+          },
+          {
+            "term": "7",
+            "class": "positive",
+            "label": 1,
+            "chi2": 13.524306653536117,
+            "rank": 43,
+            "documents_with_term": 47,
+            "documents_with_term_in_class": 36
+          },
+          {
+            "term": "beauty",
+            "class": "positive",
+            "label": 1,
+            "chi2": 13.502033750899114,
+            "rank": 44,
+            "documents_with_term": 33,
+            "documents_with_term_in_class": 27
+          },
+          {
+            "term": "also",
+            "class": "positive",
+            "label": 1,
+            "chi2": 13.28385354771821,
+            "rank": 45,
+            "documents_with_term": 324,
+            "documents_with_term_in_class": 192
+          },
+          {
+            "term": "always",
+            "class": "positive",
+            "label": 1,
+            "chi2": 13.069950243162195,
+            "rank": 46,
+            "documents_with_term": 130,
+            "documents_with_term_in_class": 85
+          },
+          {
+            "term": "captures",
+            "class": "positive",
+            "label": 1,
+            "chi2": 13.023246560151827,
+            "rank": 47,
+            "documents_with_term": 13,
+            "documents_with_term_in_class": 13
+          },
+          {
+            "term": "8",
+            "class": "positive",
+            "label": 1,
+            "chi2": 12.770770169879764,
+            "rank": 48,
+            "documents_with_term": 54,
+            "documents_with_term_in_class": 40
+          },
+          {
+            "term": "brilliant",
+            "class": "positive",
+            "label": 1,
+            "chi2": 12.770770169879764,
+            "rank": 49,
+            "documents_with_term": 54,
+            "documents_with_term_in_class": 40
+          },
+          {
+            "term": "charming",
+            "class": "positive",
+            "label": 1,
+            "chi2": 12.547535934408808,
+            "rank": 50,
+            "documents_with_term": 26,
+            "documents_with_term_in_class": 22
+          }
+        ]
+      }
+    },
+    "ag_news": {
+      "headline": "integrated_gradients",
+      "entries_used": "original version only",
+      "min_documents": 3,
+      "ks": [
+        10,
+        20,
+        50
+      ],
+      "chance": "k / shared vocabulary size",
+      "validity_check": {
+        "skipped": "no engineered pipeline is trained on ag_news"
+      },
+      "methods": {
+        "integrated_gradients": {
+          "n_documents": 200,
+          "n_selected_terms": 199,
+          "shared_vocabulary_size": 98,
+          "spearman": 0.5191952744234963,
+          "top_k": [
+            {
+              "k": 10,
+              "overlap": 0.3,
+              "chance": 0.10204081632653061
+            },
+            {
+              "k": 20,
+              "overlap": 0.55,
+              "chance": 0.20408163265306123
+            },
+            {
+              "k": 50,
+              "overlap": 0.62,
+              "chance": 0.5102040816326531
+            }
+          ],
+          "words": [
+            {
+              "term": "iraq",
+              "chi2": 799.3590064173175,
+              "chi2_rank": 1,
+              "mean_abs_attribution": 0.4049817536558424,
+              "attribution_rank": 16,
+              "documents": 7
+            },
+            {
+              "term": "microsoft",
+              "chi2": 747.4182476881235,
+              "chi2_rank": 2,
+              "mean_abs_attribution": 0.37214065343141556,
+              "attribution_rank": 18,
+              "documents": 5
+            },
+            {
+              "term": "oil",
+              "chi2": 719.4927050209287,
+              "chi2_rank": 3,
+              "mean_abs_attribution": 0.5803789913654327,
+              "attribution_rank": 9,
+              "documents": 10
+            },
+            {
+              "term": "prices",
+              "chi2": 658.4262226981884,
+              "chi2_rank": 4,
+              "mean_abs_attribution": 0.307187732309103,
+              "attribution_rank": 27,
+              "documents": 8
+            },
+            {
+              "term": "league",
+              "chi2": 639.8374743340113,
+              "chi2_rank": 5,
+              "mean_abs_attribution": 0.4805060195115705,
+              "attribution_rank": 13,
+              "documents": 6
+            },
+            {
+              "term": "minister",
+              "chi2": 631.965876823284,
+              "chi2_rank": 6,
+              "mean_abs_attribution": 0.6031454460961478,
+              "attribution_rank": 8,
+              "documents": 7
+            },
+            {
+              "term": "game",
+              "chi2": 622.8284311341642,
+              "chi2_rank": 7,
+              "mean_abs_attribution": 0.6318062313578345,
+              "attribution_rank": 7,
+              "documents": 11
+            },
+            {
+              "term": "season",
+              "chi2": 588.3933578110632,
+              "chi2_rank": 8,
+              "mean_abs_attribution": 0.3323667624167034,
+              "attribution_rank": 23,
+              "documents": 7
+            },
+            {
+              "term": "win",
+              "chi2": 575.5859835504618,
+              "chi2_rank": 9,
+              "mean_abs_attribution": 0.35684507257408565,
+              "attribution_rank": 20,
+              "documents": 9
+            },
+            {
+              "term": "team",
+              "chi2": 522.31335666356,
+              "chi2_rank": 10,
+              "mean_abs_attribution": 0.45027265307449166,
+              "attribution_rank": 14,
+              "documents": 7
+            },
+            {
+              "term": "president",
+              "chi2": 515.0112664279407,
+              "chi2_rank": 11,
+              "mean_abs_attribution": 0.33824494706156355,
+              "attribution_rank": 22,
+              "documents": 6
+            },
+            {
+              "term": "night",
+              "chi2": 495.5232033673739,
+              "chi2_rank": 12,
+              "mean_abs_attribution": 0.16486727446317673,
+              "attribution_rank": 62,
+              "documents": 8
+            },
+            {
+              "term": "inc",
+              "chi2": 494.90327594292165,
+              "chi2_rank": 13,
+              "mean_abs_attribution": 0.14689881439236077,
+              "attribution_rank": 69,
+              "documents": 11
+            },
+            {
+              "term": "victory",
+              "chi2": 484.91752132746484,
+              "chi2_rank": 14,
+              "mean_abs_attribution": 0.24804489894045723,
+              "attribution_rank": 33,
+              "documents": 9
+            },
+            {
+              "term": "cup",
+              "chi2": 466.2253524494563,
+              "chi2_rank": 15,
+              "mean_abs_attribution": 0.9731278605759144,
+              "attribution_rank": 2,
+              "documents": 4
+            },
+            {
+              "term": "software",
+              "chi2": 463.7357955714942,
+              "chi2_rank": 16,
+              "mean_abs_attribution": 0.17100727651268244,
+              "attribution_rank": 59,
+              "documents": 4
+            },
+            {
+              "term": "prime",
+              "chi2": 459.46110102707877,
+              "chi2_rank": 17,
+              "mean_abs_attribution": 0.43903252269540516,
+              "attribution_rank": 15,
+              "documents": 7
+            },
+            {
+              "term": "percent",
+              "chi2": 454.0868834165123,
+              "chi2_rank": 18,
+              "mean_abs_attribution": 0.10654547240119427,
+              "attribution_rank": 80,
+              "documents": 8
+            },
+            {
+              "term": "internet",
+              "chi2": 443.19874543615214,
+              "chi2_rank": 19,
+              "mean_abs_attribution": 0.3658356709139688,
+              "attribution_rank": 19,
+              "documents": 7
+            },
+            {
+              "term": "his",
+              "chi2": 438.49567163163715,
+              "chi2_rank": 20,
+              "mean_abs_attribution": 0.21208073630144722,
+              "attribution_rank": 42,
+              "documents": 19
+            },
+            {
+              "term": "coach",
+              "chi2": 430.9486448388541,
+              "chi2_rank": 21,
+              "mean_abs_attribution": 0.7398069575428963,
+              "attribution_rank": 4,
+              "documents": 4
+            },
+            {
+              "term": "profit",
+              "chi2": 394.79914250858724,
+              "chi2_rank": 22,
+              "mean_abs_attribution": 0.2644381523132324,
+              "attribution_rank": 30,
+              "documents": 3
+            },
+            {
+              "term": "shares",
+              "chi2": 394.79914250858724,
+              "chi2_rank": 23,
+              "mean_abs_attribution": 0.16970664029940963,
+              "attribution_rank": 60,
+              "documents": 4
+            },
+            {
+              "term": "football",
+              "chi2": 367.06175060861216,
+              "chi2_rank": 24,
+              "mean_abs_attribution": 1.4753952980041505,
+              "attribution_rank": 1,
+              "documents": 5
+            },
+            {
+              "term": "israeli",
+              "chi2": 365.7355973198067,
+              "chi2_rank": 25,
+              "mean_abs_attribution": 0.6572143832842509,
+              "attribution_rank": 6,
+              "documents": 3
+            },
+            {
+              "term": "palestinian",
+              "chi2": 358.4182104333334,
+              "chi2_rank": 26,
+              "mean_abs_attribution": 0.5193041861057281,
+              "attribution_rank": 11,
+              "documents": 5
+            },
+            {
+              "term": "space",
+              "chi2": 358.2662168701779,
+              "chi2_rank": 27,
+              "mean_abs_attribution": 0.18161600030725822,
+              "attribution_rank": 55,
+              "documents": 8
+            },
+            {
+              "term": "computer",
+              "chi2": 335.3296609026718,
+              "chi2_rank": 28,
+              "mean_abs_attribution": 0.18320080637931824,
+              "attribution_rank": 53,
+              "documents": 4
+            },
+            {
+              "term": "quarter",
+              "chi2": 334.9791691216849,
+              "chi2_rank": 29,
+              "mean_abs_attribution": 0.12373630356575761,
+              "attribution_rank": 75,
+              "documents": 7
+            },
+            {
+              "term": "users",
+              "chi2": 333.9743674658154,
+              "chi2_rank": 30,
+              "mean_abs_attribution": 0.20029282569885254,
+              "attribution_rank": 45,
+              "documents": 5
+            },
+            {
+              "term": "baghdad",
+              "chi2": 308.3824581492653,
+              "chi2_rank": 31,
+              "mean_abs_attribution": 0.23190353148513368,
+              "attribution_rank": 34,
+              "documents": 3
+            },
+            {
+              "term": "stocks",
+              "chi2": 307.20386993300536,
+              "chi2_rank": 32,
+              "mean_abs_attribution": 0.10085567459464073,
+              "attribution_rank": 82,
+              "documents": 6
+            },
+            {
+              "term": "technology",
+              "chi2": 305.17712834628327,
+              "chi2_rank": 33,
+              "mean_abs_attribution": 0.19485541582107543,
+              "attribution_rank": 46,
+              "documents": 5
+            },
+            {
+              "term": "company",
+              "chi2": 297.66753189994773,
+              "chi2_rank": 34,
+              "mean_abs_attribution": 0.31138129133198944,
+              "attribution_rank": 26,
+              "documents": 14
+            },
+            {
+              "term": "music",
+              "chi2": 296.86236192780365,
+              "chi2_rank": 35,
+              "mean_abs_attribution": 0.142620749771595,
+              "attribution_rank": 71,
+              "documents": 3
+            },
+            {
+              "term": "sales",
+              "chi2": 276.9201911527774,
+              "chi2_rank": 36,
+              "mean_abs_attribution": 0.3122577667236328,
+              "attribution_rank": 25,
+              "documents": 5
+            },
+            {
+              "term": "leader",
+              "chi2": 273.2468868006474,
+              "chi2_rank": 37,
+              "mean_abs_attribution": 0.3278308529406786,
+              "attribution_rank": 24,
+              "documents": 5
+            },
+            {
+              "term": "its",
+              "chi2": 270.01099137354976,
+              "chi2_rank": 38,
+              "mean_abs_attribution": 0.10730192533351089,
+              "attribution_rank": 79,
+              "documents": 38
+            },
+            {
+              "term": "windows",
+              "chi2": 264.1159006685285,
+              "chi2_rank": 39,
+              "mean_abs_attribution": 0.18063990026712418,
+              "attribution_rank": 56,
+              "documents": 3
+            },
+            {
+              "term": "people",
+              "chi2": 263.2825689689353,
+              "chi2_rank": 40,
+              "mean_abs_attribution": 0.11355974028507869,
+              "attribution_rank": 77,
+              "documents": 3
+            },
+            {
+              "term": "billion",
+              "chi2": 260.2728928173511,
+              "chi2_rank": 41,
+              "mean_abs_attribution": 0.11471981710443895,
+              "attribution_rank": 76,
+              "documents": 6
+            },
+            {
+              "term": "earnings",
+              "chi2": 258.7576571924617,
+              "chi2_rank": 42,
+              "mean_abs_attribution": 0.2537851014307567,
+              "attribution_rank": 32,
+              "documents": 7
+            },
+            {
+              "term": "nasa",
+              "chi2": 256.4070927090212,
+              "chi2_rank": 43,
+              "mean_abs_attribution": 0.18255245685577393,
+              "attribution_rank": 54,
+              "documents": 3
+            },
+            {
+              "term": "corp",
+              "chi2": 250.1613234852352,
+              "chi2_rank": 44,
+              "mean_abs_attribution": 0.20250077894888818,
+              "attribution_rank": 44,
+              "documents": 8
+            },
+            {
+              "term": "points",
+              "chi2": 244.96021169637729,
+              "chi2_rank": 45,
+              "mean_abs_attribution": 0.15750574817260107,
+              "attribution_rank": 65,
+              "documents": 3
+            },
+            {
+              "term": "york",
+              "chi2": 243.37613316423665,
+              "chi2_rank": 46,
+              "mean_abs_attribution": 0.18622872062648335,
+              "attribution_rank": 52,
+              "documents": 12
+            },
+            {
+              "term": "games",
+              "chi2": 240.63038222813998,
+              "chi2_rank": 47,
+              "mean_abs_attribution": 0.689885084827741,
+              "attribution_rank": 5,
+              "documents": 6
+            },
+            {
+              "term": "he",
+              "chi2": 239.51089656759734,
+              "chi2_rank": 48,
+              "mean_abs_attribution": 0.1499202494819959,
+              "attribution_rank": 68,
+              "documents": 15
+            },
+            {
+              "term": "investors",
+              "chi2": 236.98205638172024,
+              "chi2_rank": 49,
+              "mean_abs_attribution": 0.484939843416214,
+              "attribution_rank": 12,
+              "documents": 3
+            },
+            {
+              "term": "fell",
+              "chi2": 232.96625073653226,
+              "chi2_rank": 50,
+              "mean_abs_attribution": 0.14080204721540213,
+              "attribution_rank": 72,
+              "documents": 4
+            },
+            {
+              "term": "rose",
+              "chi2": 231.98337202595863,
+              "chi2_rank": 51,
+              "mean_abs_attribution": 0.031768527999520305,
+              "attribution_rank": 97,
+              "documents": 5
+            },
+            {
+              "term": "online",
+              "chi2": 230.59734414936668,
+              "chi2_rank": 52,
+              "mean_abs_attribution": 0.23061946034431458,
+              "attribution_rank": 36,
+              "documents": 4
+            },
+            {
+              "term": "service",
+              "chi2": 229.83573388896588,
+              "chi2_rank": 53,
+              "mean_abs_attribution": 0.16148291826248168,
+              "attribution_rank": 63,
+              "documents": 5
+            },
+            {
+              "term": "government",
+              "chi2": 229.6536824475286,
+              "chi2_rank": 54,
+              "mean_abs_attribution": 0.23127962702086993,
+              "attribution_rank": 35,
+              "documents": 7
+            },
+            {
+              "term": "reuters",
+              "chi2": 227.82347194735473,
+              "chi2_rank": 55,
+              "mean_abs_attribution": 0.04861876622049345,
+              "attribution_rank": 96,
+              "documents": 27
+            },
+            {
+              "term": "scientists",
+              "chi2": 225.49795404769168,
+              "chi2_rank": 56,
+              "mean_abs_attribution": 0.21294387616217136,
+              "attribution_rank": 41,
+              "documents": 4
+            },
+            {
+              "term": "co",
+              "chi2": 219.40265207133496,
+              "chi2_rank": 57,
+              "mean_abs_attribution": 0.2295136352380117,
+              "attribution_rank": 37,
+              "documents": 3
+            },
+            {
+              "term": "england",
+              "chi2": 214.53484456596146,
+              "chi2_rank": 58,
+              "mean_abs_attribution": 0.3439987699190776,
+              "attribution_rank": 21,
+              "documents": 3
+            },
+            {
+              "term": "afp",
+              "chi2": 210.09339553317287,
+              "chi2_rank": 59,
+              "mean_abs_attribution": 0.17179235331714154,
+              "attribution_rank": 57,
+              "documents": 5
+            },
+            {
+              "term": "quarterback",
+              "chi2": 209.6664655872406,
+              "chi2_rank": 60,
+              "mean_abs_attribution": 0.39206355810165405,
+              "attribution_rank": 17,
+              "documents": 4
+            },
+            {
+              "term": "in",
+              "chi2": 206.04933251233047,
+              "chi2_rank": 61,
+              "mean_abs_attribution": 0.06657954207843259,
+              "attribution_rank": 94,
+              "documents": 98
+            },
+            {
+              "term": "arafat",
+              "chi2": 205.50628628414717,
+              "chi2_rank": 62,
+              "mean_abs_attribution": 0.22182045970112085,
+              "attribution_rank": 39,
+              "documents": 4
+            },
+            {
+              "term": "higher",
+              "chi2": 204.78736265247906,
+              "chi2_rank": 63,
+              "mean_abs_attribution": 0.08541610091924667,
+              "attribution_rank": 90,
+              "documents": 3
+            },
+            {
+              "term": "us",
+              "chi2": 203.5739999338678,
+              "chi2_rank": 64,
+              "mean_abs_attribution": 0.15250975380723292,
+              "attribution_rank": 67,
+              "documents": 13
+            },
+            {
+              "term": "stadium",
+              "chi2": 202.8935398913779,
+              "chi2_rank": 65,
+              "mean_abs_attribution": 0.5347979366779327,
+              "attribution_rank": 10,
+              "documents": 3
+            },
+            {
+              "term": "first",
+              "chi2": 200.42020624086317,
+              "chi2_rank": 66,
+              "mean_abs_attribution": 0.15977471421605774,
+              "attribution_rank": 64,
+              "documents": 14
+            },
+            {
+              "term": "lead",
+              "chi2": 199.9897415606021,
+              "chi2_rank": 67,
+              "mean_abs_attribution": 0.15390553511679173,
+              "attribution_rank": 66,
+              "documents": 4
+            },
+            {
+              "term": "final",
+              "chi2": 198.18706306896908,
+              "chi2_rank": 68,
+              "mean_abs_attribution": 0.09751053651173909,
+              "attribution_rank": 85,
+              "documents": 3
+            },
+            {
+              "term": "election",
+              "chi2": 198.04280181194193,
+              "chi2_rank": 69,
+              "mean_abs_attribution": 0.19228704273700714,
+              "attribution_rank": 47,
+              "documents": 5
+            },
+            {
+              "term": "crude",
+              "chi2": 194.98115901069556,
+              "chi2_rank": 70,
+              "mean_abs_attribution": 0.10634084930643439,
+              "attribution_rank": 81,
+              "documents": 4
+            },
+            {
+              "term": "hostage",
+              "chi2": 193.3398157974945,
+              "chi2_rank": 71,
+              "mean_abs_attribution": 0.21804875135421753,
+              "attribution_rank": 40,
+              "documents": 3
+            },
+            {
+              "term": "play",
+              "chi2": 190.82499005586848,
+              "chi2_rank": 72,
+              "mean_abs_attribution": 0.2998392954468727,
+              "attribution_rank": 28,
+              "documents": 5
+            },
+            {
+              "term": "yasser",
+              "chi2": 190.29972862648128,
+              "chi2_rank": 73,
+              "mean_abs_attribution": 0.20352916419506073,
+              "attribution_rank": 43,
+              "documents": 4
+            },
+            {
+              "term": "bush",
+              "chi2": 190.06707641847888,
+              "chi2_rank": 74,
+              "mean_abs_attribution": 0.18742310032248496,
+              "attribution_rank": 51,
+              "documents": 5
+            },
+            {
+              "term": "system",
+              "chi2": 187.22803948852737,
+              "chi2_rank": 75,
+              "mean_abs_attribution": 0.16663541197776793,
+              "attribution_rank": 61,
+              "documents": 5
+            },
+            {
+              "term": "red",
+              "chi2": 182.6956036947209,
+              "chi2_rank": 76,
+              "mean_abs_attribution": 0.14588968952496847,
+              "attribution_rank": 70,
+              "documents": 3
+            },
+            {
+              "term": "at",
+              "chi2": 182.6070980806697,
+              "chi2_rank": 77,
+              "mean_abs_attribution": 0.06756668878081548,
+              "attribution_rank": 93,
+              "documents": 37
+            },
+            {
+              "term": "said",
+              "chi2": 178.91217491091413,
+              "chi2_rank": 78,
+              "mean_abs_attribution": 0.09056737215391227,
+              "attribution_rank": 86,
+              "documents": 35
+            },
+            {
+              "term": "sunday",
+              "chi2": 173.12923481429567,
+              "chi2_rank": 79,
+              "mean_abs_attribution": 0.09785419050604105,
+              "attribution_rank": 84,
+              "documents": 6
+            },
+            {
+              "term": "0",
+              "chi2": 171.4188104429595,
+              "chi2_rank": 80,
+              "mean_abs_attribution": 0.2667749611039956,
+              "attribution_rank": 29,
+              "documents": 3
+            },
+            {
+              "term": "largest",
+              "chi2": 168.91250443330054,
+              "chi2_rank": 81,
+              "mean_abs_attribution": 0.13601573184132576,
+              "attribution_rank": 73,
+              "documents": 6
+            },
+            {
+              "term": "series",
+              "chi2": 167.9433770244583,
+              "chi2_rank": 82,
+              "mean_abs_attribution": 0.18873707787133753,
+              "attribution_rank": 50,
+              "documents": 4
+            },
+            {
+              "term": "country",
+              "chi2": 163.94615593204557,
+              "chi2_rank": 83,
+              "mean_abs_attribution": 0.10048677632585168,
+              "attribution_rank": 83,
+              "documents": 3
+            },
+            {
+              "term": "least",
+              "chi2": 163.79161448917003,
+              "chi2_rank": 84,
+              "mean_abs_attribution": 0.012091076311965784,
+              "attribution_rank": 98,
+              "documents": 3
+            },
+            {
+              "term": "economic",
+              "chi2": 163.45813404165148,
+              "chi2_rank": 85,
+              "mean_abs_attribution": 0.25686774402856827,
+              "attribution_rank": 31,
+              "documents": 4
+            },
+            {
+              "term": "boston",
+              "chi2": 163.10494118667722,
+              "chi2_rank": 86,
+              "mean_abs_attribution": 0.19151354829470316,
+              "attribution_rank": 48,
+              "documents": 3
+            },
+            {
+              "term": "bank",
+              "chi2": 159.6480229804994,
+              "chi2_rank": 87,
+              "mean_abs_attribution": 0.22882822714745998,
+              "attribution_rank": 38,
+              "documents": 5
+            },
+            {
+              "term": "baseball",
+              "chi2": 158.01431215251836,
+              "chi2_rank": 88,
+              "mean_abs_attribution": 0.8626528233289719,
+              "attribution_rank": 3,
+              "documents": 4
+            },
+            {
+              "term": "third",
+              "chi2": 142.63137019020303,
+              "chi2_rank": 89,
+              "mean_abs_attribution": 0.08865598340829213,
+              "attribution_rank": 89,
+              "documents": 3
+            },
+            {
+              "term": "saturday",
+              "chi2": 140.65264457021007,
+              "chi2_rank": 90,
+              "mean_abs_attribution": 0.11085313465446234,
+              "attribution_rank": 78,
+              "documents": 4
+            },
+            {
+              "term": "cuts",
+              "chi2": 135.98235962465324,
+              "chi2_rank": 91,
+              "mean_abs_attribution": 0.09043751739793354,
+              "attribution_rank": 87,
+              "documents": 3
+            },
+            {
+              "term": "wireless",
+              "chi2": 129.46406886289748,
+              "chi2_rank": 92,
+              "mean_abs_attribution": 0.17117533087730408,
+              "attribution_rank": 58,
+              "documents": 3
+            },
+            {
+              "term": "com",
+              "chi2": 123.48510766812116,
+              "chi2_rank": 93,
+              "mean_abs_attribution": 0.08921008976176381,
+              "attribution_rank": 88,
+              "documents": 8
+            },
+            {
+              "term": "systems",
+              "chi2": 121.54392771840755,
+              "chi2_rank": 94,
+              "mean_abs_attribution": 0.19064144293467203,
+              "attribution_rank": 49,
+              "documents": 3
+            },
+            {
+              "term": "customers",
+              "chi2": 116.95898461270751,
+              "chi2_rank": 95,
+              "mean_abs_attribution": 0.1339289198319117,
+              "attribution_rank": 74,
+              "documents": 3
+            },
+            {
+              "term": "is",
+              "chi2": 103.73052752714929,
+              "chi2_rank": 96,
+              "mean_abs_attribution": 0.07342894651616613,
+              "attribution_rank": 91,
+              "documents": 30
+            },
+            {
+              "term": "announced",
+              "chi2": 103.62511919387401,
+              "chi2_rank": 97,
+              "mean_abs_attribution": 0.05142789101228118,
+              "attribution_rank": 95,
+              "documents": 7
+            },
+            {
+              "term": "that",
+              "chi2": 100.60677461848542,
+              "chi2_rank": 98,
+              "mean_abs_attribution": 0.07110208426084784,
+              "attribution_rank": 92,
+              "documents": 45
+            }
+          ]
+        },
+        "occlusion": {
+          "n_documents": 200,
+          "n_selected_terms": 199,
+          "shared_vocabulary_size": 98,
+          "spearman": 0.05845768368869697,
+          "top_k": [
+            {
+              "k": 10,
+              "overlap": 0.1,
+              "chance": 0.10204081632653061
+            },
+            {
+              "k": 20,
+              "overlap": 0.2,
+              "chance": 0.20408163265306123
+            },
+            {
+              "k": 50,
+              "overlap": 0.56,
+              "chance": 0.5102040816326531
+            }
+          ],
+          "words": [
+            {
+              "term": "iraq",
+              "chi2": 799.3590064173175,
+              "chi2_rank": 1,
+              "mean_abs_attribution": 0.0003039922033037458,
+              "attribution_rank": 80,
+              "documents": 7
+            },
+            {
+              "term": "microsoft",
+              "chi2": 747.4182476881235,
+              "chi2_rank": 2,
+              "mean_abs_attribution": 0.1056985080242157,
+              "attribution_rank": 1,
+              "documents": 5
+            },
+            {
+              "term": "oil",
+              "chi2": 719.4927050209287,
+              "chi2_rank": 3,
+              "mean_abs_attribution": 0.004106564819812775,
+              "attribution_rank": 46,
+              "documents": 10
+            },
+            {
+              "term": "prices",
+              "chi2": 658.4262226981884,
+              "chi2_rank": 4,
+              "mean_abs_attribution": 0.0052804648876190186,
+              "attribution_rank": 44,
+              "documents": 8
+            },
+            {
+              "term": "league",
+              "chi2": 639.8374743340113,
+              "chi2_rank": 5,
+              "mean_abs_attribution": 0.0041434963544209795,
+              "attribution_rank": 45,
+              "documents": 6
+            },
+            {
+              "term": "minister",
+              "chi2": 631.965876823284,
+              "chi2_rank": 6,
+              "mean_abs_attribution": 0.001245536974498204,
+              "attribution_rank": 66,
+              "documents": 7
+            },
+            {
+              "term": "game",
+              "chi2": 622.8284311341642,
+              "chi2_rank": 7,
+              "mean_abs_attribution": 0.003386817195198753,
+              "attribution_rank": 52,
+              "documents": 11
+            },
+            {
+              "term": "season",
+              "chi2": 588.3933578110632,
+              "chi2_rank": 8,
+              "mean_abs_attribution": 0.0011121630668640137,
+              "attribution_rank": 70,
+              "documents": 7
+            },
+            {
+              "term": "win",
+              "chi2": 575.5859835504618,
+              "chi2_rank": 9,
+              "mean_abs_attribution": 8.871820237901475e-05,
+              "attribution_rank": 93,
+              "documents": 9
+            },
+            {
+              "term": "team",
+              "chi2": 522.31335666356,
+              "chi2_rank": 10,
+              "mean_abs_attribution": 0.01051569836480277,
+              "attribution_rank": 30,
+              "documents": 7
+            },
+            {
+              "term": "president",
+              "chi2": 515.0112664279407,
+              "chi2_rank": 11,
+              "mean_abs_attribution": 0.00964126984278361,
+              "attribution_rank": 33,
+              "documents": 6
+            },
+            {
+              "term": "night",
+              "chi2": 495.5232033673739,
+              "chi2_rank": 12,
+              "mean_abs_attribution": 0.005711756646633148,
+              "attribution_rank": 43,
+              "documents": 8
+            },
+            {
+              "term": "inc",
+              "chi2": 494.90327594292165,
+              "chi2_rank": 13,
+              "mean_abs_attribution": 0.02000232989137823,
+              "attribution_rank": 14,
+              "documents": 11
+            },
+            {
+              "term": "victory",
+              "chi2": 484.91752132746484,
+              "chi2_rank": 14,
+              "mean_abs_attribution": 0.0001622107293870714,
+              "attribution_rank": 88,
+              "documents": 9
+            },
+            {
+              "term": "cup",
+              "chi2": 466.2253524494563,
+              "chi2_rank": 15,
+              "mean_abs_attribution": 0.013964153826236725,
+              "attribution_rank": 22,
+              "documents": 4
+            },
+            {
+              "term": "software",
+              "chi2": 463.7357955714942,
+              "chi2_rank": 16,
+              "mean_abs_attribution": 0.0010684728622436523,
+              "attribution_rank": 71,
+              "documents": 4
+            },
+            {
+              "term": "prime",
+              "chi2": 459.46110102707877,
+              "chi2_rank": 17,
+              "mean_abs_attribution": 0.0011458141463143484,
+              "attribution_rank": 69,
+              "documents": 7
+            },
+            {
+              "term": "percent",
+              "chi2": 454.0868834165123,
+              "chi2_rank": 18,
+              "mean_abs_attribution": 0.04569177329540253,
+              "attribution_rank": 5,
+              "documents": 8
+            },
+            {
+              "term": "internet",
+              "chi2": 443.19874543615214,
+              "chi2_rank": 19,
+              "mean_abs_attribution": 0.050368360110691617,
+              "attribution_rank": 3,
+              "documents": 7
+            },
+            {
+              "term": "his",
+              "chi2": 438.49567163163715,
+              "chi2_rank": 20,
+              "mean_abs_attribution": 0.0024943367431038304,
+              "attribution_rank": 60,
+              "documents": 19
+            },
+            {
+              "term": "coach",
+              "chi2": 430.9486448388541,
+              "chi2_rank": 21,
+              "mean_abs_attribution": 0.00031029433012008667,
+              "attribution_rank": 78,
+              "documents": 4
+            },
+            {
+              "term": "profit",
+              "chi2": 394.79914250858724,
+              "chi2_rank": 22,
+              "mean_abs_attribution": 0.0014676451683044434,
+              "attribution_rank": 64,
+              "documents": 3
+            },
+            {
+              "term": "shares",
+              "chi2": 394.79914250858724,
+              "chi2_rank": 23,
+              "mean_abs_attribution": 0.00576213002204895,
+              "attribution_rank": 42,
+              "documents": 4
+            },
+            {
+              "term": "football",
+              "chi2": 367.06175060861216,
+              "chi2_rank": 24,
+              "mean_abs_attribution": 0.012234902381896973,
+              "attribution_rank": 26,
+              "documents": 5
+            },
+            {
+              "term": "israeli",
+              "chi2": 365.7355973198067,
+              "chi2_rank": 25,
+              "mean_abs_attribution": 0.00021380186080932617,
+              "attribution_rank": 83,
+              "documents": 3
+            },
+            {
+              "term": "palestinian",
+              "chi2": 358.4182104333334,
+              "chi2_rank": 26,
+              "mean_abs_attribution": 0.0008972406387329102,
+              "attribution_rank": 72,
+              "documents": 5
+            },
+            {
+              "term": "space",
+              "chi2": 358.2662168701779,
+              "chi2_rank": 27,
+              "mean_abs_attribution": 0.00906747579574585,
+              "attribution_rank": 34,
+              "documents": 8
+            },
+            {
+              "term": "computer",
+              "chi2": 335.3296609026718,
+              "chi2_rank": 28,
+              "mean_abs_attribution": 0.03939183056354523,
+              "attribution_rank": 6,
+              "documents": 4
+            },
+            {
+              "term": "quarter",
+              "chi2": 334.9791691216849,
+              "chi2_rank": 29,
+              "mean_abs_attribution": 0.003483482769557408,
+              "attribution_rank": 50,
+              "documents": 7
+            },
+            {
+              "term": "users",
+              "chi2": 333.9743674658154,
+              "chi2_rank": 30,
+              "mean_abs_attribution": 0.0034155011177062987,
+              "attribution_rank": 51,
+              "documents": 5
+            },
+            {
+              "term": "baghdad",
+              "chi2": 308.3824581492653,
+              "chi2_rank": 31,
+              "mean_abs_attribution": 6.298886405097114e-05,
+              "attribution_rank": 95,
+              "documents": 3
+            },
+            {
+              "term": "stocks",
+              "chi2": 307.20386993300536,
+              "chi2_rank": 32,
+              "mean_abs_attribution": 0.022481342156728108,
+              "attribution_rank": 13,
+              "documents": 6
+            },
+            {
+              "term": "technology",
+              "chi2": 305.17712834628327,
+              "chi2_rank": 33,
+              "mean_abs_attribution": 0.008350908756256104,
+              "attribution_rank": 38,
+              "documents": 5
+            },
+            {
+              "term": "company",
+              "chi2": 297.66753189994773,
+              "chi2_rank": 34,
+              "mean_abs_attribution": 0.010139073644365584,
+              "attribution_rank": 31,
+              "documents": 14
+            },
+            {
+              "term": "music",
+              "chi2": 296.86236192780365,
+              "chi2_rank": 35,
+              "mean_abs_attribution": 0.0008315940697987875,
+              "attribution_rank": 74,
+              "documents": 3
+            },
+            {
+              "term": "sales",
+              "chi2": 276.9201911527774,
+              "chi2_rank": 36,
+              "mean_abs_attribution": 0.01631789803504944,
+              "attribution_rank": 19,
+              "documents": 5
+            },
+            {
+              "term": "leader",
+              "chi2": 273.2468868006474,
+              "chi2_rank": 37,
+              "mean_abs_attribution": 0.018038052320480346,
+              "attribution_rank": 17,
+              "documents": 5
+            },
+            {
+              "term": "its",
+              "chi2": 270.01099137354976,
+              "chi2_rank": 38,
+              "mean_abs_attribution": 0.008541177762182136,
+              "attribution_rank": 37,
+              "documents": 38
+            },
+            {
+              "term": "windows",
+              "chi2": 264.1159006685285,
+              "chi2_rank": 39,
+              "mean_abs_attribution": 0.0002036889394124349,
+              "attribution_rank": 85,
+              "documents": 3
+            },
+            {
+              "term": "people",
+              "chi2": 263.2825689689353,
+              "chi2_rank": 40,
+              "mean_abs_attribution": 2.7080376942952473e-05,
+              "attribution_rank": 98,
+              "documents": 3
+            },
+            {
+              "term": "billion",
+              "chi2": 260.2728928173511,
+              "chi2_rank": 41,
+              "mean_abs_attribution": 0.010871648788452148,
+              "attribution_rank": 27,
+              "documents": 6
+            },
+            {
+              "term": "earnings",
+              "chi2": 258.7576571924617,
+              "chi2_rank": 42,
+              "mean_abs_attribution": 0.02694626365389143,
+              "attribution_rank": 11,
+              "documents": 7
+            },
+            {
+              "term": "nasa",
+              "chi2": 256.4070927090212,
+              "chi2_rank": 43,
+              "mean_abs_attribution": 0.0002792477607727051,
+              "attribution_rank": 81,
+              "documents": 3
+            },
+            {
+              "term": "corp",
+              "chi2": 250.1613234852352,
+              "chi2_rank": 44,
+              "mean_abs_attribution": 0.013701912015676498,
+              "attribution_rank": 23,
+              "documents": 8
+            },
+            {
+              "term": "points",
+              "chi2": 244.96021169637729,
+              "chi2_rank": 45,
+              "mean_abs_attribution": 0.0006534953912099203,
+              "attribution_rank": 76,
+              "documents": 3
+            },
+            {
+              "term": "york",
+              "chi2": 243.37613316423665,
+              "chi2_rank": 46,
+              "mean_abs_attribution": 0.033627172311147056,
+              "attribution_rank": 8,
+              "documents": 12
+            },
+            {
+              "term": "games",
+              "chi2": 240.63038222813998,
+              "chi2_rank": 47,
+              "mean_abs_attribution": 0.03157338500022888,
+              "attribution_rank": 10,
+              "documents": 6
+            },
+            {
+              "term": "he",
+              "chi2": 239.51089656759734,
+              "chi2_rank": 48,
+              "mean_abs_attribution": 0.006999442974726359,
+              "attribution_rank": 39,
+              "documents": 15
+            },
+            {
+              "term": "investors",
+              "chi2": 236.98205638172024,
+              "chi2_rank": 49,
+              "mean_abs_attribution": 0.0012018481890360515,
+              "attribution_rank": 67,
+              "documents": 3
+            },
+            {
+              "term": "fell",
+              "chi2": 232.96625073653226,
+              "chi2_rank": 50,
+              "mean_abs_attribution": 0.0025978833436965942,
+              "attribution_rank": 58,
+              "documents": 4
+            },
+            {
+              "term": "rose",
+              "chi2": 231.98337202595863,
+              "chi2_rank": 51,
+              "mean_abs_attribution": 0.014835995435714722,
+              "attribution_rank": 20,
+              "documents": 5
+            },
+            {
+              "term": "online",
+              "chi2": 230.59734414936668,
+              "chi2_rank": 52,
+              "mean_abs_attribution": 0.0033172890543937683,
+              "attribution_rank": 53,
+              "documents": 4
+            },
+            {
+              "term": "service",
+              "chi2": 229.83573388896588,
+              "chi2_rank": 53,
+              "mean_abs_attribution": 0.014514291286468506,
+              "attribution_rank": 21,
+              "documents": 5
+            },
+            {
+              "term": "government",
+              "chi2": 229.6536824475286,
+              "chi2_rank": 54,
+              "mean_abs_attribution": 0.0022182251725878033,
+              "attribution_rank": 62,
+              "documents": 7
+            },
+            {
+              "term": "reuters",
+              "chi2": 227.82347194735473,
+              "chi2_rank": 55,
+              "mean_abs_attribution": 0.010533695971524273,
+              "attribution_rank": 28,
+              "documents": 27
+            },
+            {
+              "term": "scientists",
+              "chi2": 225.49795404769168,
+              "chi2_rank": 56,
+              "mean_abs_attribution": 0.010531358420848846,
+              "attribution_rank": 29,
+              "documents": 4
+            },
+            {
+              "term": "co",
+              "chi2": 219.40265207133496,
+              "chi2_rank": 57,
+              "mean_abs_attribution": 0.00030601024627685547,
+              "attribution_rank": 79,
+              "documents": 3
+            },
+            {
+              "term": "england",
+              "chi2": 214.53484456596146,
+              "chi2_rank": 58,
+              "mean_abs_attribution": 0.00012862682342529297,
+              "attribution_rank": 90,
+              "documents": 3
+            },
+            {
+              "term": "afp",
+              "chi2": 210.09339553317287,
+              "chi2_rank": 59,
+              "mean_abs_attribution": 0.049295663833618164,
+              "attribution_rank": 4,
+              "documents": 5
+            },
+            {
+              "term": "quarterback",
+              "chi2": 209.6664655872406,
+              "chi2_rank": 60,
+              "mean_abs_attribution": 0.00034159421920776367,
+              "attribution_rank": 77,
+              "documents": 4
+            },
+            {
+              "term": "in",
+              "chi2": 206.04933251233047,
+              "chi2_rank": 61,
+              "mean_abs_attribution": 0.0036159289531967273,
+              "attribution_rank": 48,
+              "documents": 98
+            },
+            {
+              "term": "arafat",
+              "chi2": 205.50628628414717,
+              "chi2_rank": 62,
+              "mean_abs_attribution": 0.00018984824419021606,
+              "attribution_rank": 86,
+              "documents": 4
+            },
+            {
+              "term": "higher",
+              "chi2": 204.78736265247906,
+              "chi2_rank": 63,
+              "mean_abs_attribution": 0.009987433751424154,
+              "attribution_rank": 32,
+              "documents": 3
+            },
+            {
+              "term": "us",
+              "chi2": 203.5739999338678,
+              "chi2_rank": 64,
+              "mean_abs_attribution": 0.006283331375855666,
+              "attribution_rank": 40,
+              "documents": 13
+            },
+            {
+              "term": "stadium",
+              "chi2": 202.8935398913779,
+              "chi2_rank": 65,
+              "mean_abs_attribution": 0.018314043680826824,
+              "attribution_rank": 16,
+              "documents": 3
+            },
+            {
+              "term": "first",
+              "chi2": 200.42020624086317,
+              "chi2_rank": 66,
+              "mean_abs_attribution": 0.006039419344493321,
+              "attribution_rank": 41,
+              "documents": 14
+            },
+            {
+              "term": "lead",
+              "chi2": 199.9897415606021,
+              "chi2_rank": 67,
+              "mean_abs_attribution": 0.00013718008995056152,
+              "attribution_rank": 89,
+              "documents": 4
+            },
+            {
+              "term": "final",
+              "chi2": 198.18706306896908,
+              "chi2_rank": 68,
+              "mean_abs_attribution": 0.0027223825454711914,
+              "attribution_rank": 57,
+              "documents": 3
+            },
+            {
+              "term": "election",
+              "chi2": 198.04280181194193,
+              "chi2_rank": 69,
+              "mean_abs_attribution": 0.0001175522804260254,
+              "attribution_rank": 92,
+              "documents": 5
+            },
+            {
+              "term": "crude",
+              "chi2": 194.98115901069556,
+              "chi2_rank": 70,
+              "mean_abs_attribution": 0.001155555248260498,
+              "attribution_rank": 68,
+              "documents": 4
+            },
+            {
+              "term": "hostage",
+              "chi2": 193.3398157974945,
+              "chi2_rank": 71,
+              "mean_abs_attribution": 3.96569569905599e-05,
+              "attribution_rank": 96,
+              "documents": 3
+            },
+            {
+              "term": "play",
+              "chi2": 190.82499005586848,
+              "chi2_rank": 72,
+              "mean_abs_attribution": 0.0023759007453918457,
+              "attribution_rank": 61,
+              "documents": 5
+            },
+            {
+              "term": "yasser",
+              "chi2": 190.29972862648128,
+              "chi2_rank": 73,
+              "mean_abs_attribution": 7.127225399017334e-05,
+              "attribution_rank": 94,
+              "documents": 4
+            },
+            {
+              "term": "bush",
+              "chi2": 190.06707641847888,
+              "chi2_rank": 74,
+              "mean_abs_attribution": 0.012934494018554687,
+              "attribution_rank": 25,
+              "documents": 5
+            },
+            {
+              "term": "system",
+              "chi2": 187.22803948852737,
+              "chi2_rank": 75,
+              "mean_abs_attribution": 0.06609912514686585,
+              "attribution_rank": 2,
+              "documents": 5
+            },
+            {
+              "term": "red",
+              "chi2": 182.6956036947209,
+              "chi2_rank": 76,
+              "mean_abs_attribution": 0.0002071857452392578,
+              "attribution_rank": 84,
+              "documents": 3
+            },
+            {
+              "term": "at",
+              "chi2": 182.6070980806697,
+              "chi2_rank": 77,
+              "mean_abs_attribution": 0.001754058105451567,
+              "attribution_rank": 63,
+              "documents": 37
+            },
+            {
+              "term": "said",
+              "chi2": 178.91217491091413,
+              "chi2_rank": 78,
+              "mean_abs_attribution": 0.0035933341298784527,
+              "attribution_rank": 49,
+              "documents": 35
+            },
+            {
+              "term": "sunday",
+              "chi2": 173.12923481429567,
+              "chi2_rank": 79,
+              "mean_abs_attribution": 0.009062141180038452,
+              "attribution_rank": 35,
+              "documents": 6
+            },
+            {
+              "term": "0",
+              "chi2": 171.4188104429595,
+              "chi2_rank": 80,
+              "mean_abs_attribution": 0.00016789635022481283,
+              "attribution_rank": 87,
+              "documents": 3
+            },
+            {
+              "term": "largest",
+              "chi2": 168.91250443330054,
+              "chi2_rank": 81,
+              "mean_abs_attribution": 0.018876890341440838,
+              "attribution_rank": 15,
+              "documents": 6
+            },
+            {
+              "term": "series",
+              "chi2": 167.9433770244583,
+              "chi2_rank": 82,
+              "mean_abs_attribution": 0.00012029707431793213,
+              "attribution_rank": 91,
+              "documents": 4
+            },
+            {
+              "term": "country",
+              "chi2": 163.94615593204557,
+              "chi2_rank": 83,
+              "mean_abs_attribution": 0.00023731589317321777,
+              "attribution_rank": 82,
+              "documents": 3
+            },
+            {
+              "term": "least",
+              "chi2": 163.79161448917003,
+              "chi2_rank": 84,
+              "mean_abs_attribution": 2.950429916381836e-05,
+              "attribution_rank": 97,
+              "documents": 3
+            },
+            {
+              "term": "economic",
+              "chi2": 163.45813404165148,
+              "chi2_rank": 85,
+              "mean_abs_attribution": 0.02386537194252014,
+              "attribution_rank": 12,
+              "documents": 4
+            },
+            {
+              "term": "boston",
+              "chi2": 163.10494118667722,
+              "chi2_rank": 86,
+              "mean_abs_attribution": 0.0014123916625976562,
+              "attribution_rank": 65,
+              "documents": 3
+            },
+            {
+              "term": "bank",
+              "chi2": 159.6480229804994,
+              "chi2_rank": 87,
+              "mean_abs_attribution": 0.03398616909980774,
+              "attribution_rank": 7,
+              "documents": 5
+            },
+            {
+              "term": "baseball",
+              "chi2": 158.01431215251836,
+              "chi2_rank": 88,
+              "mean_abs_attribution": 0.0008914172649383545,
+              "attribution_rank": 73,
+              "documents": 4
+            },
+            {
+              "term": "third",
+              "chi2": 142.63137019020303,
+              "chi2_rank": 89,
+              "mean_abs_attribution": 0.0007005929946899414,
+              "attribution_rank": 75,
+              "documents": 3
+            },
+            {
+              "term": "saturday",
+              "chi2": 140.65264457021007,
+              "chi2_rank": 90,
+              "mean_abs_attribution": 0.0030249059200286865,
+              "attribution_rank": 55,
+              "documents": 4
+            },
+            {
+              "term": "cuts",
+              "chi2": 135.98235962465324,
+              "chi2_rank": 91,
+              "mean_abs_attribution": 0.008946114116244847,
+              "attribution_rank": 36,
+              "documents": 3
+            },
+            {
+              "term": "wireless",
+              "chi2": 129.46406886289748,
+              "chi2_rank": 92,
+              "mean_abs_attribution": 0.032228430112202965,
+              "attribution_rank": 9,
+              "documents": 3
+            },
+            {
+              "term": "com",
+              "chi2": 123.48510766812116,
+              "chi2_rank": 93,
+              "mean_abs_attribution": 0.013578664511442184,
+              "attribution_rank": 24,
+              "documents": 8
+            },
+            {
+              "term": "systems",
+              "chi2": 121.54392771840755,
+              "chi2_rank": 94,
+              "mean_abs_attribution": 0.0029647350311279297,
+              "attribution_rank": 56,
+              "documents": 3
+            },
+            {
+              "term": "customers",
+              "chi2": 116.95898461270751,
+              "chi2_rank": 95,
+              "mean_abs_attribution": 0.016515692075093586,
+              "attribution_rank": 18,
+              "documents": 3
+            },
+            {
+              "term": "is",
+              "chi2": 103.73052752714929,
+              "chi2_rank": 96,
+              "mean_abs_attribution": 0.004090176357163323,
+              "attribution_rank": 47,
+              "documents": 30
+            },
+            {
+              "term": "announced",
+              "chi2": 103.62511919387401,
+              "chi2_rank": 97,
+              "mean_abs_attribution": 0.0030636957713535856,
+              "attribution_rank": 54,
+              "documents": 7
+            },
+            {
+              "term": "that",
+              "chi2": 100.60677461848542,
+              "chi2_rank": 98,
+              "mean_abs_attribution": 0.0025111085838741727,
+              "attribution_rank": 59,
+              "documents": 45
+            }
+          ]
+        }
+      },
+      "chi2": {
+        "statistic": "Pearson chi-square, 2x2 document table, each class against the rest, no continuity correction",
+        "ranking": "positively associated terms only, by chi-square, ties by term",
+        "n_documents": 10000,
+        "vocabulary_size": 24701,
+        "top_per_class": 50,
+        "terms": [
+          {
+            "term": "iraq",
+            "class": "world",
+            "label": 0,
+            "chi2": 799.3590064173175,
+            "rank": 1,
+            "documents_with_term": 360,
+            "documents_with_term_in_class": 318
+          },
+          {
+            "term": "minister",
+            "class": "world",
+            "label": 0,
+            "chi2": 631.965876823284,
+            "rank": 2,
+            "documents_with_term": 288,
+            "documents_with_term_in_class": 254
+          },
+          {
+            "term": "killed",
+            "class": "world",
+            "label": 0,
+            "chi2": 616.0585288943681,
+            "rank": 3,
+            "documents_with_term": 224,
+            "documents_with_term_in_class": 215
+          },
+          {
+            "term": "president",
+            "class": "world",
+            "label": 0,
+            "chi2": 515.0112664279407,
+            "rank": 4,
+            "documents_with_term": 454,
+            "documents_with_term_in_class": 318
+          },
+          {
+            "term": "prime",
+            "class": "world",
+            "label": 0,
+            "chi2": 459.46110102707877,
+            "rank": 5,
+            "documents_with_term": 218,
+            "documents_with_term_in_class": 190
+          },
+          {
+            "term": "iraqi",
+            "class": "world",
+            "label": 0,
+            "chi2": 405.06694463709357,
+            "rank": 6,
+            "documents_with_term": 151,
+            "documents_with_term_in_class": 144
+          },
+          {
+            "term": "israeli",
+            "class": "world",
+            "label": 0,
+            "chi2": 365.7355973198067,
+            "rank": 7,
+            "documents_with_term": 123,
+            "documents_with_term_in_class": 122
+          },
+          {
+            "term": "palestinian",
+            "class": "world",
+            "label": 0,
+            "chi2": 358.4182104333334,
+            "rank": 8,
+            "documents_with_term": 118,
+            "documents_with_term_in_class": 118
+          },
+          {
+            "term": "military",
+            "class": "world",
+            "label": 0,
+            "chi2": 334.3538053706814,
+            "rank": 9,
+            "documents_with_term": 140,
+            "documents_with_term_in_class": 128
+          },
+          {
+            "term": "troops",
+            "class": "world",
+            "label": 0,
+            "chi2": 314.79510473898654,
+            "rank": 10,
+            "documents_with_term": 109,
+            "documents_with_term_in_class": 107
+          },
+          {
+            "term": "baghdad",
+            "class": "world",
+            "label": 0,
+            "chi2": 308.3824581492653,
+            "rank": 11,
+            "documents_with_term": 112,
+            "documents_with_term_in_class": 108
+          },
+          {
+            "term": "peace",
+            "class": "world",
+            "label": 0,
+            "chi2": 304.4256346779868,
+            "rank": 12,
+            "documents_with_term": 123,
+            "documents_with_term_in_class": 114
+          },
+          {
+            "term": "nuclear",
+            "class": "world",
+            "label": 0,
+            "chi2": 282.64763330986153,
+            "rank": 13,
+            "documents_with_term": 111,
+            "documents_with_term_in_class": 104
+          },
+          {
+            "term": "forces",
+            "class": "world",
+            "label": 0,
+            "chi2": 280.4826234490846,
+            "rank": 14,
+            "documents_with_term": 147,
+            "documents_with_term_in_class": 124
+          },
+          {
+            "term": "un",
+            "class": "world",
+            "label": 0,
+            "chi2": 273.5249280622955,
+            "rank": 15,
+            "documents_with_term": 108,
+            "documents_with_term_in_class": 101
+          },
+          {
+            "term": "leader",
+            "class": "world",
+            "label": 0,
+            "chi2": 273.2468868006474,
+            "rank": 16,
+            "documents_with_term": 170,
+            "documents_with_term_in_class": 135
+          },
+          {
+            "term": "militants",
+            "class": "world",
+            "label": 0,
+            "chi2": 269.5413752222713,
+            "rank": 17,
+            "documents_with_term": 89,
+            "documents_with_term_in_class": 89
+          },
+          {
+            "term": "gaza",
+            "class": "world",
+            "label": 0,
+            "chi2": 266.4859325489679,
+            "rank": 18,
+            "documents_with_term": 88,
+            "documents_with_term_in_class": 88
+          },
+          {
+            "term": "people",
+            "class": "world",
+            "label": 0,
+            "chi2": 263.2825689689353,
+            "rank": 19,
+            "documents_with_term": 351,
+            "documents_with_term_in_class": 217
+          },
+          {
+            "term": "killing",
+            "class": "world",
+            "label": 0,
+            "chi2": 262.5693393634036,
+            "rank": 20,
+            "documents_with_term": 97,
+            "documents_with_term_in_class": 93
+          },
+          {
+            "term": "israel",
+            "class": "world",
+            "label": 0,
+            "chi2": 259.73736046135895,
+            "rank": 21,
+            "documents_with_term": 91,
+            "documents_with_term_in_class": 89
+          },
+          {
+            "term": "police",
+            "class": "world",
+            "label": 0,
+            "chi2": 245.39581795184856,
+            "rank": 22,
+            "documents_with_term": 154,
+            "documents_with_term_in_class": 122
+          },
+          {
+            "term": "bomb",
+            "class": "world",
+            "label": 0,
+            "chi2": 244.48201470499765,
+            "rank": 23,
+            "documents_with_term": 96,
+            "documents_with_term_in_class": 90
+          },
+          {
+            "term": "al",
+            "class": "world",
+            "label": 0,
+            "chi2": 236.38100973497782,
+            "rank": 24,
+            "documents_with_term": 159,
+            "documents_with_term_in_class": 123
+          },
+          {
+            "term": "government",
+            "class": "world",
+            "label": 0,
+            "chi2": 229.6536824475286,
+            "rank": 25,
+            "documents_with_term": 379,
+            "documents_with_term_in_class": 220
+          },
+          {
+            "term": "dead",
+            "class": "world",
+            "label": 0,
+            "chi2": 218.99710095423072,
+            "rank": 26,
+            "documents_with_term": 90,
+            "documents_with_term_in_class": 83
+          },
+          {
+            "term": "afp",
+            "class": "world",
+            "label": 0,
+            "chi2": 210.09339553317287,
+            "rank": 27,
+            "documents_with_term": 209,
+            "documents_with_term_in_class": 142
+          },
+          {
+            "term": "darfur",
+            "class": "world",
+            "label": 0,
+            "chi2": 208.54943528111073,
+            "rank": 28,
+            "documents_with_term": 69,
+            "documents_with_term_in_class": 69
+          },
+          {
+            "term": "soldiers",
+            "class": "world",
+            "label": 0,
+            "chi2": 207.93915980151309,
+            "rank": 29,
+            "documents_with_term": 74,
+            "documents_with_term_in_class": 72
+          },
+          {
+            "term": "in",
+            "class": "world",
+            "label": 0,
+            "chi2": 206.04933251233047,
+            "rank": 30,
+            "documents_with_term": 5273,
+            "documents_with_term_in_class": 1628
+          },
+          {
+            "term": "arafat",
+            "class": "world",
+            "label": 0,
+            "chi2": 205.50628628414717,
+            "rank": 31,
+            "documents_with_term": 68,
+            "documents_with_term_in_class": 68
+          },
+          {
+            "term": "elections",
+            "class": "world",
+            "label": 0,
+            "chi2": 201.76457777091167,
+            "rank": 32,
+            "documents_with_term": 89,
+            "documents_with_term_in_class": 80
+          },
+          {
+            "term": "iran",
+            "class": "world",
+            "label": 0,
+            "chi2": 200.9116437535054,
+            "rank": 33,
+            "documents_with_term": 84,
+            "documents_with_term_in_class": 77
+          },
+          {
+            "term": "afghan",
+            "class": "world",
+            "label": 0,
+            "chi2": 199.4218263105524,
+            "rank": 34,
+            "documents_with_term": 66,
+            "documents_with_term_in_class": 66
+          },
+          {
+            "term": "election",
+            "class": "world",
+            "label": 0,
+            "chi2": 198.04280181194193,
+            "rank": 35,
+            "documents_with_term": 155,
+            "documents_with_term_in_class": 114
+          },
+          {
+            "term": "hostage",
+            "class": "world",
+            "label": 0,
+            "chi2": 193.3398157974945,
+            "rank": 36,
+            "documents_with_term": 64,
+            "documents_with_term_in_class": 64
+          },
+          {
+            "term": "yasser",
+            "class": "world",
+            "label": 0,
+            "chi2": 190.29972862648128,
+            "rank": 37,
+            "documents_with_term": 63,
+            "documents_with_term_in_class": 63
+          },
+          {
+            "term": "bush",
+            "class": "world",
+            "label": 0,
+            "chi2": 190.06707641847888,
+            "rank": 38,
+            "documents_with_term": 175,
+            "documents_with_term_in_class": 122
+          },
+          {
+            "term": "pakistan",
+            "class": "world",
+            "label": 0,
+            "chi2": 180.50060815132952,
+            "rank": 39,
+            "documents_with_term": 104,
+            "documents_with_term_in_class": 85
+          },
+          {
+            "term": "war",
+            "class": "world",
+            "label": 0,
+            "chi2": 180.40119738114393,
+            "rank": 40,
+            "documents_with_term": 158,
+            "documents_with_term_in_class": 112
+          },
+          {
+            "term": "afghanistan",
+            "class": "world",
+            "label": 0,
+            "chi2": 179.2937038342922,
+            "rank": 41,
+            "documents_with_term": 62,
+            "documents_with_term_in_class": 61
+          },
+          {
+            "term": "said",
+            "class": "world",
+            "label": 0,
+            "chi2": 178.91217491091413,
+            "rank": 42,
+            "documents_with_term": 1616,
+            "documents_with_term_in_class": 617
+          },
+          {
+            "term": "rebels",
+            "class": "world",
+            "label": 0,
+            "chi2": 177.56588232597187,
+            "rank": 43,
+            "documents_with_term": 64,
+            "documents_with_term_in_class": 62
+          },
+          {
+            "term": "army",
+            "class": "world",
+            "label": 0,
+            "chi2": 177.09708435928283,
+            "rank": 44,
+            "documents_with_term": 92,
+            "documents_with_term_in_class": 78
+          },
+          {
+            "term": "talks",
+            "class": "world",
+            "label": 0,
+            "chi2": 176.93919091689554,
+            "rank": 45,
+            "documents_with_term": 168,
+            "documents_with_term_in_class": 116
+          },
+          {
+            "term": "sudan",
+            "class": "world",
+            "label": 0,
+            "chi2": 175.10846623904038,
+            "rank": 46,
+            "documents_with_term": 58,
+            "documents_with_term_in_class": 58
+          },
+          {
+            "term": "rebel",
+            "class": "world",
+            "label": 0,
+            "chi2": 174.53813448741283,
+            "rank": 47,
+            "documents_with_term": 68,
+            "documents_with_term_in_class": 64
+          },
+          {
+            "term": "terror",
+            "class": "world",
+            "label": 0,
+            "chi2": 165.48002743464914,
+            "rank": 48,
+            "documents_with_term": 65,
+            "documents_with_term_in_class": 61
+          },
+          {
+            "term": "country",
+            "class": "world",
+            "label": 0,
+            "chi2": 163.94615593204557,
+            "rank": 49,
+            "documents_with_term": 217,
+            "documents_with_term_in_class": 135
+          },
+          {
+            "term": "least",
+            "class": "world",
+            "label": 0,
+            "chi2": 163.79161448917003,
+            "rank": 50,
+            "documents_with_term": 183,
+            "documents_with_term_in_class": 120
+          },
+          {
+            "term": "league",
+            "class": "sports",
+            "label": 1,
+            "chi2": 639.8374743340113,
+            "rank": 1,
+            "documents_with_term": 228,
+            "documents_with_term_in_class": 220
+          },
+          {
+            "term": "game",
+            "class": "sports",
+            "label": 1,
+            "chi2": 622.8284311341642,
+            "rank": 2,
+            "documents_with_term": 396,
+            "documents_with_term_in_class": 309
+          },
+          {
+            "term": "season",
+            "class": "sports",
+            "label": 1,
+            "chi2": 588.3933578110632,
+            "rank": 3,
+            "documents_with_term": 312,
+            "documents_with_term_in_class": 260
+          },
+          {
+            "term": "win",
+            "class": "sports",
+            "label": 1,
+            "chi2": 575.5859835504618,
+            "rank": 4,
+            "documents_with_term": 333,
+            "documents_with_term_in_class": 269
+          },
+          {
+            "term": "team",
+            "class": "sports",
+            "label": 1,
+            "chi2": 522.31335666356,
+            "rank": 5,
+            "documents_with_term": 315,
+            "documents_with_term_in_class": 251
+          },
+          {
+            "term": "night",
+            "class": "sports",
+            "label": 1,
+            "chi2": 495.5232033673739,
+            "rank": 6,
+            "documents_with_term": 350,
+            "documents_with_term_in_class": 264
+          },
+          {
+            "term": "victory",
+            "class": "sports",
+            "label": 1,
+            "chi2": 484.91752132746484,
+            "rank": 7,
+            "documents_with_term": 269,
+            "documents_with_term_in_class": 221
+          },
+          {
+            "term": "cup",
+            "class": "sports",
+            "label": 1,
+            "chi2": 466.2253524494563,
+            "rank": 8,
+            "documents_with_term": 170,
+            "documents_with_term_in_class": 163
+          },
+          {
+            "term": "sports",
+            "class": "sports",
+            "label": 1,
+            "chi2": 463.30939644945335,
+            "rank": 9,
+            "documents_with_term": 174,
+            "documents_with_term_in_class": 165
+          },
+          {
+            "term": "his",
+            "class": "sports",
+            "label": 1,
+            "chi2": 438.49567163163715,
+            "rank": 10,
+            "documents_with_term": 1004,
+            "documents_with_term_in_class": 522
+          },
+          {
+            "term": "coach",
+            "class": "sports",
+            "label": 1,
+            "chi2": 430.9486448388541,
+            "rank": 11,
+            "documents_with_term": 146,
+            "documents_with_term_in_class": 144
+          },
+          {
+            "term": "football",
+            "class": "sports",
+            "label": 1,
+            "chi2": 367.06175060861216,
+            "rank": 12,
+            "documents_with_term": 133,
+            "documents_with_term_in_class": 128
+          },
+          {
+            "term": "championship",
+            "class": "sports",
+            "label": 1,
+            "chi2": 319.34607085962705,
+            "rank": 13,
+            "documents_with_term": 120,
+            "documents_with_term_in_class": 114
+          },
+          {
+            "term": "olympic",
+            "class": "sports",
+            "label": 1,
+            "chi2": 291.6346439917549,
+            "rank": 14,
+            "documents_with_term": 123,
+            "documents_with_term_in_class": 112
+          },
+          {
+            "term": "sox",
+            "class": "sports",
+            "label": 1,
+            "chi2": 270.1476340518653,
+            "rank": 15,
+            "documents_with_term": 99,
+            "documents_with_term_in_class": 95
+          },
+          {
+            "term": "points",
+            "class": "sports",
+            "label": 1,
+            "chi2": 244.96021169637729,
+            "rank": 16,
+            "documents_with_term": 119,
+            "documents_with_term_in_class": 103
+          },
+          {
+            "term": "games",
+            "class": "sports",
+            "label": 1,
+            "chi2": 240.63038222813998,
+            "rank": 17,
+            "documents_with_term": 176,
+            "documents_with_term_in_class": 132
+          },
+          {
+            "term": "he",
+            "class": "sports",
+            "label": 1,
+            "chi2": 239.51089656759734,
+            "rank": 18,
+            "documents_with_term": 602,
+            "documents_with_term_in_class": 309
+          },
+          {
+            "term": "players",
+            "class": "sports",
+            "label": 1,
+            "chi2": 232.21670645333182,
+            "rank": 19,
+            "documents_with_term": 161,
+            "documents_with_term_in_class": 123
+          },
+          {
+            "term": "champions",
+            "class": "sports",
+            "label": 1,
+            "chi2": 229.19984793638764,
+            "rank": 20,
+            "documents_with_term": 78,
+            "documents_with_term_in_class": 77
+          },
+          {
+            "term": "champion",
+            "class": "sports",
+            "label": 1,
+            "chi2": 218.24886754866222,
+            "rank": 21,
+            "documents_with_term": 77,
+            "documents_with_term_in_class": 75
+          },
+          {
+            "term": "england",
+            "class": "sports",
+            "label": 1,
+            "chi2": 214.53484456596146,
+            "rank": 22,
+            "documents_with_term": 126,
+            "documents_with_term_in_class": 102
+          },
+          {
+            "term": "athens",
+            "class": "sports",
+            "label": 1,
+            "chi2": 211.182820913952,
+            "rank": 23,
+            "documents_with_term": 112,
+            "documents_with_term_in_class": 94
+          },
+          {
+            "term": "title",
+            "class": "sports",
+            "label": 1,
+            "chi2": 209.99302851894734,
+            "rank": 24,
+            "documents_with_term": 105,
+            "documents_with_term_in_class": 90
+          },
+          {
+            "term": "nfl",
+            "class": "sports",
+            "label": 1,
+            "chi2": 209.6664655872406,
+            "rank": 25,
+            "documents_with_term": 69,
+            "documents_with_term_in_class": 69
+          },
+          {
+            "term": "quarterback",
+            "class": "sports",
+            "label": 1,
+            "chi2": 209.6664655872406,
+            "rank": 26,
+            "documents_with_term": 69,
+            "documents_with_term_in_class": 69
+          },
+          {
+            "term": "scored",
+            "class": "sports",
+            "label": 1,
+            "chi2": 207.4474867856555,
+            "rank": 27,
+            "documents_with_term": 76,
+            "documents_with_term_in_class": 73
+          },
+          {
+            "term": "match",
+            "class": "sports",
+            "label": 1,
+            "chi2": 205.08189349000682,
+            "rank": 28,
+            "documents_with_term": 85,
+            "documents_with_term_in_class": 78
+          },
+          {
+            "term": "stadium",
+            "class": "sports",
+            "label": 1,
+            "chi2": 202.8935398913779,
+            "rank": 29,
+            "documents_with_term": 77,
+            "documents_with_term_in_class": 73
+          },
+          {
+            "term": "beat",
+            "class": "sports",
+            "label": 1,
+            "chi2": 200.45447378947114,
+            "rank": 30,
+            "documents_with_term": 119,
+            "documents_with_term_in_class": 96
+          },
+          {
+            "term": "first",
+            "class": "sports",
+            "label": 1,
+            "chi2": 200.42020624086317,
+            "rank": 31,
+            "documents_with_term": 696,
+            "documents_with_term_in_class": 329
+          },
+          {
+            "term": "lead",
+            "class": "sports",
+            "label": 1,
+            "chi2": 199.9897415606021,
+            "rank": 32,
+            "documents_with_term": 219,
+            "documents_with_term_in_class": 144
+          },
+          {
+            "term": "final",
+            "class": "sports",
+            "label": 1,
+            "chi2": 198.18706306896908,
+            "rank": 33,
+            "documents_with_term": 187,
+            "documents_with_term_in_class": 129
+          },
+          {
+            "term": "yankees",
+            "class": "sports",
+            "label": 1,
+            "chi2": 197.18665875325814,
+            "rank": 34,
+            "documents_with_term": 80,
+            "documents_with_term_in_class": 74
+          },
+          {
+            "term": "round",
+            "class": "sports",
+            "label": 1,
+            "chi2": 196.6993356897735,
+            "rank": 35,
+            "documents_with_term": 126,
+            "documents_with_term_in_class": 99
+          },
+          {
+            "term": "play",
+            "class": "sports",
+            "label": 1,
+            "chi2": 190.82499005586848,
+            "rank": 36,
+            "documents_with_term": 128,
+            "documents_with_term_in_class": 99
+          },
+          {
+            "term": "red",
+            "class": "sports",
+            "label": 1,
+            "chi2": 182.6956036947209,
+            "rank": 37,
+            "documents_with_term": 141,
+            "documents_with_term_in_class": 104
+          },
+          {
+            "term": "at",
+            "class": "sports",
+            "label": 1,
+            "chi2": 182.6070980806697,
+            "rank": 38,
+            "documents_with_term": 1728,
+            "documents_with_term_in_class": 651
+          },
+          {
+            "term": "sunday",
+            "class": "sports",
+            "label": 1,
+            "chi2": 173.12923481429567,
+            "rank": 39,
+            "documents_with_term": 413,
+            "documents_with_term_in_class": 216
+          },
+          {
+            "term": "0",
+            "class": "sports",
+            "label": 1,
+            "chi2": 171.4188104429595,
+            "rank": 40,
+            "documents_with_term": 209,
+            "documents_with_term_in_class": 133
+          },
+          {
+            "term": "manager",
+            "class": "sports",
+            "label": 1,
+            "chi2": 169.12303185674023,
+            "rank": 41,
+            "documents_with_term": 108,
+            "documents_with_term_in_class": 85
+          },
+          {
+            "term": "series",
+            "class": "sports",
+            "label": 1,
+            "chi2": 167.9433770244583,
+            "rank": 42,
+            "documents_with_term": 186,
+            "documents_with_term_in_class": 122
+          },
+          {
+            "term": "boston",
+            "class": "sports",
+            "label": 1,
+            "chi2": 163.10494118667722,
+            "rank": 43,
+            "documents_with_term": 116,
+            "documents_with_term_in_class": 88
+          },
+          {
+            "term": "baseball",
+            "class": "sports",
+            "label": 1,
+            "chi2": 158.01431215251836,
+            "rank": 44,
+            "documents_with_term": 74,
+            "documents_with_term_in_class": 65
+          },
+          {
+            "term": "medal",
+            "class": "sports",
+            "label": 1,
+            "chi2": 157.9043581672443,
+            "rank": 45,
+            "documents_with_term": 67,
+            "documents_with_term_in_class": 61
+          },
+          {
+            "term": "injury",
+            "class": "sports",
+            "label": 1,
+            "chi2": 157.20838276153975,
+            "rank": 46,
+            "documents_with_term": 57,
+            "documents_with_term_in_class": 55
+          },
+          {
+            "term": "club",
+            "class": "sports",
+            "label": 1,
+            "chi2": 144.9668453295834,
+            "rank": 47,
+            "documents_with_term": 87,
+            "documents_with_term_in_class": 70
+          },
+          {
+            "term": "olympics",
+            "class": "sports",
+            "label": 1,
+            "chi2": 143.16876079806423,
+            "rank": 48,
+            "documents_with_term": 69,
+            "documents_with_term_in_class": 60
+          },
+          {
+            "term": "saturday",
+            "class": "sports",
+            "label": 1,
+            "chi2": 140.65264457021007,
+            "rank": 49,
+            "documents_with_term": 357,
+            "documents_with_term_in_class": 184
+          },
+          {
+            "term": "career",
+            "class": "sports",
+            "label": 1,
+            "chi2": 137.95429710182043,
+            "rank": 50,
+            "documents_with_term": 58,
+            "documents_with_term_in_class": 53
+          },
+          {
+            "term": "oil",
+            "class": "business",
+            "label": 2,
+            "chi2": 719.4927050209287,
+            "rank": 1,
+            "documents_with_term": 386,
+            "documents_with_term_in_class": 321
+          },
+          {
+            "term": "prices",
+            "class": "business",
+            "label": 2,
+            "chi2": 658.4262226981884,
+            "rank": 2,
+            "documents_with_term": 316,
+            "documents_with_term_in_class": 274
+          },
+          {
+            "term": "inc",
+            "class": "business",
+            "label": 2,
+            "chi2": 494.90327594292165,
+            "rank": 3,
+            "documents_with_term": 496,
+            "documents_with_term_in_class": 334
+          },
+          {
+            "term": "percent",
+            "class": "business",
+            "label": 2,
+            "chi2": 454.0868834165123,
+            "rank": 4,
+            "documents_with_term": 312,
+            "documents_with_term_in_class": 239
+          },
+          {
+            "term": "profit",
+            "class": "business",
+            "label": 2,
+            "chi2": 394.79914250858724,
+            "rank": 5,
+            "documents_with_term": 184,
+            "documents_with_term_in_class": 162
+          },
+          {
+            "term": "shares",
+            "class": "business",
+            "label": 2,
+            "chi2": 394.79914250858724,
+            "rank": 6,
+            "documents_with_term": 184,
+            "documents_with_term_in_class": 162
+          },
+          {
+            "term": "quarter",
+            "class": "business",
+            "label": 2,
+            "chi2": 334.9791691216849,
+            "rank": 7,
+            "documents_with_term": 307,
+            "documents_with_term_in_class": 214
+          },
+          {
+            "term": "stocks",
+            "class": "business",
+            "label": 2,
+            "chi2": 307.20386993300536,
+            "rank": 8,
+            "documents_with_term": 159,
+            "documents_with_term_in_class": 135
+          },
+          {
+            "term": "company",
+            "class": "business",
+            "label": 2,
+            "chi2": 297.66753189994773,
+            "rank": 9,
+            "documents_with_term": 594,
+            "documents_with_term_in_class": 326
+          },
+          {
+            "term": "sales",
+            "class": "business",
+            "label": 2,
+            "chi2": 276.9201911527774,
+            "rank": 10,
+            "documents_with_term": 226,
+            "documents_with_term_in_class": 164
+          },
+          {
+            "term": "its",
+            "class": "business",
+            "label": 2,
+            "chi2": 270.01099137354976,
+            "rank": 11,
+            "documents_with_term": 1556,
+            "documents_with_term_in_class": 649
+          },
+          {
+            "term": "billion",
+            "class": "business",
+            "label": 2,
+            "chi2": 260.2728928173511,
+            "rank": 12,
+            "documents_with_term": 250,
+            "documents_with_term_in_class": 172
+          },
+          {
+            "term": "earnings",
+            "class": "business",
+            "label": 2,
+            "chi2": 258.7576571924617,
+            "rank": 13,
+            "documents_with_term": 127,
+            "documents_with_term_in_class": 110
+          },
+          {
+            "term": "growth",
+            "class": "business",
+            "label": 2,
+            "chi2": 254.08774282834523,
+            "rank": 14,
+            "documents_with_term": 166,
+            "documents_with_term_in_class": 130
+          },
+          {
+            "term": "corp",
+            "class": "business",
+            "label": 2,
+            "chi2": 250.1613234852352,
+            "rank": 15,
+            "documents_with_term": 415,
+            "documents_with_term_in_class": 241
+          },
+          {
+            "term": "york",
+            "class": "business",
+            "label": 2,
+            "chi2": 243.37613316423665,
+            "rank": 16,
+            "documents_with_term": 518,
+            "documents_with_term_in_class": 280
+          },
+          {
+            "term": "investors",
+            "class": "business",
+            "label": 2,
+            "chi2": 236.98205638172024,
+            "rank": 17,
+            "documents_with_term": 137,
+            "documents_with_term_in_class": 112
+          },
+          {
+            "term": "fell",
+            "class": "business",
+            "label": 2,
+            "chi2": 232.96625073653226,
+            "rank": 18,
+            "documents_with_term": 116,
+            "documents_with_term_in_class": 100
+          },
+          {
+            "term": "rose",
+            "class": "business",
+            "label": 2,
+            "chi2": 231.98337202595863,
+            "rank": 19,
+            "documents_with_term": 154,
+            "documents_with_term_in_class": 120
+          },
+          {
+            "term": "dollar",
+            "class": "business",
+            "label": 2,
+            "chi2": 230.02874584149095,
+            "rank": 20,
+            "documents_with_term": 115,
+            "documents_with_term_in_class": 99
+          },
+          {
+            "term": "reuters",
+            "class": "business",
+            "label": 2,
+            "chi2": 227.82347194735473,
+            "rank": 21,
+            "documents_with_term": 1067,
+            "documents_with_term_in_class": 470
+          },
+          {
+            "term": "co",
+            "class": "business",
+            "label": 2,
+            "chi2": 219.40265207133496,
+            "rank": 22,
+            "documents_with_term": 219,
+            "documents_with_term_in_class": 149
+          },
+          {
+            "term": "stock",
+            "class": "business",
+            "label": 2,
+            "chi2": 204.95802980097912,
+            "rank": 23,
+            "documents_with_term": 132,
+            "documents_with_term_in_class": 104
+          },
+          {
+            "term": "higher",
+            "class": "business",
+            "label": 2,
+            "chi2": 204.78736265247906,
+            "rank": 24,
+            "documents_with_term": 134,
+            "documents_with_term_in_class": 105
+          },
+          {
+            "term": "us",
+            "class": "business",
+            "label": 2,
+            "chi2": 203.5739999338678,
+            "rank": 25,
+            "documents_with_term": 795,
+            "documents_with_term_in_class": 367
+          },
+          {
+            "term": "rise",
+            "class": "business",
+            "label": 2,
+            "chi2": 199.3652910692251,
+            "rank": 26,
+            "documents_with_term": 130,
+            "documents_with_term_in_class": 102
+          },
+          {
+            "term": "crude",
+            "class": "business",
+            "label": 2,
+            "chi2": 194.98115901069556,
+            "rank": 27,
+            "documents_with_term": 103,
+            "documents_with_term_in_class": 87
+          },
+          {
+            "term": "quote",
+            "class": "business",
+            "label": 2,
+            "chi2": 182.99890901024284,
+            "rank": 28,
+            "documents_with_term": 90,
+            "documents_with_term_in_class": 78
+          },
+          {
+            "term": "economy",
+            "class": "business",
+            "label": 2,
+            "chi2": 181.02270634255103,
+            "rank": 29,
+            "documents_with_term": 111,
+            "documents_with_term_in_class": 89
+          },
+          {
+            "term": "quarterly",
+            "class": "business",
+            "label": 2,
+            "chi2": 177.89036873938548,
+            "rank": 30,
+            "documents_with_term": 86,
+            "documents_with_term_in_class": 75
+          },
+          {
+            "term": "profits",
+            "class": "business",
+            "label": 2,
+            "chi2": 171.6729485796804,
+            "rank": 31,
+            "documents_with_term": 77,
+            "documents_with_term_in_class": 69
+          },
+          {
+            "term": "largest",
+            "class": "business",
+            "label": 2,
+            "chi2": 168.91250443330054,
+            "rank": 32,
+            "documents_with_term": 193,
+            "documents_with_term_in_class": 126
+          },
+          {
+            "term": "bankruptcy",
+            "class": "business",
+            "label": 2,
+            "chi2": 166.0679963003493,
+            "rank": 33,
+            "documents_with_term": 68,
+            "documents_with_term_in_class": 63
+          },
+          {
+            "term": "economic",
+            "class": "business",
+            "label": 2,
+            "chi2": 163.45813404165148,
+            "rank": 34,
+            "documents_with_term": 119,
+            "documents_with_term_in_class": 90
+          },
+          {
+            "term": "bank",
+            "class": "business",
+            "label": 2,
+            "chi2": 159.6480229804994,
+            "rank": 35,
+            "documents_with_term": 158,
+            "documents_with_term_in_class": 108
+          },
+          {
+            "term": "forecast",
+            "class": "business",
+            "label": 2,
+            "chi2": 153.05407332928405,
+            "rank": 36,
+            "documents_with_term": 73,
+            "documents_with_term_in_class": 64
+          },
+          {
+            "term": "said",
+            "class": "business",
+            "label": 2,
+            "chi2": 151.12419384153299,
+            "rank": 37,
+            "documents_with_term": 1616,
+            "documents_with_term_in_class": 602
+          },
+          {
+            "term": "financial",
+            "class": "business",
+            "label": 2,
+            "chi2": 148.60014083493152,
+            "rank": 38,
+            "documents_with_term": 131,
+            "documents_with_term_in_class": 93
+          },
+          {
+            "term": "profile",
+            "class": "business",
+            "label": 2,
+            "chi2": 147.49441636679103,
+            "rank": 39,
+            "documents_with_term": 99,
+            "documents_with_term_in_class": 77
+          },
+          {
+            "term": "wall",
+            "class": "business",
+            "label": 2,
+            "chi2": 144.6310714352269,
+            "rank": 40,
+            "documents_with_term": 100,
+            "documents_with_term_in_class": 77
+          },
+          {
+            "term": "third",
+            "class": "business",
+            "label": 2,
+            "chi2": 142.63137019020303,
+            "rank": 41,
+            "documents_with_term": 342,
+            "documents_with_term_in_class": 180
+          },
+          {
+            "term": "buy",
+            "class": "business",
+            "label": 2,
+            "chi2": 141.14154500995235,
+            "rank": 42,
+            "documents_with_term": 130,
+            "documents_with_term_in_class": 91
+          },
+          {
+            "term": "airline",
+            "class": "business",
+            "label": 2,
+            "chi2": 140.09185972504756,
+            "rank": 43,
+            "documents_with_term": 64,
+            "documents_with_term_in_class": 57
+          },
+          {
+            "term": "cuts",
+            "class": "business",
+            "label": 2,
+            "chi2": 135.98235962465324,
+            "rank": 44,
+            "documents_with_term": 76,
+            "documents_with_term_in_class": 63
+          },
+          {
+            "term": "insurance",
+            "class": "business",
+            "label": 2,
+            "chi2": 135.7991767261377,
+            "rank": 45,
+            "documents_with_term": 53,
+            "documents_with_term_in_class": 50
+          },
+          {
+            "term": "rates",
+            "class": "business",
+            "label": 2,
+            "chi2": 134.77825932060134,
+            "rank": 46,
+            "documents_with_term": 69,
+            "documents_with_term_in_class": 59
+          },
+          {
+            "term": "interest",
+            "class": "business",
+            "label": 2,
+            "chi2": 131.2699336907668,
+            "rank": 47,
+            "documents_with_term": 70,
+            "documents_with_term_in_class": 59
+          },
+          {
+            "term": "street",
+            "class": "business",
+            "label": 2,
+            "chi2": 129.89734077919235,
+            "rank": 48,
+            "documents_with_term": 118,
+            "documents_with_term_in_class": 83
+          },
+          {
+            "term": "rate",
+            "class": "business",
+            "label": 2,
+            "chi2": 129.86008348333664,
+            "rank": 49,
+            "documents_with_term": 76,
+            "documents_with_term_in_class": 62
+          },
+          {
+            "term": "pay",
+            "class": "business",
+            "label": 2,
+            "chi2": 128.48914961869232,
+            "rank": 50,
+            "documents_with_term": 125,
+            "documents_with_term_in_class": 86
+          },
+          {
+            "term": "microsoft",
+            "class": "sci_tech",
+            "label": 3,
+            "chi2": 747.4182476881235,
+            "rank": 1,
+            "documents_with_term": 300,
+            "documents_with_term_in_class": 277
+          },
+          {
+            "term": "software",
+            "class": "sci_tech",
+            "label": 3,
+            "chi2": 463.7357955714942,
+            "rank": 2,
+            "documents_with_term": 288,
+            "documents_with_term_in_class": 228
+          },
+          {
+            "term": "internet",
+            "class": "sci_tech",
+            "label": 3,
+            "chi2": 443.19874543615214,
+            "rank": 3,
+            "documents_with_term": 287,
+            "documents_with_term_in_class": 224
+          },
+          {
+            "term": "space",
+            "class": "sci_tech",
+            "label": 3,
+            "chi2": 358.2662168701779,
+            "rank": 4,
+            "documents_with_term": 162,
+            "documents_with_term_in_class": 144
+          },
+          {
+            "term": "computer",
+            "class": "sci_tech",
+            "label": 3,
+            "chi2": 335.3296609026718,
+            "rank": 5,
+            "documents_with_term": 198,
+            "documents_with_term_in_class": 160
+          },
+          {
+            "term": "users",
+            "class": "sci_tech",
+            "label": 3,
+            "chi2": 333.9743674658154,
+            "rank": 6,
+            "documents_with_term": 140,
+            "documents_with_term_in_class": 128
+          },
+          {
+            "term": "technology",
+            "class": "sci_tech",
+            "label": 3,
+            "chi2": 305.17712834628327,
+            "rank": 7,
+            "documents_with_term": 218,
+            "documents_with_term_in_class": 165
+          },
+          {
+            "term": "music",
+            "class": "sci_tech",
+            "label": 3,
+            "chi2": 296.86236192780365,
+            "rank": 8,
+            "documents_with_term": 137,
+            "documents_with_term_in_class": 121
+          },
+          {
+            "term": "web",
+            "class": "sci_tech",
+            "label": 3,
+            "chi2": 281.4593797755429,
+            "rank": 9,
+            "documents_with_term": 173,
+            "documents_with_term_in_class": 138
+          },
+          {
+            "term": "apple",
+            "class": "sci_tech",
+            "label": 3,
+            "chi2": 277.61242799716814,
+            "rank": 10,
+            "documents_with_term": 107,
+            "documents_with_term_in_class": 101
+          },
+          {
+            "term": "windows",
+            "class": "sci_tech",
+            "label": 3,
+            "chi2": 264.1159006685285,
+            "rank": 11,
+            "documents_with_term": 105,
+            "documents_with_term_in_class": 98
+          },
+          {
+            "term": "nasa",
+            "class": "sci_tech",
+            "label": 3,
+            "chi2": 256.4070927090212,
+            "rank": 12,
+            "documents_with_term": 90,
+            "documents_with_term_in_class": 88
+          },
+          {
+            "term": "online",
+            "class": "sci_tech",
+            "label": 3,
+            "chi2": 230.59734414936668,
+            "rank": 13,
+            "documents_with_term": 175,
+            "documents_with_term_in_class": 130
+          },
+          {
+            "term": "service",
+            "class": "sci_tech",
+            "label": 3,
+            "chi2": 229.83573388896588,
+            "rank": 14,
+            "documents_with_term": 215,
+            "documents_with_term_in_class": 149
+          },
+          {
+            "term": "scientists",
+            "class": "sci_tech",
+            "label": 3,
+            "chi2": 225.49795404769168,
+            "rank": 15,
+            "documents_with_term": 113,
+            "documents_with_term_in_class": 97
+          },
+          {
+            "term": "digital",
+            "class": "sci_tech",
+            "label": 3,
+            "chi2": 222.51014787946966,
+            "rank": 16,
+            "documents_with_term": 96,
+            "documents_with_term_in_class": 87
+          },
+          {
+            "term": "version",
+            "class": "sci_tech",
+            "label": 3,
+            "chi2": 204.78507736971227,
+            "rank": 17,
+            "documents_with_term": 97,
+            "documents_with_term_in_class": 85
+          },
+          {
+            "term": "pc",
+            "class": "sci_tech",
+            "label": 3,
+            "chi2": 194.45755234418434,
+            "rank": 18,
+            "documents_with_term": 98,
+            "documents_with_term_in_class": 84
+          },
+          {
+            "term": "ibm",
+            "class": "sci_tech",
+            "label": 3,
+            "chi2": 193.5526953214017,
+            "rank": 19,
+            "documents_with_term": 115,
+            "documents_with_term_in_class": 93
+          },
+          {
+            "term": "linux",
+            "class": "sci_tech",
+            "label": 3,
+            "chi2": 192.47157768708973,
+            "rank": 20,
+            "documents_with_term": 74,
+            "documents_with_term_in_class": 70
+          },
+          {
+            "term": "mobile",
+            "class": "sci_tech",
+            "label": 3,
+            "chi2": 189.23831090848378,
+            "rank": 21,
+            "documents_with_term": 142,
+            "documents_with_term_in_class": 106
+          },
+          {
+            "term": "system",
+            "class": "sci_tech",
+            "label": 3,
+            "chi2": 187.22803948852737,
+            "rank": 22,
+            "documents_with_term": 153,
+            "documents_with_term_in_class": 111
+          },
+          {
+            "term": "search",
+            "class": "sci_tech",
+            "label": 3,
+            "chi2": 171.19497218006774,
+            "rank": 23,
+            "documents_with_term": 145,
+            "documents_with_term_in_class": 104
+          },
+          {
+            "term": "server",
+            "class": "sci_tech",
+            "label": 3,
+            "chi2": 162.23068175230233,
+            "rank": 24,
+            "documents_with_term": 59,
+            "documents_with_term_in_class": 57
+          },
+          {
+            "term": "source",
+            "class": "sci_tech",
+            "label": 3,
+            "chi2": 157.46915085563148,
+            "rank": 25,
+            "documents_with_term": 96,
+            "documents_with_term_in_class": 77
+          },
+          {
+            "term": "ipod",
+            "class": "sci_tech",
+            "label": 3,
+            "chi2": 148.6073754736589,
+            "rank": 26,
+            "documents_with_term": 57,
+            "documents_with_term_in_class": 54
+          },
+          {
+            "term": "e",
+            "class": "sci_tech",
+            "label": 3,
+            "chi2": 148.20576581364796,
+            "rank": 27,
+            "documents_with_term": 105,
+            "documents_with_term_in_class": 80
+          },
+          {
+            "term": "browser",
+            "class": "sci_tech",
+            "label": 3,
+            "chi2": 144.61739419987632,
+            "rank": 28,
+            "documents_with_term": 48,
+            "documents_with_term_in_class": 48
+          },
+          {
+            "term": "researchers",
+            "class": "sci_tech",
+            "label": 3,
+            "chi2": 142.5783066882657,
+            "rank": 29,
+            "documents_with_term": 55,
+            "documents_with_term_in_class": 52
+          },
+          {
+            "term": "phone",
+            "class": "sci_tech",
+            "label": 3,
+            "chi2": 136.47838998573374,
+            "rank": 30,
+            "documents_with_term": 124,
+            "documents_with_term_in_class": 87
+          },
+          {
+            "term": "available",
+            "class": "sci_tech",
+            "label": 3,
+            "chi2": 131.16773207483752,
+            "rank": 31,
+            "documents_with_term": 63,
+            "documents_with_term_in_class": 55
+          },
+          {
+            "term": "wireless",
+            "class": "sci_tech",
+            "label": 3,
+            "chi2": 129.46406886289748,
+            "rank": 32,
+            "documents_with_term": 104,
+            "documents_with_term_in_class": 76
+          },
+          {
+            "term": "phones",
+            "class": "sci_tech",
+            "label": 3,
+            "chi2": 126.27275067283355,
+            "rank": 33,
+            "documents_with_term": 68,
+            "documents_with_term_in_class": 57
+          },
+          {
+            "term": "mail",
+            "class": "sci_tech",
+            "label": 3,
+            "chi2": 125.77536117843403,
+            "rank": 34,
+            "documents_with_term": 70,
+            "documents_with_term_in_class": 58
+          },
+          {
+            "term": "sony",
+            "class": "sci_tech",
+            "label": 3,
+            "chi2": 124.56812310275463,
+            "rank": 35,
+            "documents_with_term": 63,
+            "documents_with_term_in_class": 54
+          },
+          {
+            "term": "com",
+            "class": "sci_tech",
+            "label": 3,
+            "chi2": 123.48510766812116,
+            "rank": 36,
+            "documents_with_term": 180,
+            "documents_with_term_in_class": 109
+          },
+          {
+            "term": "devices",
+            "class": "sci_tech",
+            "label": 3,
+            "chi2": 122.48915375055,
+            "rank": 37,
+            "documents_with_term": 71,
+            "documents_with_term_in_class": 58
+          },
+          {
+            "term": "systems",
+            "class": "sci_tech",
+            "label": 3,
+            "chi2": 121.54392771840755,
+            "rank": 38,
+            "documents_with_term": 101,
+            "documents_with_term_in_class": 73
+          },
+          {
+            "term": "intel",
+            "class": "sci_tech",
+            "label": 3,
+            "chi2": 121.23770126699559,
+            "rank": 39,
+            "documents_with_term": 81,
+            "documents_with_term_in_class": 63
+          },
+          {
+            "term": "google",
+            "class": "sci_tech",
+            "label": 3,
+            "chi2": 117.7671820713739,
+            "rank": 40,
+            "documents_with_term": 111,
+            "documents_with_term_in_class": 77
+          },
+          {
+            "term": "customers",
+            "class": "sci_tech",
+            "label": 3,
+            "chi2": 116.95898461270751,
+            "rank": 41,
+            "documents_with_term": 105,
+            "documents_with_term_in_class": 74
+          },
+          {
+            "term": "launch",
+            "class": "sci_tech",
+            "label": 3,
+            "chi2": 116.50533538056493,
+            "rank": 42,
+            "documents_with_term": 101,
+            "documents_with_term_in_class": 72
+          },
+          {
+            "term": "earth",
+            "class": "sci_tech",
+            "label": 3,
+            "chi2": 115.16648451980723,
+            "rank": 43,
+            "documents_with_term": 53,
+            "documents_with_term_in_class": 47
+          },
+          {
+            "term": "desktop",
+            "class": "sci_tech",
+            "label": 3,
+            "chi2": 114.26178608783975,
+            "rank": 44,
+            "documents_with_term": 48,
+            "documents_with_term_in_class": 44
+          },
+          {
+            "term": "xp",
+            "class": "sci_tech",
+            "label": 3,
+            "chi2": 108.33241974185837,
+            "rank": 45,
+            "documents_with_term": 36,
+            "documents_with_term_in_class": 36
+          },
+          {
+            "term": "is",
+            "class": "sci_tech",
+            "label": 3,
+            "chi2": 103.73052752714929,
+            "rank": 46,
+            "documents_with_term": 1628,
+            "documents_with_term_in_class": 570
+          },
+          {
+            "term": "announced",
+            "class": "sci_tech",
+            "label": 3,
+            "chi2": 103.62511919387401,
+            "rank": 47,
+            "documents_with_term": 294,
+            "documents_with_term_in_class": 148
+          },
+          {
+            "term": "spacecraft",
+            "class": "sci_tech",
+            "label": 3,
+            "chi2": 101.88824930945941,
+            "rank": 48,
+            "documents_with_term": 39,
+            "documents_with_term_in_class": 37
+          },
+          {
+            "term": "that",
+            "class": "sci_tech",
+            "label": 3,
+            "chi2": 100.60677461848542,
+            "rank": 49,
+            "documents_with_term": 2128,
+            "documents_with_term_in_class": 710
+          },
+          {
+            "term": "firefox",
+            "class": "sci_tech",
+            "label": 3,
+            "chi2": 99.27482804410091,
+            "rank": 50,
+            "documents_with_term": 33,
+            "documents_with_term_in_class": 33
+          }
+        ]
+      }
+    }
+  }
+}
